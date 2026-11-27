@@ -293,9 +293,9 @@ body{background:#fff}
 <section class="tele" aria-label="Telemetry">
 <div class="wrap">
 <div class="stats">
-<div class="stat rv"><b><span data-n="8.4" data-p="&lt; " data-s="s" data-f="1">&lt; 8.4s</span></b><span>Average intake latency</span></div>
-<div class="stat rv"><b><span data-n="100" data-s="%" data-f="0">100%</span></b><span>CRM drop rate: zero</span></div>
-<div class="stat rv"><b><span data-n="48.6" data-p="+" data-s="%" data-f="1">+48.6%</span></b><span>Conversion lift</span></div>
+<div class="stat rv"><b><span data-n="10" data-p="&lt; " data-s="s" data-f="0">&lt; 10s</span></b><span>Target WhatsApp intake SLA</span></div>
+<div class="stat rv"><b><span data-n="0" data-s="%" data-f="0">0%</span></b><span>Target lead-drop rate</span></div>
+<div class="stat rv"><b><span>24/7</span></b><span>Automated qualification</span></div>
 </div>
 <ul class="chips" aria-label="Native integrations"><li>LeadSquared Enterprise</li><li>Salesforce CRM</li><li>HubSpot Enterprise</li><li>Zoho One</li><li>Meta Lead Ads</li><li>Google Ads (Offline API)</li><li>WhatsApp Cloud API</li><li>Razorpay &amp; Stripe</li><li>Cal.com &amp; Calendly</li></ul>
 </div>
@@ -344,14 +344,16 @@ body{background:#fff}
 
 <section class="wrap" id="speedtest" aria-labelledby="h-s">
 <div class="st-g">
-<div><p class="mono">Intake Latency Benchmark</p><h2 id="h-s">Test webhook speed. Watch the clock.</h2><p>Experience the raw ingestion speed of VEQTRO's edge webhook pipeline. Enter a business contact number to record an autonomous intake roundtrip benchmark.</p></div>
+<div><p class="mono">Intake Latency Benchmark</p><h2 id="h-s">Test webhook speed. Watch the clock.</h2><p>Measure the ingestion roundtrip of VEQTRO's edge webhook pipeline, or message our WhatsApp Priority Line directly to test a real human + automated intake flow.</p>
+<div style="margin-top:1.2rem"><a class="btn b2" href="https://wa.me/919363212934?text=Hi%20VEQTRO,%20testing%20live%20WhatsApp%20intake%20speed." target="_blank" rel="noopener noreferrer">Test Live on WhatsApp →</a></div>
+</div>
 <form class="fire rv" id="fire" novalidate>
 <label for="ph">Your business contact number, with country code</label>
 <div class="fr"><input id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="+91 98765 43210"><button class="btn b1" id="fb" type="submit">Benchmark Latency</button></div>
 <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 <div class="timer" id="tm" role="timer" aria-live="off">0.0s</div>
 <p id="fst" role="status">Ready.</p>
-<p class="note">Benchmarks serverless intake latency roundtrip. Records the benchmark securely. No promotional messages or unsolicited WhatsApp messages are sent during this test.</p>
+<p class="note">Benchmarks serverless webhook ingestion roundtrip and logs your test request for callback. No unsolicited automated WhatsApp blasts are sent.</p>
 </form></div></section>
 
 <section class="est" id="estimator" aria-labelledby="h-e">
@@ -407,10 +409,19 @@ body{background:#fff}
 </div>
 
 <!-- Combined Ecosystem Discount Banner -->
-<div class="rv" style="background:linear-gradient(90deg,rgba(200,125,59,.14),rgba(234,168,115,.08));border:1px solid var(--am);border-radius:14px;padding:1.2rem 1.6rem;margin:0 auto 2.4rem;max-width:880px;text-align:center;">
+<div class="rv" style="background:linear-gradient(90deg,rgba(200,125,59,.14),rgba(234,168,115,.08));border:1px solid var(--am);border-radius:14px;padding:1.2rem 1.6rem;margin:0 auto 1.2rem;max-width:880px;text-align:center;">
 <span style="font:700 .75rem var(--m);letter-spacing:.12em;text-transform:uppercase;color:var(--am);display:block;margin-bottom:.3rem">★ Full-Stack Ecosystem Advantage</span>
 <h3 style="font-size:1.35rem;margin:0 0 .4rem;color:var(--ink)">10% Off Combined One-Time Development Fees</h3>
 <p style="font-size:.88rem;color:var(--soft);margin:0 auto;line-height:1.55;max-width:70ch">When contracting all three core development services (Website + Custom CRM + Backend Revenue Engine) together in a single engagement. Build a complete, closed-loop growth infrastructure from ad click to closed customer.</p>
+</div>
+
+<!-- Founding Partner Pilot Callout -->
+<div class="rv" style="background:rgba(16,16,23,.85);border:1px dashed var(--cu);border-radius:14px;padding:1.1rem 1.5rem;margin:0 auto 2.4rem;max-width:880px;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
+<div>
+<span style="font:700 .72rem var(--m);letter-spacing:.1em;text-transform:uppercase;color:var(--am);display:block;margin-bottom:.2rem">⚡ Quick-Start Pilot · 5–7 Days Live</span>
+<p style="font-size:.86rem;color:var(--ink);margin:0;max-width:60ch">Want to prove ROI before committing to a full build? Start with a single-workflow <b>Speed-to-Lead Pilot</b> (Website Form + Instant WhatsApp Bridge + Owner Alerts) from <b>₹15,000</b>.</p>
+</div>
+<button class="btn b1" type="button" data-plan="Speed-to-Lead Pilot (₹15,000)" data-open style="min-height:42px;padding:.5rem 1.2rem;font-size:.88rem">Book Pilot Walkthrough →</button>
 </div>
 
 <div class="price-grid">

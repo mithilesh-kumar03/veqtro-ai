@@ -31,7 +31,7 @@ export default async function handler(req, res) {
   // Health check endpoint
   if (req.method === 'GET') {
     const isTelegramConfigured = Boolean(process.env.TELEGRAM_BOT_TOKEN && process.env.TELEGRAM_CHAT_ID);
-    const isSheetsConfigured = Boolean(process.env.SHEETDB_URL || process.env.GOOGLE_SHEETS_WEBHOOK_URL || true);
+    const isSheetsConfigured = Boolean(process.env.GOOGLE_SHEETS_WEBHOOK_URL || process.env.SHEETDB_URL || 'https://sheetdb.io/api/v1/q4wba2cyyt3wr');
     return res.status(200).json({
       status: 'online',
       service: 'VEQTRO Autonomous Revenue Intake Bridge',
@@ -112,7 +112,7 @@ export default async function handler(req, res) {
     // -------------------------------------------------------------------------
     // 1. Google Sheets Persistent Lead Storage (SheetDB / Webhook)
     // -------------------------------------------------------------------------
-    const sheetsWebhookUrl = process.env.GOOGLE_SHEETS_WEBHOOK_URL || 'https://sheetdb.io/api/v1/q4wba2cyyt3wr';
+    const sheetsWebhookUrl = process.env.GOOGLE_SHEETS_WEBHOOK_URL || process.env.SHEETDB_URL || 'https://sheetdb.io/api/v1/q4wba2cyyt3wr';
     let sheetsSaved = false;
 
     if (sheetsWebhookUrl) {
