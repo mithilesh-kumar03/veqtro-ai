@@ -168,14 +168,6 @@ dialog.dlg-lg{width:min(720px,94vw);max-height:88svh;padding:clamp(1.5rem,4vw,2.
 @media(max-width:640px){.milestone-track{grid-template-columns:1fr}}
 #cf{position:fixed;inset:0;pointer-events:none;z-index:50;width:100%;height:100%}
 [hidden]{display:none!important}
-.st-g{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,4vw,4rem);align-items:center}
-.fire{background:var(--sf);border:1px solid var(--ln);border-radius:18px;padding:clamp(1.25rem,3vw,2rem);display:grid;gap:.9rem}
-.fire label{font:400 .74rem var(--m);text-transform:uppercase;letter-spacing:.06em;color:var(--soft)}
-.fr{display:flex;gap:.6rem}.fr input{flex:1;min-width:0}
-.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
-.timer{font:400 clamp(4rem,11vw,7rem)/1 var(--d);letter-spacing:.02em;color:var(--cu);min-height:1em}
-.timer.ok{color:var(--am)}
-#fst{min-height:1.6rem;color:var(--ink);font-size:.95rem}
 .btns{display:flex;flex-wrap:wrap;gap:.6rem}.btns .btn{flex:1 1 200px}
 .seg{display:flex;gap:.4rem;margin-bottom:1.1rem}
 .seg button{flex:1;min-height:44px;border-radius:10px;border:1px solid var(--ln);background:none;color:var(--soft);font:500 .9rem var(--b);cursor:pointer;transition:background .2s,color .2s}
@@ -213,7 +205,7 @@ body{background:#fff}
 .stat b{order:1}
 .stat>span{order:2}
 .c1,.c2,.c3{grid-column:1/-1;grid-row:auto}.c3{grid-template-columns:1fr;gap:1.5rem}
-.est-g,.panel,.st-g,.shk{grid-template-columns:1fr}.fr{flex-direction:column}.shm{text-align:left}.sh{flex-direction:column;align-items:flex-start}}
+.est-g,.panel,.shk{grid-template-columns:1fr}.shm{text-align:left}.sh{flex-direction:column;align-items:flex-start}}
 @media(prefers-reduced-motion:no-preference){
 .js .rv{opacity:0;transform:translateY(18px);transition:opacity .3s,transform .3s}
 .js .rv.in{opacity:1;transform:none}}
@@ -231,20 +223,20 @@ body{background:#fff}
 .pr-tier{font:600 .76rem var(--m);text-transform:uppercase;letter-spacing:.1em;color:var(--am);height:32px;display:flex;align-items:center}
 .pr-card h3{font-size:clamp(1.85rem,3.2vw,2.4rem);margin:0;line-height:1.05;height:84px;min-height:84px;display:flex;align-items:flex-start}
 .pr-desc{font-size:.9rem;color:var(--soft);line-height:1.55;height:90px;min-height:90px;margin:0}
-.pr-price-box{border-block:1px solid var(--ln);padding:1rem 0;height:206px;min-height:206px;display:flex;flex-direction:column;justify-content:space-between}
-.pr-amount{display:flex;align-items:baseline;gap:.5rem;flex-wrap:wrap}
-.pr-val{font:400 clamp(2.3rem,4.4vw,3.1rem)/1 var(--d);letter-spacing:.02em;color:var(--ink)}
-.pr-term{font:400 .76rem var(--m);color:var(--soft);text-transform:uppercase;letter-spacing:.06em}
-.pr-ret-wrap{display:flex;align-items:flex-start;gap:.45rem;font:400 .8rem var(--m);color:var(--am);flex-wrap:wrap;min-height:42px}
+.pr-price-box{border-block:1px solid var(--ln);padding:1rem 0;height:142px;min-height:142px;display:grid;grid-template-rows:1fr auto;align-content:space-between;gap:.65rem}
+.pr-amount{display:flex;align-items:baseline;gap:.45rem;flex-wrap:wrap;align-content:flex-start}
+.pr-val{font:400 clamp(1.85rem,3.1vw,2.5rem)/1.05 var(--d);letter-spacing:.02em;color:var(--ink);white-space:nowrap}
+.pr-term{font:400 .74rem var(--m);color:var(--soft);text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
+.pr-ret-wrap{display:flex;align-items:baseline;gap:.4rem;font:400 .76rem var(--m);color:var(--am);flex-wrap:nowrap;min-height:24px;white-space:nowrap}
 .pr-ret{font-weight:600}
 .pr-sla{display:inline-flex;align-items:center;justify-content:center;height:42px;min-height:42px;gap:.45rem;font:500 .76rem var(--m);color:var(--ink);background:rgba(255,255,255,.025);padding:5px 11px;border-radius:6px;border:1px solid var(--ln);width:100%;text-align:center}
-.pr-features{list-style:none;padding:0;margin:0;display:grid;gap:.65rem}
-.pr-card > .pr-features:first-of-type{min-height:375px}
-.pr-card > .pr-features:last-of-type{min-height:180px}
+.pr-features{list-style:none;padding:0;margin:0;display:grid;gap:.65rem;align-content:start}
+.pr-card > .pr-features:first-of-type{min-height:420px}
+.pr-card > .pr-features:last-of-type{min-height:148px}
 .pr-features li{font-size:.86rem;line-height:1.5;color:var(--ink);display:flex;align-items:flex-start;gap:.6rem}
 .pr-features li svg{width:15px;height:15px;flex:none;color:var(--am);margin-top:.2rem}
 .pr-features li.dim{color:var(--soft);font-size:.82rem}
-.pr-grp-title{font:700 .72rem var(--m);text-transform:uppercase;letter-spacing:.09em;color:var(--am);margin-top:.6rem;display:flex;align-items:center;gap:.45rem;height:24px;min-height:24px}
+.pr-grp-title{font:700 .69rem var(--m);text-transform:uppercase;letter-spacing:.06em;color:var(--am);margin-top:.6rem;display:flex;align-items:center;gap:.45rem;min-height:24px;white-space:nowrap}
 .pr-grp-title::after{content:'';flex:1;height:1px;background:var(--ln)}
 .pr-scope-tag{font:500 .72rem var(--m);color:var(--soft);background:rgba(255,255,255,.03);padding:8px 12px;border-radius:6px;border:1px dashed var(--ln);line-height:1.45;margin-top:.3rem;min-height:104px;height:104px;display:flex;align-items:center}
 .pr-cta-box{margin-top:auto;padding-top:.4rem;width:100%}
@@ -341,20 +333,6 @@ body{background:#fff}
 </article>
 </div>
 </section>
-
-<section class="wrap" id="speedtest" aria-labelledby="h-s">
-<div class="st-g">
-<div><p class="mono">Intake Latency Benchmark</p><h2 id="h-s">Test webhook speed. Watch the clock.</h2><p>Measure the ingestion roundtrip of VEQTRO's edge webhook pipeline, or message our WhatsApp Priority Line directly to test a real human + automated intake flow.</p>
-<div style="margin-top:1.2rem"><a class="btn b2" href="https://wa.me/919363212934?text=Hi%20VEQTRO,%20testing%20live%20WhatsApp%20intake%20speed." target="_blank" rel="noopener noreferrer">Test Live on WhatsApp →</a></div>
-</div>
-<form class="fire rv" id="fire" novalidate>
-<label for="ph">Your business contact number, with country code</label>
-<div class="fr"><input id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="+91…"><button class="btn b1" id="fb" type="submit">Benchmark Latency</button></div>
-<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-<div class="timer" id="tm" role="timer" aria-live="off">0.0s</div>
-<p id="fst" role="status">Ready.</p>
-<p class="note">Benchmarks serverless webhook ingestion roundtrip and logs your test request for callback. No unsolicited automated WhatsApp blasts are sent.</p>
-</form></div></section>
 
 <section class="est" id="estimator" aria-labelledby="h-e">
 <div class="wrap">
@@ -580,7 +558,6 @@ body{background:#fff}
 <li><a href="#h-p">Backend Revenue Engine</a></li>
 <li><a href="#estimator">Revenue Leak Estimator</a></li>
 <li><a href="#pricing">Systems &amp; Pricing</a></li>
-<li><a href="#speedtest">Live Intake Speed Test</a></li>
 <li><a href="#audit-cta" data-open>3-Page Forensic Audit</a></li>
 </ul>
 </div>
@@ -744,7 +721,7 @@ All deliverables are adapted to the signed Statement of Work (SOW). We do not us
 
 <div class="legal-body">
 <h4>1. Website Lead Ingestion &amp; Storage</h4>
-<p>Prospective client inquiries submitted through our website forms or speed benchmark (including contact phone number, company name, website URL, and inquiry details) are securely transmitted via HTTPS to our connected administrative Google Sheet (via SheetDB) and our internal Telegram notification desk. This information is used strictly by our team to review your inquiry and follow up regarding diagnostic audits and service proposals. We do not sell, rent, broker, or monetize submitted contact records.</p>
+<p>Prospective client inquiries submitted through our website forms (including contact phone number, company name, website URL, and inquiry details) are securely transmitted via HTTPS to our connected administrative Google Sheet (via SheetDB) and our internal Telegram notification desk. This information is used strictly by our team to review your inquiry and follow up regarding diagnostic audits and service proposals. We do not sell, rent, broker, or monetize submitted contact records.</p>
 
 <h4>2. Client Systems &amp; Data Ownership</h4>
 <p>When developing custom websites, CRM pipelines, or backend automation for contracted clients, all customer records, sales pipelines, and conversation histories are deployed directly into client-controlled accounts, cloud compute, or databases. The client retains 100% exclusive, perpetual ownership over their business data without vendor lock-in.</p>
@@ -1051,58 +1028,6 @@ ts.scrollTop=0;
 };
 $('#tc').onclick=()=>ts.close();
 $('#pr').onclick=()=>{try{window.print()}catch(_){$('#pst').textContent='Printing is blocked here. Open the page directly and press Ctrl/Cmd+P.'}};
-
-/* live speed test */
-const fire=$('#fire');let cool=0;
-fire.addEventListener('submit',async e=>{
-  e.preventDefault();
-  if(fire.elements.website.value) return;
-  const raw=$('#ph').value.trim(), dg=raw.replace(/\D/g,''), st=$('#fst'), tm=$('#tm'), fb=$('#fb');
-  if(!/^\+?[\d\s().-]+$/.test(raw) || dg.length<8 || dg.length>15){
-    st.textContent='Enter a valid business contact number with country code (8 to 15 digits).';
-    $('#ph').focus();
-    return;
-  }
-  if(Date.now()<cool){
-    st.textContent='Benchmark already recorded. Wait a few seconds before firing another test.';
-    return;
-  }
-  tm.className='timer';
-  if(!ENDPOINT){
-    tm.textContent='0.0s';
-    st.textContent='Intake endpoint not connected. Nothing was dispatched.';
-    return;
-  }
-  fb.disabled=true;
-  st.textContent='Benchmarking webhook latency…';
-  const t0=performance.now(), tick=setInterval(()=>tm.textContent=((performance.now()-t0)/1000).toFixed(1)+'s', 100), ac=new AbortController(), to=setTimeout(()=>ac.abort(), 15000);
-  try{
-    const r=await fetch(ENDPOINT, {
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      signal:ac.signal,
-      body:JSON.stringify({type:'speed_test', phone:(raw[0]==='+'?'+':'')+dg, sent_at:new Date().toISOString(), page:location.href})
-    });
-    const s=((performance.now()-t0)/1000).toFixed(1);
-    clearInterval(tick);
-    tm.textContent=s+'s';
-    if(r.ok){
-      tm.classList.add('ok');
-      st.innerHTML='<b>Latency Benchmark: ' + s + 's roundtrip</b>. Request ingested at the edge. <button type="button" id="st-audit-btn" style="background:none;border:none;color:var(--c-co);text-decoration:underline;cursor:pointer;font-family:inherit;font-size:inherit;padding:0;margin-left:4px;">Request Forensic Audit &rarr;</button>';
-      const ab=$('#st-audit-btn');
-      if(ab) ab.onclick=()=>{ $('#pkgInput').value='General Forensic Audit'; $('#mt').textContent='Request your forensic audit'; seg(1); m.showModal(); };
-      cool=Date.now()+15000;
-    } else {
-      st.textContent='Ingestion endpoint answered status '+r.status+'. Benchmark recorded.';
-    }
-  }catch(_){
-    clearInterval(tick);
-    tm.textContent=((performance.now()-t0)/1000).toFixed(1)+'s';
-    st.textContent='Could not reach the webhook endpoint (network or timeout).';
-  }
-  clearTimeout(to);
-  fb.disabled=false;
-});
 
 /* confetti */
 $('#boom').onclick=()=>{if(RM)return;const c=$('#cf'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;const cols=['#C87D3B','#EAA873','#F5EFEB'],b=$('#boom').getBoundingClientRect();
