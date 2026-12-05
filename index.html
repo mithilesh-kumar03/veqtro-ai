@@ -4,8 +4,9 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="theme-color" content="#F5F2EB" />
-<title>VEQTRO AI — Growth Infrastructure</title>
-<meta name="description" content="Capture, qualify and close leads in under 10 seconds. WhatsApp speed engine, 60-second estimators, offline field sales PWA, two-way CRM sync." />
+<title>VEQTRO — Client Acquisition, Local Authority &amp; Conversion Growth</title>
+<meta name="description" content="More qualified enquiries and faster conversions. Paid Meta & Google Ads, Google Maps SEO & Review Recapture, Sub-10s WhatsApp Conversion Flows, and Authority Social Reels." />
+<link rel="icon" href="favicon.ico" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -256,6 +257,21 @@
     transition: transform .85s var(--ease), filter .6s var(--ease);
   }
   .d-card:hover .d-card-img { transform: scale(1.04); }
+  .arch-plate {
+    height: 270px; background: radial-gradient(circle at 82% 18%, rgba(184,105,46,0.16), transparent 52%), linear-gradient(160deg, #101218 0%, #090A0D 100%);
+    padding: 20px 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+    transition: transform .7s var(--ease);
+  }
+  .d-card:hover .arch-plate { transform: scale(1.015); }
+  .ap-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-family: var(--m); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: #9C968E; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 10px; }
+  .ap-badge { color: var(--copper-l); background: rgba(184,105,46,0.14); border: 1px solid rgba(234,168,115,0.3); padding: 3px 8px; border-radius: 3px; white-space: nowrap; }
+  .ap-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .ap-tile { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: var(--r-sm); padding: 12px 10px; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; min-width: 0; }
+  .ap-tile span { font-family: var(--m); font-size: 9.5px; letter-spacing: 0.06em; text-transform: uppercase; color: #9C968E; line-height: 1.3; }
+  .ap-tile b { font-family: var(--s); font-size: 22px; font-weight: 400; color: #F5EFEB; line-height: 1.05; }
+  .ap-tile small { font-family: var(--m); font-size: 9.5px; color: var(--copper-l); }
+  .ap-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; background: rgba(255,255,255,0.025); border: 1px solid rgba(255,255,255,0.08); border-radius: var(--r-sm); padding: 9px 12px; font-family: var(--m); font-size: 10px; color: #D6D0C8; }
+  .ap-foot i { font-style: normal; color: #6EE7B7; }
   .d-card-in { padding: 30px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 22px; text-align: center; position: relative; z-index: 2; }
   .d-card-bot { display: flex; flex-direction: column; align-items: center; gap: 16px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,0.08); }
   .d-card h3 { font-family: var(--s); font-size: 36px; font-weight: 400; line-height: 1.05; margin: 6px 0 10px; }
@@ -336,7 +352,7 @@
     background: var(--dark); color: #F5EFEB; border-radius: var(--r); border: 1px solid var(--line-d); padding: 30px;
     box-shadow: 0 20px 44px rgba(17,18,22,0.14); display: flex; flex-direction: column; justify-content: space-between; gap: 18px; text-align: center;
   }
-  .big-val { font-family: var(--s); font-size: clamp(48px, 5.2vw, 68px); line-height: 0.95; color: var(--copper-l); margin-top: 6px; }
+  .big-val { font-family: var(--s); font-size: clamp(36px, 5.2vw, 68px); line-height: 0.95; color: var(--copper-l); margin-top: 6px; word-break: break-word; }
   .out-row { border-top: 1px solid rgba(255,255,255,0.12); padding-top: 16px; }
   .out-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 4px; }
 
@@ -520,6 +536,23 @@
     .rt { grid-template-columns: 1fr 1fr; }
     .close-img-wrap { border-left: 0; border-top: 1px solid var(--line-d); }
     .nav-actions .btn-outline { display: none; }
+    .banner-strip, .pilot-strip { text-align: center; justify-items: center; }
+    .close-copy, .c3-copy { align-items: center; text-align: center; }
+    .c3-copy .chk-list { margin-inline: auto; }
+    .chip { padding: 6px 10px; font-size: 10px; }
+  }
+  @media (max-width: 560px) {
+    .d-card-in { padding: 22px 18px; }
+    .ctl-card, .out-dark, .pr-card { padding: 22px 18px; }
+    .c3-band { padding: 22px 18px; gap: 22px; }
+    .flow { flex-wrap: wrap; gap: 6px 8px; }
+    .flow i { display: none; }
+    .flow span { border: 1px solid rgba(234, 168, 115, 0.28); padding: 4px 9px; border-radius: var(--r-sm); background: rgba(184, 105, 46, 0.08); }
+    .arch-plate { height: auto; min-height: 230px; padding: 16px; }
+    .ap-grid { grid-template-columns: 1fr; gap: 8px; }
+    .ap-tile { flex-direction: row; align-items: center; padding: 10px 12px; }
+    .c3-copy h3 { font-size: 32px !important; }
+    .sheet { padding: 18px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .hero-copy > *, html.js-ready .rv, .panel.tab-anim { animation: none !important; opacity: 1 !important; transform: none !important; transition: none !important; }
@@ -544,14 +577,14 @@
     <section class="hero">
       <div class="wrap">
         <div class="hero-copy">
-          <div class="mono">I · INTELLIGENCE MEETS INFRASTRUCTURE</div>
-          <h1>Practical Digital Infrastructure <em>Built For Business Growth.</em></h1>
-          <p class="hero-p">VEQTRO is a multi-industry technology and revenue infrastructure company. We build, organise, and improve the digital systems businesses depend on to attract enquiries, manage customer pipelines, automate backend processes, and eliminate operational friction.</p>
+          <div class="mono">I · CLIENT ACQUISITION &amp; CONVERSION GROWTH</div>
+          <h1>More Qualified Demand. <em>Faster Conversions.</em></h1>
+          <p class="hero-p">VEQTRO builds the growth engine behind high-ticket service firms—combining Meta &amp; Google Ads, Google Maps SEO &amp; Review Recapture, Sub-10s WhatsApp Conversion Flows, and Authority Social Content—so qualified demand turns into booked calls.</p>
           <div class="hero-ctas">
-            <a class="btn btn-dark" href="#pricing">Explore Core Service Pillars →</a>
-            <button class="btn btn-outline" type="button" data-open>Schedule Diagnostic Call</button>
+            <a class="btn btn-dark" href="#pricing">Explore Growth Pillars →</a>
+            <button class="btn btn-outline" type="button" data-open>Request Growth &amp; Conversion Audit</button>
           </div>
-          <div class="hero-badge"><span class="dot"></span>Multi-Industry Technology Partner · Web, CRM &amp; Backend Infrastructure</div>
+          <div class="hero-badge"><span class="dot"></span>Acquisition &amp; Conversion Partner · Ads, Maps SEO, WhatsApp Ops &amp; Social Reels</div>
         </div>
       </div>
     </section>
@@ -560,23 +593,23 @@
     <div class="ledger-wrap">
       <div class="wrap">
         <div class="ledger">
-          <div class="led-cell"><div class="mono">TARGET WHATSAPP INTAKE SLA</div><div class="led-num">&lt; 10s</div><div style="font-size:13.5px;color:var(--muted)">Instant greeting &amp; scope qualification</div></div>
-          <div class="led-cell"><div class="mono">TARGET LEAD-DROP RATE</div><div class="led-num">0%</div><div style="font-size:13.5px;color:var(--muted)">Redundant webhook &amp; CRM logging</div></div>
+          <div class="led-cell"><div class="mono">TARGET WHATSAPP INTAKE SLA</div><div class="led-num">&lt; 10s</div><div style="font-size:13.5px;color:var(--muted)">Instant greeting &amp; lead qualification</div></div>
+          <div class="led-cell"><div class="mono">TARGET LEAD-DROP RATE</div><div class="led-num">0%</div><div style="font-size:13.5px;color:var(--muted)">Tracked follow-up &amp; reminder cadence</div></div>
           <div class="led-cell"><div class="mono">AUTOMATED QUALIFICATION</div><div class="led-num">24/7</div><div style="font-size:13.5px;color:var(--muted)">Built for after-hours high-intent demand</div></div>
         </div>
         <div class="chips-bar">
-          <span class="mono">NATIVE INTEGRATIONS</span>
-          <div class="chips-list" role="group" aria-label="Select native integration to inspect connection">
+          <span class="mono">GROWTH &amp; CONVERSION STACK</span>
+          <div class="chips-list" role="group" aria-label="Select stack integration to inspect connection">
             <span class="chip-glider" id="chip-glider" aria-hidden="true"></span>
-            <button type="button" class="chip" data-pillar="pillar-b" data-msg="Syncs bidirectional leads &amp; deal stages into Custom CRM Development (Pillar B).">LeadSquared Enterprise</button>
-            <button type="button" class="chip" data-pillar="pillar-b" data-msg="Two-way object sync with Salesforce opportunities &amp; audit logs (Pillar B &amp; C).">Salesforce CRM</button>
-            <button type="button" class="chip" data-pillar="pillar-b" data-msg="Maps HubSpot contacts, lifecycle events &amp; deal attribution seamlessly (Pillar B).">HubSpot Enterprise</button>
-            <button type="button" class="chip" data-pillar="pillar-b" data-msg="Unifies Zoho CRM records &amp; automated task routing via webhooks (Pillar B &amp; C).">Zoho One</button>
-            <button type="button" class="chip" data-pillar="pillar-c" data-msg="Instant Meta Instant Form capture -> <10s WhatsApp triage &amp; owner dispatch (Pillar C).">Meta Lead Ads</button>
-            <button type="button" class="chip" data-pillar="pillar-c" data-msg="Feeds offline conversion signals back to Google Ads optimization loops (Pillar C).">Google Ads (Offline API)</button>
-            <button type="button" class="chip" data-pillar="pillar-c" data-msg="Official Meta Cloud API trigger for sub-10s automated qualification (Pillar C).">WhatsApp Cloud API</button>
-            <button type="button" class="chip" data-pillar="pillar-a" data-msg="Embeds automated deposit checkout &amp; quote payments right on web flows (Pillar A).">Razorpay &amp; Stripe</button>
-            <button type="button" class="chip" data-pillar="pillar-a" data-msg="Books qualified leads straight onto calendar slots from web &amp; chat triage (Pillar A &amp; C).">Cal.com &amp; Calendly</button>
+            <button type="button" class="chip" data-pillar="pillar-a" data-msg="High-intent IG &amp; FB ad campaigns calibrated for clinics, interiors &amp; real estate (Pillar A).">Meta Ads Manager</button>
+            <button type="button" class="chip" data-pillar="pillar-a" data-msg="Search campaigns targeting ready-to-book local buyers in target city corridors (Pillar A).">Google Search Ads</button>
+            <button type="button" class="chip" data-pillar="pillar-a" data-msg="Top-3 Map Pack ranking, category tuning &amp; weekly local GBP post optimization (Pillar A).">Google Business SEO</button>
+            <button type="button" class="chip" data-pillar="pillar-a" data-msg="Automated post-visit 5-star review capture &amp; private feedback routing (Pillar A).">5-Star Review Engine</button>
+            <button type="button" class="chip" data-pillar="pillar-b" data-msg="No-code <10s WhatsApp qualification, booking slots &amp; reminders (Pillar B).">WATI &amp; Interakt</button>
+            <button type="button" class="chip" data-pillar="pillar-b" data-msg="Official Meta Cloud API trigger for sub-10s follow-up &amp; database reactivation (Pillar B).">WhatsApp Cloud API</button>
+            <button type="button" class="chip" data-pillar="pillar-b" data-msg="Direct slot scheduling &amp; no-show recovery reminders synced to WhatsApp (Pillar B).">Cal.com &amp; Calendly</button>
+            <button type="button" class="chip" data-pillar="pillar-c" data-msg="Educational IG carousels, Story Highlights &amp; kinetic motion ad reels (Pillar C).">Motion Reels Studio</button>
+            <button type="button" class="chip" data-pillar="pillar-c" data-msg="Competitor creative analysis, offer hooks &amp; conversion copywriting across verticals (Pillar C).">Meta Ad Library</button>
           </div>
           <div id="chip-readout" class="chip-readout" aria-live="polite"></div>
         </div>
@@ -587,62 +620,78 @@
     <section class="dark-band" id="pillars">
       <div class="wrap">
         <div class="sec-head rv">
-          <div class="mono-l">II · Three Connected Service Pillars</div>
-          <h2>One coherent ecosystem for modern business operations.</h2>
+          <div class="mono-l">II · Three Connected Growth Pillars</div>
+          <h2>Demand, trust, and sub-10-second conversion—working as one engine.</h2>
         </div>
 
         <div class="bento-2">
           <article class="d-card rv rv-d1" id="pillar-a">
             <div class="d-card-img-wrap">
-              <img class="d-card-img" src="assets/plate-web-dev-v2.jpg" alt="Website Development" />
+              <div class="arch-plate" aria-label="Paid Acquisition and Local Maps Growth telemetry">
+                <div class="ap-top"><span>Acquisition &amp; Maps Telemetry</span><span class="ap-badge">Live Demand</span></div>
+                <div class="ap-grid">
+                  <div class="ap-tile"><span>Meta + Google</span><b>Search &amp; IG</b><small>City Intent</small></div>
+                  <div class="ap-tile"><span>Google Maps</span><b>Map-Pack</b><small>Local Ranking</small></div>
+                  <div class="ap-tile"><span>Reputation</span><b>5★ Capture</b><small>Automated</small></div>
+                </div>
+                <div class="ap-foot"><span>High-intent ad clicks + top local map visibility</span><i>5–10d Launch</i></div>
+              </div>
             </div>
             <div class="d-card-in">
               <div>
                 <div class="mono-l">Service Pillar A</div>
-                <h3>Website Development</h3>
-                <p>Professional digital experiences that clearly communicate your value, establish undeniable authority, and make it easy for visitors to take action. From corporate flagships to high-converting landing pages and responsive frontend systems.</p>
+                <h3>Paid Acquisition &amp; Local Growth</h3>
+                <p>Targeted Meta (IG/FB) and Google Search campaigns paired with Google Business Profile Map-Pack SEO and automated 5-star review recapture—so high-intent buyers in your city find and pick you first.</p>
               </div>
               <div class="d-card-bot">
-                <div class="flow"><span>Brand Presence</span><i></i><span>Fast Frontend</span><i></i><span>Enquiry Systems</span></div>
+                <div class="flow"><span>Meta &amp; Google Ads</span><i></i><span>Maps Pack SEO</span><i></i><span>5-Star Reviews</span></div>
                 <ul class="chk-list">
-                  <li>✓ Sub-second load speeds &amp; mobile-first UX</li>
-                  <li>✓ High-intent conversion copy &amp; lead forms</li>
+                  <li>✓ Local-intent Meta &amp; Google Search campaigns</li>
+                  <li>✓ GBP Map ranking &amp; automated review capture</li>
                 </ul>
               </div>
             </div>
           </article>
 
-          <article class="d-card rv rv-d2" id="pillar-b">
+          <article class="d-card rv rv-d2" id="pillar-c">
             <div class="d-card-img-wrap">
-              <img class="d-card-img" src="assets/plate-custom-crm-v2.jpg" alt="Custom CRM Development" />
+              <div class="arch-plate" aria-label="Authority Social Content and Motion Ad Studio deliverables">
+                <div class="ap-top"><span>Authority &amp; Motion Studio</span><span class="ap-badge">Creative Ops</span></div>
+                <div class="ap-grid">
+                  <div class="ap-tile"><span>Carousels</span><b>Authority</b><small>1080×1350</small></div>
+                  <div class="ap-tile"><span>Highlights</span><b>Trust Kit</b><small>IG Bio + Pins</small></div>
+                  <div class="ap-tile"><span>Motion Ads</span><b>9:16 Reels</b><small>Ad Hooks</small></div>
+                </div>
+                <div class="ap-foot"><span>Monthly creative drops · Client-owned source files</span><i>8–12+ / mo</i></div>
+              </div>
             </div>
             <div class="d-card-in">
               <div>
-                <div class="mono-l">Service Pillar B</div>
-                <h3>Custom CRM Development</h3>
-                <p>Customer relationship management systems adapted directly to your business workflows. Centralize leads, organize custom sales pipelines, assign reps, track follow-ups, and monitor live dashboards without rigid SaaS seat licenses.</p>
+                <div class="mono-l">Service Pillar C</div>
+                <h3>Authority Content &amp; Motion Studio</h3>
+                <p>Done-for-you monthly Instagram carousels, Story Highlight conversion funnels, kinetic motion ad reels, and founder positioning—building instant authority before a prospect ever speaks to your desk.</p>
               </div>
               <div class="d-card-bot">
-                <div class="flow"><span>Central Database</span><i></i><span>Sales Pipelines</span><i></i><span>Team Tracking</span></div>
+                <div class="flow"><span>IG Carousels</span><i></i><span>Motion Reels</span><i></i><span>Ad Creatives</span></div>
                 <ul class="chk-list">
-                  <li>✓ Zero per-seat recurring fees &amp; 100% data ownership</li>
-                  <li>✓ Tailored stages, field apps &amp; executive dashboards</li>
+                  <li>✓ Monthly short-form reels &amp; authority carousels</li>
+                  <li>✓ Story Highlight trust kits &amp; ad creative packs</li>
                 </ul>
               </div>
             </div>
           </article>
         </div>
 
-        <article class="c3-band rv" id="pillar-c">
+        <article class="c3-band rv" id="pillar-b">
           <div class="c3-copy">
-            <div class="mono-l">Service Pillar C</div>
-            <h3 style="font-family:var(--s);font-size:40px;font-weight:400;line-height:1.04;margin:8px 0 12px;">Backend Revenue Engine</h3>
-            <p style="color:#C7C1B8;font-size:15px;max-width:48ch;">The connective technical infrastructure behind your business. Low-latency webhooks, two-way API integrations, instant owner alerts (Telegram/WhatsApp), and multi-step automated workflows that keep operations dependable.</p>
-            <div class="flow" style="margin:18px 0;"><span>API Bridges</span><i></i><span>Data Processing</span><i></i><span>Automated Logic</span></div>
+            <div class="mono-l">Service Pillar B · Featured Conversion Layer</div>
+            <h3 style="font-family:var(--s);font-size:40px;font-weight:400;line-height:1.04;margin:8px 0 12px;">WhatsApp &amp; Conversion Ops</h3>
+            <p style="color:#C7C1B8;font-size:15px;max-width:48ch;">Turn cold ad clicks and after-hours enquiries into booked appointments automatically. We configure no-code WATI/Interakt WhatsApp qualification flows, no-show reminders, dead-lead reactivation broadcasts, and front-desk closing playbooks—placing inside your existing tools in days.</p>
+            <div class="flow" style="margin:18px 0;"><span>Sub-10s Triage</span><i></i><span>Follow-Up &amp; Scripts</span><i></i><span>Booked Calls</span></div>
             <ul class="chk-list">
-              <li>✓ &lt;10s WhatsApp Speed-to-Lead qualification triage</li>
-              <li>✓ Instant Telegram &amp; WhatsApp owner dispatch</li>
-              <li>✓ Two-way CRM sync &amp; ad algorithm retargeting</li>
+              <li>✓ &lt;10s automated WhatsApp qualification &amp; slot booking</li>
+              <li>✓ Dead-lead database reactivation &amp; no-show recovery</li>
+              <li>✓ Proven front-desk WhatsApp &amp; call objection playbooks</li>
             </ul>
           </div>
           <div class="wa-box" id="wa" role="img" aria-label="Simulated WhatsApp conversation">
@@ -669,9 +718,9 @@
                 <button type="button" class="cur-btn" data-cur="GBP" aria-pressed="false">£ GBP</button>
               </div>
             </div>
-            <div class="range-row"><label for="sp">Monthly ad spend <output id="spo"></output></label><input id="sp" type="range" min="50000" max="2500000" step="25000" value="500000"></div>
-            <div class="range-row"><label for="ld">Monthly inbound leads <output id="ldo"></output></label><input id="ld" type="range" min="20" max="1000" step="10" value="200"></div>
-            <div class="range-row"><label for="dv">Average deal value <output id="dvo"></output></label><input id="dv" type="range" min="50000" max="5000000" step="50000" value="800000"></div>
+            <div class="range-row"><label for="sp">Monthly ad spend <output id="spo"></output></label><input id="sp" type="range" min="25000" max="1500000" step="25000" value="75000"></div>
+            <div class="range-row"><label for="ld">Monthly inbound leads <output id="ldo"></output></label><input id="ld" type="range" min="20" max="1000" step="10" value="120"></div>
+            <div class="range-row"><label for="dv">Average deal value <output id="dvo"></output></label><input id="dv" type="range" min="15000" max="2500000" step="15000" value="60000"></div>
             <div class="range-row"><label for="cr">Close rate on contacted leads <output id="cro"></output></label><input id="cr" type="range" min="5" max="40" step="1" value="20"></div>
             <div>
               <div class="mono" style="margin-bottom:8px;">Current response time</div>
@@ -690,18 +739,18 @@
               <div class="big-val" id="lk">₹0</div>
             </div>
             <div class="out-row">
-              <div class="mono-l">VEQTRO recapture potential (+76%)</div>
-              <div class="big-val" id="rc" style="font-size:48px;color:#6EE7B7;">₹0</div>
+              <div class="mono-l">Estimated recoverable share</div>
+              <div class="big-val" id="rc" style="font-size:clamp(34px,4.5vw,48px);color:#6EE7B7;">₹0</div>
             </div>
             <div class="out-row">
               <div class="mono-l">Ad spend wasted per year</div>
-              <div class="big-val" id="aw" style="font-size:38px;color:#F5EFEB;">₹0</div>
+              <div class="big-val" id="aw" style="font-size:clamp(28px,4vw,38px);color:#F5EFEB;">₹0</div>
             </div>
             <div class="out-btns">
               <button class="btn btn-copper" id="boom" type="button">Recapture it</button>
               <button class="btn btn-outline-d" id="dl" type="button">Board Tear-Sheet</button>
             </div>
-            <p style="font-family:var(--m);font-size:11px;color:#8B8580;">Model: leads × 12 × decay × close rate × deal value. Decay rates by response time are VEQTRO's working figures; close rate is your input. An estimate, not a guarantee.</p>
+            <p style="font-family:var(--m);font-size:11px;color:#8B8580;">Model: leads × 12 × response decay × close rate × deal value (with illustrative 75% recovery benchmark). All rates depend on your team &amp; offer — an estimate for planning, not a guarantee.</p>
           </div>
         </div>
       </div>
@@ -711,9 +760,9 @@
     <section class="price-sec" id="pricing">
       <div class="wrap">
         <div class="price-top rv">
-          <div class="mono">IV · Commercial Architecture &amp; Core Services</div>
-          <h2>Three Core Pillars. Modular Scope. Zero Lock-In.</h2>
-          <p style="color:var(--muted);">Each service pillar is independently purchasable or deployable as an integrated full-stack ecosystem. Transparent starting prices, optional service-specific retainers, and clear milestone terms.</p>
+          <div class="mono">IV · Commercial Architecture &amp; Growth Pillars</div>
+          <h2>Three Growth Pillars. Modular Scope. Zero Lock-In.</h2>
+          <p style="color:var(--muted);">Each growth pillar can be launched individually or combined into a unified demand and conversion system—working seamlessly on top of your existing website or booking workflow.</p>
           <div class="cur-box">
             <div class="mono" style="margin-bottom:8px;">Display currency</div>
             <div class="cur-seg" role="group" aria-label="Select pricing currency">
@@ -726,19 +775,19 @@
 
         <div class="banner-strip rv">
           <div>
-            <div class="mono-l">Full-Stack Ecosystem Advantage</div>
-            <h3 style="font-family:var(--s);font-size:30px;font-weight:400;margin:4px 0;">10% Off Combined One-Time Development Fees</h3>
-            <p style="font-size:13.5px;color:#B4AEA6;">When contracting all three core development services (Website + Custom CRM + Backend Revenue Engine) together in a single engagement.</p>
+            <div class="mono-l">Full Growth Ecosystem Advantage</div>
+            <h3 style="font-family:var(--s);font-size:30px;font-weight:400;margin:4px 0;">10% Off Combined Setup &amp; Launch Fees</h3>
+            <p style="font-size:13.5px;color:#B4AEA6;">When contracting all three growth pillars (Paid Acquisition + WhatsApp Conversion Ops + Content Studio) together in a single engagement.</p>
           </div>
-          <button class="btn btn-copper" type="button" data-plan="Full-Stack 3-Pillar Bundle (10% Off)" data-open>Scope Full Bundle →</button>
+          <button class="btn btn-copper" type="button" data-plan="Full 3-Pillar Growth Bundle (10% Off)" data-open>Scope Full Bundle →</button>
         </div>
 
         <div class="pilot-strip rv rv-d1">
           <div>
-            <div class="mono">Quick-Start Pilot · 5–7 Days Live</div>
-            <p style="font-size:14px;margin-top:3px;">Want to prove ROI before committing to a full build? Start with a single-workflow <b>Speed-to-Lead Pilot</b> (Website Form + Instant WhatsApp Bridge + Owner Alerts) from <b>₹15,000</b>.</p>
+            <div class="mono">Quick-Start Growth Pilot · 5–7 Days Live</div>
+            <p style="font-size:14px;margin-top:3px;">Want to test before a full retainer? Start with a single-channel <b>Speed-to-Lead &amp; Maps Audit Pilot</b> (GBP Optimization + Instant WhatsApp Flow + Sales Script) from <b>₹15,000</b>.</p>
           </div>
-          <button class="btn btn-dark" type="button" data-plan="Speed-to-Lead Pilot (₹15,000)" data-open>Book Pilot Walkthrough →</button>
+          <button class="btn btn-dark" type="button" data-plan="Growth &amp; Conversion Pilot (₹15,000)" data-open>Book Pilot Walkthrough →</button>
         </div>
 
         <div class="price-grid">
@@ -746,23 +795,23 @@
           <article class="pr-card rv rv-d1">
             <div>
               <div class="pr-head">
-                <div class="mono">Service A · Digital Presence</div>
-                <h3>Website Development</h3>
-                <p class="pr-desc">High-performance digital experiences that clearly communicate value, establish authority, and convert qualified visitors.</p>
+                <div class="mono">Service A · Demand &amp; Map Pack</div>
+                <h3>Ads &amp; Local SEO</h3>
+                <p class="pr-desc">Meta &amp; Google Search campaigns paired with Google Business Profile optimization and 5-star review capture.</p>
               </div>
-              <div class="pr-val" data-usd="$300–$500" data-inr="₹25,000–₹40,000" data-gbp="£250–£400">₹25,000–₹40,000</div>
-              <div class="pr-ret"><span class="pr-ret-v" data-usd="+$40–$90/mo" data-inr="+₹3,000–₹7,500/mo" data-gbp="+£30–£75/mo">+₹3,000–₹7,500/mo</span> optional retainer</div>
-              <div class="pr-sla">7–14 Days Delivery · Maintenance &amp; Uptime SLA</div>
+              <div class="pr-val" data-usd="$200–$350" data-inr="₹15,000–₹30,000" data-gbp="£160–£280">₹15,000–₹30,000</div>
+              <div class="pr-ret"><span class="pr-ret-v" data-usd="+$240–$540/mo" data-inr="+₹20,000–₹45,000/mo" data-gbp="+£190–£430/mo">+₹20,000–₹45,000/mo</span> optional retainer</div>
+              <div class="pr-sla">5–10 Days Launch · Weekly CPL &amp; Map Telemetry</div>
               <ul class="pr-features">
-                <li><span>✓</span><span><b>Essential (₹25k–₹40k):</b> 3–5 core pages, responsive frontend, friction-free forms, SEO baseline</span></li>
-                <li><span>✓</span><span><b>Custom (₹40k–₹75k):</b> Bespoke UI, interactive estimators/calculators, CMS, dynamic API bridges</span></li>
-                <li><span>✓</span><span><b>Advanced (₹75k+):</b> Custom web apps, e-commerce, multi-branch routing</span></li>
-                <li><span>✓</span><span><b>Optional Retainer:</b> Uptime monitoring, security patches &amp; updates (up to 3 hrs/mo)</span></li>
+                <li><span>✓</span><span><b>Local SEO &amp; Reviews (₹15k–₹25k):</b> GBP audit, Map-Pack ranking &amp; 5-star review capture</span></li>
+                <li><span>✓</span><span><b>Meta + Google Ads (₹20k–₹30k):</b> Campaign setup, ad testing &amp; conversion tracking</span></li>
+                <li><span>✓</span><span><b>Monthly Ads + GBP (₹20k–₹45k/mo):</b> Weekly optimization &amp; lead cost control</span></li>
+                <li><span>✓</span><span><b>GBP-Only Retainer:</b> Ongoing Maps &amp; reputation ops (+₹7,500–₹15,000/mo)</span></li>
               </ul>
             </div>
             <div>
-              <div class="pr-scope" style="margin-bottom:14px;"><b>Scope Limit:</b> Quoted per requirements · Excludes full custom web apps · Hosting &amp; domain client-provided</div>
-              <button class="btn btn-outline" type="button" data-plan="Website Development" data-open style="width:100%;">Request Website Quote →</button>
+              <div class="pr-scope" style="margin-bottom:14px;"><b>Scope Limit:</b> Ad spend paid directly by client in your own Meta &amp; Google Ads billing accounts</div>
+              <button class="btn btn-outline" type="button" data-plan="Paid Ads &amp; Local Maps SEO" data-open style="width:100%;">Request Ads &amp; SEO Plan →</button>
             </div>
           </article>
 
@@ -770,23 +819,23 @@
           <article class="pr-card featured rv rv-d2">
             <div>
               <div class="pr-head">
-                <div class="mono-l">Service B · CRM &amp; Pipeline Systems</div>
-                <h3>Custom CRM Development</h3>
-                <p class="pr-desc">Customer relationship management adapted directly to your sales workflows—centralize leads and eliminate SaaS seat fees.</p>
+                <div class="mono-l">Service B · Speed-to-Lead &amp; Scripts</div>
+                <h3>WhatsApp &amp; Conversion</h3>
+                <p class="pr-desc">No-code sub-10s WhatsApp qualification, reminders, dead-lead reactivation, and front-desk closing playbooks.</p>
               </div>
-              <div class="pr-val" data-usd="$900–$1,200" data-inr="₹75,000–₹1,00,000" data-gbp="£750–£1,000">₹75,000–₹1,00,000</div>
-              <div class="pr-ret"><span class="pr-ret-v" data-usd="+$90–$180/mo" data-inr="+₹7,500–₹15,000/mo" data-gbp="+£75–£150/mo">+₹7,500–₹15,000/mo</span> optional retainer</div>
-              <div class="pr-sla">14–21 Days Delivery · Pipeline Health SLA</div>
+              <div class="pr-val" data-usd="$250–$420" data-inr="₹20,000–₹35,000" data-gbp="£200–£330">₹20,000–₹35,000</div>
+              <div class="pr-ret"><span class="pr-ret-v" data-usd="+$90–$220/mo" data-inr="+₹7,500–₹18,000/mo" data-gbp="+£75–£175/mo">+₹7,500–₹18,000/mo</span> optional retainer</div>
+              <div class="pr-sla">5–12 Days Launch · Sub-10s Response Target</div>
               <ul class="pr-features" style="color:#E5DFD7;">
-                <li><span>✓</span><span><b>Basic Lead CRM (₹75k–₹1L):</b> Centralized database, pipeline tracking, lead capture</span></li>
-                <li><span>✓</span><span><b>Custom CRM (₹1L–₹2L):</b> Multi-pipeline stages, auto-assignment, role permissions, custom dashboards</span></li>
-                <li><span>✓</span><span><b>Advanced (₹2L+):</b> Multi-branch relational models, audit trails, bidirectional sync</span></li>
-                <li><span>✓</span><span><b>Optional Retainer:</b> Permissions, indexing &amp; forensic audits (up to 6 hrs/mo)</span></li>
+                <li><span>✓</span><span><b>WhatsApp &amp; Scripts (₹20k–₹35k):</b> WATI/Interakt flows, triage &amp; objection playbook</span></li>
+                <li><span>✓</span><span><b>Reactivation Ops (₹35k–₹60k):</b> Reminders, no-show recovery &amp; old-lead revival blasts</span></li>
+                <li><span>✓</span><span><b>Sales Audit Add-On:</b> 3-page Revenue Leak Audit &amp; desk training scripts</span></li>
+                <li><span>✓</span><span><b>Optional Retainer:</b> Flow tuning &amp; monthly campaign broadcasts (+₹7.5k–₹18k/mo)</span></li>
               </ul>
             </div>
             <div>
-              <div class="pr-scope" style="margin-bottom:14px;"><b>Scope Limit:</b> Tailored to agreed SOW · Excludes universal SaaS licenses · Dedicated cloud DB client-managed</div>
-              <button class="btn btn-copper" type="button" data-plan="Custom CRM" data-open style="width:100%;">Request CRM Quote →</button>
+              <div class="pr-scope" style="margin-bottom:14px;"><b>Scope Limit:</b> Configured over client WATI/Interakt &amp; Meta credits (zero costly software rewrite required)</div>
+              <button class="btn btn-copper" type="button" data-plan="WhatsApp &amp; Conversion Ops" data-open style="width:100%;">Request Conversion Plan →</button>
             </div>
           </article>
 
@@ -794,23 +843,23 @@
           <article class="pr-card rv rv-d3">
             <div>
               <div class="pr-head">
-                <div class="mono">Service C · Backend Automation</div>
-                <h3>Backend Revenue Engine</h3>
-                <p class="pr-desc">The connective backend infrastructure, APIs, and automated workflows that link systems and eliminate repetitive manual work.</p>
+                <div class="mono">Service C · Reels, Carousels &amp; Brand</div>
+                <h3>Content &amp; Motion Studio</h3>
+                <p class="pr-desc">Educational Instagram carousels, Story Highlight conversion kits, and kinetic motion ad reels that build trust.</p>
               </div>
-              <div class="pr-val" data-usd="$600–$900" data-inr="₹50,000–₹75,000" data-gbp="£500–£750">₹50,000–₹75,000</div>
-              <div class="pr-ret"><span class="pr-ret-v" data-usd="+$120–$240+/mo" data-inr="+₹10,000–₹20,000+/mo" data-gbp="+£100–£200+/mo">+₹10,000–₹20,000+/mo</span> optional retainer</div>
-              <div class="pr-sla">7–14 Days Delivery · 24/7 Webhook Monitoring</div>
+              <div class="pr-val" data-usd="$300–$550" data-inr="₹25,000–₹45,000" data-gbp="£240–£440">₹25,000–₹45,000</div>
+              <div class="pr-ret"><span class="pr-ret-v" data-usd="+$220–$420/mo" data-inr="+₹18,000–₹35,000/mo" data-gbp="+£175–£330/mo">+₹18,000–₹35,000/mo</span> optional retainer</div>
+              <div class="pr-sla">7–14 Days Launch · Monthly Creative Drops</div>
               <ul class="pr-features">
-                <li><span>✓</span><span><b>Basic Capture (₹50k–₹75k):</b> Low-latency intake, Telegram/Email owner alert, DB logging</span></li>
-                <li><span>✓</span><span><b>Integrated (₹75k–₹2L):</b> 2-way CRM sync, WhatsApp Cloud API, PDF quote generator</span></li>
-                <li><span>✓</span><span><b>Advanced (₹2L+):</b> Serverless microservices, ERP sync, AI qualification triage</span></li>
-                <li><span>✓</span><span><b>Optional Retainer:</b> 24/7 webhook monitoring &amp; retry queues (up to 10 hrs/mo)</span></li>
+                <li><span>✓</span><span><b>Social Authority Kit (₹25k–₹45k):</b> 10 carousels, Story Highlights &amp; positioning guide</span></li>
+                <li><span>✓</span><span><b>Motion Ad Packs:</b> Kinetic short-form demo reels &amp; high-contrast static ads</span></li>
+                <li><span>✓</span><span><b>Monthly Creative Retainer:</b> 8 assets/mo Starter (4 reels + 4 carousels/ads) or 12+ Scale</span></li>
+                <li><span>✓</span><span><b>100% Brand Ownership:</b> All PSD/PNG/MP4 renders &amp; copy delivered cleanly</span></li>
               </ul>
             </div>
             <div>
-              <div class="pr-scope" style="margin-bottom:14px;"><b>Scope Limit:</b> Scoped per API complexity · Meta API credits client-funded · No promised autonomous revenue</div>
-              <button class="btn btn-outline" type="button" data-plan="Backend Revenue Engine" data-open style="width:100%;">Request Backend Quote →</button>
+              <div class="pr-scope" style="margin-bottom:14px;"><b>Scope Limit:</b> Graphic/motion ad production, positioning copy &amp; IG conversion structure</div>
+              <button class="btn btn-outline" type="button" data-plan="Social Content &amp; Motion Studio" data-open style="width:100%;">Request Content Plan →</button>
             </div>
           </article>
         </div>
@@ -821,25 +870,25 @@
     <section class="audit-tabs-sec">
       <div class="wrap">
         <div class="sec-head rv">
-          <div class="mono">V · Confidential 3-page forensic audit</div>
-          <h2>Three pages. Every leak located, scored and scheduled.</h2>
+          <div class="mono">V · Confidential 3-page growth &amp; leak audit</div>
+          <h2>Three pages. Every funnel leak located, scored and scheduled.</h2>
         </div>
         <div class="tabs" role="tablist" aria-label="Audit pages">
-          <button role="tab" id="t1" aria-controls="p1" aria-selected="true">1 · Velocity &amp; Intake</button>
-          <button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">2 · CRM SLA</button>
-          <button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">3 · 30-Day Roadmap</button>
+          <button role="tab" id="t1" aria-controls="p1" aria-selected="true">1 · Ad &amp; Maps Visibility</button>
+          <button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">2 · WhatsApp &amp; Intake Speed</button>
+          <button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">3 · 30-Day Growth Roadmap</button>
         </div>
         <div class="panel" id="p1" role="tabpanel" aria-labelledby="t1">
-          <div><div class="mono">Page 1</div><h3>Velocity &amp; Intake Leak Detection</h3><p style="color:var(--muted);">A secret-shopper audit: we enquire through every path your ads point to and time what happens next.</p></div>
-          <ul><li>First-response time per channel: form, WhatsApp, call</li><li>Where the enquiry stalled or went unanswered</li><li>Out-of-hours behaviour</li></ul>
+          <div><div class="mono">Page 1</div><h3>Paid Ad &amp; Google Maps Leakage</h3><p style="color:var(--muted);">We inspect your active Meta/Google visibility, Google Business Profile rank gaps, and public patient/client complaint themes.</p></div>
+          <ul><li>Active Meta Ad Library &amp; landing friction audit</li><li>Google Maps rating &amp; review response bottlenecks</li><li>Creative &amp; positioning gaps vs top local rivals</li></ul>
         </div>
         <div class="panel" id="p2" role="tabpanel" aria-labelledby="t2" hidden>
-          <div><div class="mono">Page 2</div><h3>CRM Zero-Drop SLA Scorecard</h3><p style="color:var(--muted);">We trace every test lead from capture to CRM record and mark each handoff that fails or lags.</p></div>
-          <ul><li>Lead-to-record match and duplicate check</li><li>Stage-update latency, both directions</li><li>Owner assignment and follow-up SLA</li></ul>
+          <div><div class="mono">Page 2</div><h3>WhatsApp &amp; Follow-Up Speed Scorecard</h3><p style="color:var(--muted);">We test every enquiry path—ad click, WhatsApp, form, and DM—measuring after-hours delay and qualification leaks.</p></div>
+          <ul><li>Sub-10s WhatsApp greeting &amp; booking readiness check</li><li>Dead-lead reactivation &amp; no-show reminder audit</li><li>Front-desk WhatsApp &amp; phone objection script review</li></ul>
         </div>
         <div class="panel" id="p3" role="tabpanel" aria-labelledby="t3" hidden>
-          <div><div class="mono">Page 3</div><h3>Custom 30-Day Recapture Roadmap</h3><p style="color:var(--muted);">The fixes, ordered by recovered revenue per week of effort, with owners and dates.</p></div>
-          <ul><li>Week 1: intake speed and WhatsApp qualification</li><li>Week 2: CRM sync and SLA alerts</li><li>Weeks 3–4: estimator, field app, reporting</li></ul>
+          <div><div class="mono">Page 3</div><h3>Custom 30-Day Recapture Roadmap</h3><p style="color:var(--muted);">The highest-ROI growth fixes ordered by speed to deploy, with weekly milestones and creative/script deliverables.</p></div>
+          <ul><li>Week 1: GBP Maps tuning &amp; instant WhatsApp flow</li><li>Week 2: Meta/Google ad launch &amp; creative angles</li><li>Weeks 3–4: Review capture, reactivation &amp; reels cadence</li></ul>
         </div>
       </div>
     </section>
@@ -849,11 +898,11 @@
       <div class="wrap">
         <div class="close-card rv">
           <div class="close-copy">
-            <div class="mono-l">VI · Deployment Capacity</div>
-            <h2 style="font-family:var(--s);font-size:clamp(40px,4.6vw,60px);font-weight:400;line-height:0.98;margin:10px 0;">Stop losing high-ticket clients to slow follow-up.</h2>
+            <div class="mono-l">VI · Growth Desk Capacity</div>
+            <h2 style="font-family:var(--s);font-size:clamp(40px,4.6vw,60px);font-weight:400;line-height:0.98;margin:10px 0;">Stop paying for clicks that die in an unmonitored inbox.</h2>
             <div class="slots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-            <p style="color:#B4AEA6;font-size:15.5px;margin-bottom:26px;">Bespoke engineering &amp; white-glove managed infrastructure. Strictly 4 client deployments per month to guarantee dedicated senior engineers for every rollout.</p>
-            <button class="btn btn-copper" type="button" data-open>Request Forensic Audit →</button>
+            <p style="color:#B4AEA6;font-size:15.5px;margin-bottom:26px;">Focused acquisition, content &amp; conversion sprints. Strictly 4 new growth partners onboarded per month for hands-on campaign &amp; creative quality.</p>
+            <button class="btn btn-copper" type="button" data-open>Request Growth Audit →</button>
           </div>
           <div class="close-img-wrap"><img src="assets/plate-lens.jpg" alt="VEQTRO Diagnostic Lens" /></div>
         </div>
@@ -867,26 +916,25 @@
         <div>
           <a href="#top" class="mono-l" style="font-size:24px;letter-spacing:.22em;text-decoration:none;font-weight:700;">VEQTRO</a>
           <div class="mono-l" style="margin-top:6px;font-size:10.5px;">Intelligence meets infrastructure</div>
-          <p style="font-size:13.5px;color:#A6A098;margin-top:14px;">Bespoke speed-to-lead architecture and revenue operations engineered for high-ticket service firms, private healthcare, and enterprise teams globally.</p>
+          <p style="font-size:13.5px;color:#A6A098;margin-top:14px;">Client acquisition, Google Maps SEO, sub-10s WhatsApp conversion ops, and authority motion content studio built for high-ticket service brands.</p>
         </div>
         <div>
-          <div class="mono-l">Architecture</div>
+          <div class="mono-l">Growth Pillars</div>
           <ul class="ft-links">
-            <li><a href="#pillars">Website Development</a></li>
-            <li><a href="#pillars">Custom CRM Development</a></li>
-            <li><a href="#pillars">Backend Revenue Engine</a></li>
+            <li><a href="#pillars">Paid Ads &amp; Maps SEO</a></li>
+            <li><a href="#pillars">WhatsApp &amp; Conversion Ops</a></li>
+            <li><a href="#pillars">Content &amp; Motion Studio</a></li>
             <li><a href="#estimator">Revenue Leak Estimator</a></li>
-            <li><a href="#pricing">Systems &amp; Pricing</a></li>
-            <li><a href="#audit-cta" data-open>3-Page Forensic Audit</a></li>
+            <li><a href="#pricing">Plans &amp; Pricing</a></li>
           </ul>
         </div>
         <div>
           <div class="mono-l">Trust &amp; Governance</div>
           <ul class="ft-links">
-            <li>• HTTPS Webhook Transport</li>
-            <li>• Meta Cloud API Integration</li>
-            <li>• Dedicated Client Database</li>
-            <li>• No Third-Party Ad Brokering</li>
+            <li>• Ad Accounts Stay Client-Owned</li>
+            <li>• Transparent Milestone Scopes</li>
+            <li>• Verified Consent &amp; Opt-In Flows</li>
+            <li>• Zero Unrealistic ROAS Promises</li>
           </ul>
         </div>
         <div>
@@ -894,13 +942,13 @@
           <ul class="ft-links">
             <li><a href="https://www.instagram.com/veqtro.ai/" target="_blank" rel="noopener noreferrer">Instagram (@veqtro.ai)</a></li>
             <li><a href="https://www.facebook.com/profile.php?id=61590175846298" target="_blank" rel="noopener noreferrer">Facebook</a></li>
-            <li><a id="waDirectLink" href="https://wa.me/919363212934?text=Hi%20VEQTRO,%20interested%20in%20revenue%20infrastructure" target="_blank" rel="noopener noreferrer"><span id="waDirectText">WhatsApp Priority Line</span></a></li>
+            <li><a id="waDirectLink" href="https://wa.me/919363212934?text=Hi%20VEQTRO,%20interested%20in%20growth%20%26%20conversion%20systems" target="_blank" rel="noopener noreferrer"><span id="waDirectText">WhatsApp Priority Line</span></a></li>
             <li><a href="mailto:growth.veqtro@gmail.com">growth.veqtro@gmail.com</a></li>
           </ul>
         </div>
       </div>
       <div class="ft-bottom">
-        <span>&copy; 2026 VEQTRO AI Inc. All rights reserved. · Multi-Industry Revenue &amp; Backend Infrastructure</span>
+        <span>&copy; 2026 VEQTRO. All rights reserved. · Acquisition, Local Growth &amp; Conversion Ops</span>
         <div class="ft-legal">
           <button type="button" class="ft-leg-btn" data-modal="faq">FAQ</button>
           <button type="button" class="ft-leg-btn" data-modal="privacy">Privacy Policy</button>
@@ -913,7 +961,7 @@
 
   <!-- Modals: Audit Booking, Tear-Sheet, FAQ, Privacy, Terms, Payments -->
   <dialog id="m" aria-labelledby="mt">
-    <h3 id="mt">Request your forensic audit</h3>
+    <h3 id="mt">Request your Growth &amp; Leak Audit</h3>
     <div class="seg" role="group" aria-label="How to proceed"><button type="button" id="sg1" aria-pressed="true">Request audit</button><button type="button" id="sg2" aria-pressed="false">Book a call now</button></div>
     <div id="bk" hidden>
       <div id="bk-conf">
@@ -922,19 +970,19 @@
         <p style="font-family:var(--m);font-size:11px;color:#8B8580;margin-top:10px;">Opens in a new tab. Choose any open slot.</p>
       </div>
       <div id="bk-fallback" style="display:none">
-        <p style="font-size:14px;color:#C7C1B8;">Direct calendar consultations are scheduled individually by our senior engineering partners.</p>
-        <p style="margin:14px 0;line-height:1.6;color:#B4AEA6;font-size:13.5px;">Submit your infrastructure enquiry via the audit request form or email us at <a href="mailto:growth.veqtro@gmail.com" style="color:var(--copper-l);text-decoration:underline;">growth.veqtro@gmail.com</a>. We review your architecture and dispatch a direct calendar invitation within 2 business hours.</p>
+        <p style="font-size:14px;color:#C7C1B8;">Direct strategy consultations are scheduled individually by our growth strategists.</p>
+        <p style="margin:14px 0;line-height:1.6;color:#B4AEA6;font-size:13.5px;">Submit your request via the audit form or email us at <a href="mailto:growth.veqtro@gmail.com" style="color:var(--copper-l);text-decoration:underline;">growth.veqtro@gmail.com</a>. We review your funnel and dispatch a direct calendar invitation within 2 business hours.</p>
         <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;">
           <button class="btn btn-copper" type="button" id="bk-switch">Switch to Request Form</button>
-          <a class="btn btn-outline-d" href="mailto:growth.veqtro@gmail.com?subject=VEQTRO%20Infrastructure%20Consultation">Email Senior Desk</a>
+          <a class="btn btn-outline-d" href="mailto:growth.veqtro@gmail.com?subject=VEQTRO%20Growth%20Consultation">Email Growth Desk</a>
         </div>
       </div>
     </div>
     <form id="f">
-      <input type="hidden" name="package" id="pkgInput" value="General Forensic Audit">
+      <input type="hidden" name="package" id="pkgInput" value="General Growth &amp; Conversion Audit">
       <label>Company<input name="company" required autocomplete="organization"></label>
-      <label>Website URL<input name="url" type="url" required placeholder="https://" autocomplete="url"></label>
-      <label>Monthly ad budget<input name="budget" required inputmode="numeric" placeholder="e.g. 500000"></label>
+      <label>Website or Maps Link<input name="url" type="url" required placeholder="https://" autocomplete="url"></label>
+      <label>Monthly ad budget<input name="budget" required inputmode="numeric" placeholder="e.g. 75000"></label>
       <label>Email<input name="email" type="email" required autocomplete="email"></label>
       <label>WhatsApp number<input name="phone" type="tel" required autocomplete="tel" placeholder="+91…"></label>
       <p id="st" role="status" style="font-size:13px;color:var(--copper-l);min-height:18px;"></p>
@@ -950,7 +998,7 @@
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
         <div><small style="color:var(--muted);">Revenue leaked per year</small><div id="s1" style="font-family:var(--s);font-size:38px;color:var(--copper-brown);"></div></div>
-        <div><small style="color:var(--muted);">Recapture potential (+76%)</small><div id="s2" style="font-family:var(--s);font-size:38px;color:var(--green);"></div></div>
+        <div><small style="color:var(--muted);">Estimated recoverable share</small><div id="s2" style="font-family:var(--s);font-size:38px;color:var(--green);"></div></div>
       </div>
       <table class="sht"><tbody id="sin"></tbody></table>
       <p style="font-size:11.5px;color:var(--muted);">Model: leads × 12 × decay × close rate × deal value. Decay by response time is VEQTRO’s working figure; the other inputs are the reader’s own. A forecast for discussion, not a guarantee.</p>
@@ -978,21 +1026,21 @@
     </div>
     <div class="legal-body">
       <div class="faq-group">
-        <div class="faq-item" data-cat="pillars"><h4>1. What is VEQTRO?</h4><p>VEQTRO is a multi-industry technology and revenue infrastructure company. We engineer, deploy, and monitor the digital systems modern businesses depend on to attract high-intent enquiries, manage customer pipelines, automate backend processes, and eliminate operational friction across web, CRM, and communication channels.</p></div>
-        <div class="faq-item" data-cat="pillars"><h4>2. What are VEQTRO's three core service pillars?</h4><p><b>Service Pillar A — Website Development:</b> Professional digital flagships, high-converting landing pages, and responsive frontend systems that establish authority and capture enquiries.<br><b>Service Pillar B — Custom CRM Development:</b> Tailored customer databases, stage tracking, rep assignment, and automated sales pipelines adapted to your workflows without rigid SaaS seat licenses.<br><b>Service Pillar C — Backend Revenue Engine:</b> Low-latency webhooks, two-way API bridges, instant owner alerts (Telegram/WhatsApp), and &lt;10s automated qualification triage.</p></div>
-        <div class="faq-item" data-cat="pricing"><h4>3. What is the pricing structure across tiers?</h4><p>Pricing is service-specific and based on agreed deliverables:<br>• <b>Website Development:</b> ₹25,000–₹40,000 (Essential), ₹40,000–₹75,000 (Custom), ₹75,000+ (Advanced) · Optional maintenance retainer: ₹3,000–₹7,500/month.<br>• <b>Custom CRM Development:</b> ₹75,000–₹1,00,000 (Basic), ₹1,00,000–₹2,00,000 (Custom), ₹2,00,000+ (Advanced) · Optional maintenance retainer: ₹7,500–₹15,000/month.<br>• <b>Backend Revenue Engine:</b> ₹50,000–₹75,000 (Basic), ₹75,000–₹2,00,000 (Integrated), ₹2,00,000+ (Advanced) · Optional maintenance retainer: ₹10,000–₹20,000+/month.<br>All deliverables are adapted to the signed Statement of Work (SOW). We do not use generic, one-size-fits-all packages.</p></div>
-        <div class="faq-item" data-cat="pricing"><h4>4. How does the 10% Combined Service Discount work?</h4><p>When contracting all three core development services (Website Development + Custom CRM Development + Backend Revenue Engine) together in a single engagement, you receive an immediate 10% discount off the total combined one-time development fee. The discount applies to development fees; monthly retainers and third-party tools are funded separately.</p></div>
-        <div class="faq-item" data-cat="pricing"><h4>5. Are monthly maintenance retainers mandatory?</h4><p>No. Monthly retainers are completely optional and service-specific. If you contract Website Development, you may elect Website Maintenance without purchasing CRM or Backend retainers. Retainers cover continuous cloud monitoring, security patches, performance tuning, and capped monthly support hours.</p></div>
-        <div class="faq-item" data-cat="milestones"><h4>6. What are the commercial payment milestones?</h4><p>All development projects follow a clear milestone structure: a 50% project advance prior to engineering commencement, and the remaining 50% upon deliverable completion and passing the QA Gate before final handover. Invoices are payable within 7 calendar days. Statutory taxes (GST), where applicable, are additional.</p></div>
-        <div class="faq-item" data-cat="milestones"><h4>7. What is the cancellation and termination policy?</h4><p>Clients may cancel their ongoing monthly maintenance retainer at any time by providing 30 calendar days' written notice to growth.veqtro@gmail.com. Services and monitoring remain active throughout the 30-day notice period. One-time development fees are strictly non-refundable once implementation has commenced.</p></div>
-        <div class="faq-item" data-cat="pricing"><h4>8. Are third-party software subscriptions included?</h4><p>No. Third-party software subscriptions (such as cloud hosting compute, domain registration, CRM user seats, or Google Workspace) and Meta WhatsApp Cloud API conversation credits are funded directly by the client to their respective providers. VEQTRO configures, connects, and maintains the technical infrastructure.</p></div>
-        <div class="faq-item" data-cat="milestones"><h4>9. Who owns the intellectual property and client data?</h4><p>The client retains 100% exclusive, perpetual ownership of all CRM records, customer conversation histories, brand assets, code repositories, and custom qualification state machines deployed into their infrastructure. All client systems are deployed directly into client-controlled environments.</p></div>
-        <div class="faq-item" data-cat="pillars"><h4>10. How can I schedule a discovery call or request a walkthrough?</h4><p>You can click 'Request audit' or 'Explore Core Service Pillars' to open the consultation booking modal, pick a live slot via Calendly, or reach our senior engineering desk directly on WhatsApp at +91 93632 12934.</p></div>
+        <div class="faq-item" data-cat="pillars"><h4>1. What is VEQTRO?</h4><p>VEQTRO is a Client Acquisition, Local Authority &amp; Conversion Growth Partner for high-ticket service businesses. We run Paid Meta &amp; Google Ads, Google Maps SEO &amp; Review Recapture, no-code WhatsApp Conversion Ops, and Authority Social Reels that turn clicks into booked consultations.</p></div>
+        <div class="faq-item" data-cat="pillars"><h4>2. What are VEQTRO's three core growth pillars?</h4><p><b>Service Pillar A — Paid Acquisition &amp; Local Growth:</b> Meta (IG/FB) &amp; Google Search ads, Google Business Profile Map-Pack SEO, and automated 5-star review capture.<br><b>Service Pillar B — WhatsApp &amp; Conversion Ops:</b> No-code sub-10s WATI/Interakt WhatsApp flows, booking reminders, database reactivation &amp; front-desk objection scripts.<br><b>Service Pillar C — Authority Content &amp; Motion Ad Studio:</b> Monthly IG carousels, Story Highlights, kinetic reels, and creative testing.</p></div>
+        <div class="faq-item" data-cat="pricing"><h4>3. What is the pricing structure across pillars?</h4><p>Pricing is modular and transparent:<br>• <b>Paid Ads &amp; Local Maps SEO:</b> ₹15,000–₹30,000 kickoff/audit · Retainers ₹7,500–₹15,000/mo (Maps/Reviews) or ₹20,000–₹45,000+/mo (Full Meta/Google Ads).<br>• <b>WhatsApp &amp; Conversion Ops:</b> ₹20,000–₹35,000 flow &amp; script setup (₹35,000–₹60,000 full reactivation ops) · Optional retainer ₹7,500–₹18,000/mo.<br>• <b>Social Content &amp; Motion Studio:</b> ₹25,000–₹45,000 social kit · Monthly Reels/Creative retainer ₹18,000–₹35,000/mo.<br>All deliverables follow clear written scopes with zero lock-in.</p></div>
+        <div class="faq-item" data-cat="pricing"><h4>4. Do I need a new website or expensive software first?</h4><p>No. VEQTRO configures your Google Maps profile, Paid Ads, Creative Library, and no-code WATI/Interakt WhatsApp qualification flows directly alongside your existing website or booking calendar—so you launch in days without a custom software rebuild.</p></div>
+        <div class="faq-item" data-cat="pricing"><h4>5. Are monthly retainers mandatory?</h4><p>No. You can start with a standalone Growth Pilot (`₹15,000`) or one-time WhatsApp &amp; Creative setup without signing a long-term monthly contract. Monthly ad management or content retainers continue only while delivering clear value.</p></div>
+        <div class="faq-item" data-cat="milestones"><h4>6. What are the commercial payment milestones?</h4><p>One-time setup &amp; creative sprints follow a clear 50% advance prior to kickoff and 50% upon launch/handover. Monthly ad &amp; content retainers bill in advance per 30-day cycle, due within 7 calendar days. Statutory GST (18%), where applicable, is additional.</p></div>
+        <div class="faq-item" data-cat="milestones"><h4>7. What is the cancellation policy?</h4><p>Clients may cancel monthly retainers anytime with 30 calendar days' written notice to growth.veqtro@gmail.com. Ad accounts, creatives, and messaging flows stay active throughout the notice period. One-time setup fees are non-refundable once execution commences.</p></div>
+        <div class="faq-item" data-cat="pricing"><h4>8. Are ad spend and third-party subscriptions included?</h4><p>No. Meta/Google ad spend, WATI/Interakt platform fees (~₹1k–₹2.9k/mo), and Meta WhatsApp conversation credits are funded directly on the client's own billing method so you retain 100% transparency and control.</p></div>
+        <div class="faq-item" data-cat="milestones"><h4>9. Who owns the ad accounts, leads, creatives, and data?</h4><p>You retain 100% exclusive ownership of your Meta Business Manager, Google Ads account, Google Business Profile, lead lists, WhatsApp conversation histories, and all creative assets produced for your brand.</p></div>
+        <div class="faq-item" data-cat="pillars"><h4>10. How can I book a Growth Audit or Strategy Call?</h4><p>Click 'Request audit' or 'Explore Growth Pillars' to open the booking modal, choose a live slot via Calendly, or message us directly on WhatsApp at +91 93632 12934.</p></div>
       </div>
       <p id="faqNoMatch" style="display:none;color:#9E9891;font-style:italic;text-align:center;padding:1.5rem 0;">No questions match your filter. Contact us directly at growth.veqtro@gmail.com.</p>
     </div>
     <div class="dlg-foot">
-      <span class="mono-l">VEQTRO AI Inc. · Enterprise Knowledge Hub</span>
+      <span class="mono-l">VEQTRO · Growth &amp; Conversion Knowledge Hub</span>
       <button class="btn btn-outline-d" type="button" data-close-modal="modal-faq">Close FAQ</button>
     </div>
   </dialog>
@@ -1005,47 +1053,45 @@
     <div class="plugin-feature-box">
       <div class="plugin-badge-row">
         <span class="plugin-badge">✓ Secure HTTPS Transmission</span>
-        <span class="plugin-badge">✓ No Third-Party Ad Brokering</span>
-        <span class="plugin-badge">✓ Client-Owned Databases</span>
+        <span class="plugin-badge">✓ Client-Owned Ad Accounts</span>
+        <span class="plugin-badge">✓ Zero Lead Brokering</span>
         <span class="plugin-badge">✓ Transparent Intake</span>
       </div>
-      <p style="font-size:12.5px;color:#B4AEA6;margin:0;line-height:1.45;">VEQTRO collects prospective client inquiries solely to deliver requested diagnostic audits and coordinate consultations. We do not sell, broker, or monetize client data.</p>
+      <p style="font-size:12.5px;color:#B4AEA6;margin:0;line-height:1.45;">VEQTRO collects prospective client inquiries solely to deliver requested growth audits and consultations. We never sell or broker client data.</p>
     </div>
     <div class="legal-body">
-      <h4>1. Website Lead Ingestion &amp; Storage</h4><p>Prospective client inquiries submitted through our website forms (including contact phone number, company name, website URL, and inquiry details) are securely transmitted via HTTPS to our connected administrative Google Sheet (via SheetDB) and our internal Telegram notification desk. This information is used strictly by our team to review your inquiry and follow up regarding diagnostic audits and service proposals. We do not sell, rent, broker, or monetize submitted contact records.</p>
-      <h4>2. Client Systems &amp; Data Ownership</h4><p>When developing custom websites, CRM pipelines, or backend automation for contracted clients, all customer records, sales pipelines, and conversation histories are deployed directly into client-controlled accounts, cloud compute, or databases. The client retains 100% exclusive, perpetual ownership over their business data without vendor lock-in.</p>
-      <h4>3. WhatsApp &amp; Communication Protocols</h4><p>We initiate communications via phone, WhatsApp, or email solely in response to explicit inquiries submitted through this website or direct client messages. Prospects may request cessation of communications or record updates at any time by messaging or emailing us.</p>
-      <h4>4. Transport Security</h4><p>All website traffic and form submissions are transmitted over standard HTTPS with TLS encryption in transit. We do not process or store sensitive payment card information on web servers; commercial milestone payments are transacted via bank remittance.</p>
-      <h4>5. Inquiries &amp; Record Removal</h4><p>To request updates to or deletion of contact details submitted through this website, contact us at <a href="mailto:growth.veqtro@gmail.com" style="color:var(--copper-l);text-decoration:underline;">growth.veqtro@gmail.com</a>. We review and process verified requests promptly.</p>
+      <h4>1. Website Lead Ingestion &amp; Storage</h4><p>Inquiries submitted through our forms are transmitted via HTTPS to our internal administrative desk strictly to prepare your requested 3-page Growth &amp; Leak Audit or consultation.</p>
+      <h4>2. Client Accounts &amp; Asset Ownership</h4><p>All Meta/Google ad accounts, Google Business Profiles, WhatsApp WATI/Interakt instances, and lead records remain owned 100% inside client-controlled accounts without vendor lock-in.</p>
+      <h4>3. Communication Protocols</h4><p>We initiate phone, WhatsApp, or email follow-ups solely in response to explicit inquiries and honor opt-out/removal requests immediately.</p>
+      <h4>4. Inquiries &amp; Record Removal</h4><p>To update or delete submitted inquiry details, email <a href="mailto:growth.veqtro@gmail.com" style="color:var(--copper-l);text-decoration:underline;">growth.veqtro@gmail.com</a>.</p>
     </div>
     <div class="dlg-foot">
-      <span class="mono-l">VEQTRO AI Inc. · Privacy &amp; Data Transparency</span>
+      <span class="mono-l">VEQTRO · Privacy &amp; Data Transparency</span>
       <button class="btn btn-outline-d" type="button" data-close-modal="modal-privacy">Acknowledge &amp; Close</button>
     </div>
   </dialog>
 
   <dialog id="modal-terms" class="dlg-lg" aria-labelledby="terms-title">
     <div class="dlg-head">
-      <div><span class="dlg-badge">Legal SLA</span><h3 id="terms-title" style="margin:0;">Terms of Service &amp; Engineering SLA</h3></div>
+      <div><span class="dlg-badge">Commercial SLA</span><h3 id="terms-title" style="margin:0;">Terms of Service &amp; Growth SLA</h3></div>
       <button class="dlg-close" type="button" data-close-modal="modal-terms" aria-label="Close terms modal">&times;</button>
     </div>
     <div class="plugin-feature-box">
       <div class="plugin-badge-row">
-        <span class="plugin-badge">✓ 100% Client IP Ownership</span>
-        <span class="plugin-badge">✓ 10% Bundle Discount Terms</span>
-        <span class="plugin-badge">✓ Zero Lock-In Retainers</span>
+        <span class="plugin-badge">✓ 100% Client Ad &amp; Asset Ownership</span>
+        <span class="plugin-badge">✓ 10% Bundle Setup Discount</span>
+        <span class="plugin-badge">✓ No Guaranteed ROAS Claims</span>
       </div>
-      <p style="font-size:12.5px;color:#B4AEA6;margin:0;line-height:1.45;">Governs commercial deliverables across Service Pillar A (Websites), Pillar B (CRMs), and Pillar C (Backend Revenue Engines).</p>
+      <p style="font-size:12.5px;color:#B4AEA6;margin:0;line-height:1.45;">Governs commercial deliverables across Service Pillar A (Ads &amp; Maps SEO), Pillar B (WhatsApp &amp; Conversion Ops), and Pillar C (Content &amp; Motion Studio).</p>
     </div>
     <div class="legal-body">
-      <h4>1. Three Core Service Pillars &amp; Scope of Work</h4><p>VEQTRO is a multi-industry technology and revenue infrastructure company providing three modular, independently purchasable development services: (A) Website Development, (B) Custom CRM Development, and (C) Backend Revenue Engine. Deliverables are defined by service tier and strictly adapted to the signed proposal or Statement of Work (SOW). No service implies or provides unlimited development, unlimited support, or unlisted software licenses.</p>
-      <h4>2. Combined Service Discount</h4><p>Clients purchasing all three core development services (Website Development + Custom CRM Development + Backend Revenue Engine) together in a single engagement receive a 10% discount on the combined one-time development fees. The discount does not apply to monthly retainers, taxes, or third-party expenses, and cannot be stacked with other offers.</p>
-      <h4>3. One-Time Development vs. Optional Monthly Retainer</h4><p>Each service comprises an implementation development fee followed by an optional service-specific monthly maintenance retainer. The development fee covers architecture, UI/UX, database modeling, API configuration, and handover. The optional monthly retainer covers continuous cloud monitoring, security patches, performance tuning, and capped monthly support hours. Additional development is quoted separately.</p>
-      <h4>4. Monthly Engineering Allocation &amp; SLA</h4><p>Retainers include capped monthly support allocations based on the contracted service (up to 3 hours/mo for Website Development, up to 6 hours/mo for Custom CRM, up to 10 hours/mo for Backend Engine). Additional engineering hours are billed at standard agreed rate cards. Critical webhook and infrastructure downtime tickets receive priority triage response during business hours.</p>
-      <h4>5. 100% Client Intellectual Property &amp; Data Ownership</h4><p>The client retains exclusive, perpetual ownership of all CRM records, customer conversation histories, brand assets, code repositories, and custom qualification state machines deployed into their infrastructure. VEQTRO deploys client systems into client-controlled accounts without vendor lock-in.</p>
+      <h4>1. Growth Service Scope</h4><p>VEQTRO provides modular acquisition, local Google Maps SEO, social creative, and no-code WhatsApp conversion operations under fixed written SOWs with transparent deliverables.</p>
+      <h4>2. Honest Performance Disclosure</h4><p>VEQTRO installs proven campaign structures, rapid response flows, and conversion creatives, but never guarantees specific revenue, sales totals, or ROAS figures—commercial outcomes depend on market demand, offer pricing, and client sales execution.</p>
+      <h4>3. Combined Bundle Incentive</h4><p>Clients contracting all three growth setup scopes concurrently receive 10% off combined one-time setup fees (excludes monthly retainers, ad spend, third-party SaaS tools, and GST).</p>
+      <h4>4. 100% Ownership</h4><p>Clients retain perpetual ownership of ad accounts, lead records, scripts, and finished video/graphic assets upon final settlement.</p>
     </div>
     <div class="dlg-foot">
-      <span class="mono-l">VEQTRO AI Inc. · Commercial Legal Agreement</span>
+      <span class="mono-l">VEQTRO · Commercial Terms</span>
       <button class="btn btn-outline-d" type="button" data-close-modal="modal-terms">Acknowledge &amp; Close</button>
     </div>
   </dialog>
@@ -1058,22 +1104,17 @@
     <div class="plugin-feature-box">
       <span class="mono-l" style="font-size:10.5px;">Milestone Advance Architecture</span>
       <div class="milestone-track">
-        <div class="milestone-step"><b>Stage 1 · 50% Project Advance</b><p>Payable prior to commencement of engineering work to initiate architecture &amp; development.</p></div>
-        <div class="milestone-step"><b>Stage 2 · 50% Final Milestone</b><p>Payable upon completion of scoped deliverables and passing QA Gate verification before live handover.</p></div>
+        <div class="milestone-step"><b>Stage 1 · 50% Kickoff Advance</b><p>Payable prior to campaign, WhatsApp flow, or creative sprint commencement.</p></div>
+        <div class="milestone-step"><b>Stage 2 · 50% Launch Milestone</b><p>Payable upon QA pass and go-live handover of configured campaigns &amp; assets.</p></div>
       </div>
     </div>
     <div class="legal-body">
-      <h4>1. Milestone Structure &amp; Upfront Commitment</h4><p>All development projects follow a transparent milestone structure: a 50% project advance payable prior to commencement of engineering work, and the remaining 50% payable upon completion of scoped deliverables and passing the QA Gate before final handover or live credential activation. Work commences only upon receipt of cleared funds.</p>
-      <h4>2. Optional Monthly Retainer Billing</h4><p>Monthly retainers are billed in advance for each 30-day service cycle, commencing after system handover and testing. Retainers are completely optional per service (e.g., contracting Website Maintenance does not require CRM or Backend retainers). Invoices are payable within 7 calendar days of issuance unless otherwise agreed in writing.</p>
-      <h4>3. Statutory Taxes &amp; Invoicing</h4><p>Statutory taxes, including Goods and Services Tax (GST 18%) where applicable, are charged additionally. All issued invoices specify bank remittance details, tax identification numbers, and payment due dates.</p>
-      <h4>4. Transparent Client-Funded Third-Party Expenses</h4><p>Third-party subscriptions (including cloud hosting compute, domain registration, CRM user seat licenses, Google Workspace) and Meta WhatsApp Cloud API conversation credits are funded directly by the client using their company billing card. VEQTRO configures, connects, and maintains the technical infrastructure without hidden markups.</p>
-      <h4>5. Cancellation &amp; Retainer Termination Policy</h4><p>Clients may cancel their ongoing monthly maintenance retainer at any time by providing 30 calendar days' written notice to <a href="mailto:growth.veqtro@gmail.com" style="color:var(--copper-l);text-decoration:underline;">growth.veqtro@gmail.com</a>. The monthly retainer remains payable during the 30-day notice period, and all agreed monitoring and support services continue active throughout that window.</p>
-      <h4>6. Non-Refundability of Development Fees</h4><p>One-time development fees are strictly non-refundable once implementation work has commenced, except where required by applicable statutory consumer protection law or agreed otherwise in writing. Payments for completed work, delivered milestones, and approved expenses remain payable.</p>
-      <h4>7. Settlement &amp; Deliverables Handover on Exit</h4><p>On termination and subject to settlement of all outstanding invoices, VEQTRO will deliver all agreed completed deliverables, credentials, and code repositories. Any custom data export, migration, or transition assistance beyond the agreed scope will be quoted separately.</p>
-      <h4>8. Material Breach Resolution</h4><p>Either party may terminate immediately if a material breach remains unresolved after 15 calendar days' written notice. Prepaid monthly fees are not automatically refundable; any applicable refund will be handled according to the signed contract and applicable law.</p>
+      <h4>1. Setup Milestones &amp; Monthly Retainers</h4><p>Setup sprints run 50% advance / 50% upon launch. Monthly retainers for Ads, Maps SEO, WhatsApp Optimization, or Content are billed in advance per 30-day cycle and due within 7 calendar days.</p>
+      <h4>2. Pass-Through Ad Spend &amp; Tools</h4><p>Ad spend (Meta/Google) and third-party SaaS/WhatsApp conversation credits are billed directly to the client's card without markup.</p>
+      <h4>3. Retainer Cancellation &amp; Refunds</h4><p>Cancel any monthly retainer with 30 calendar days' written notice to <a href="mailto:growth.veqtro@gmail.com" style="color:var(--copper-l);text-decoration:underline;">growth.veqtro@gmail.com</a>. Setup fees are non-refundable once sprint execution begins.</p>
     </div>
     <div class="dlg-foot">
-      <span class="mono-l">VEQTRO AI Inc. · Transparent Milestone Model</span>
+      <span class="mono-l">VEQTRO · Transparent Milestone Model</span>
       <button class="btn btn-outline-d" type="button" data-close-modal="modal-payments">Acknowledge &amp; Close</button>
     </div>
   </dialog>
@@ -1262,8 +1303,8 @@
       });
     }
 
-    // Live 7s WhatsApp Simulation (Auto-triggers cleanly when Pillar C scrolls into view)
-    const MS = [[0,'mi','Hi, saw your ad. Do you take full-home projects?'],[.9,'mo','Yes. Which city, and what budget range?'],[2.1,'mi','Chennai, around 25–30L'],[3.3,'mo','Sending three finished projects in that range.'],[4.6,'mo','Free site-visit slots: Thu 11:00, Fri 16:00.'],[5.8,'mi','Thu 11:00'],[7,'mo','Booked. Visit confirmed and synced to your CRM.']];
+    // Live 7s WhatsApp Simulation (Auto-triggers cleanly when Pillar B scrolls into view)
+    const MS = [[0,'mi','Hi, saw your ad. Do you take full-home projects?'],[.9,'mo','Yes. Which city, and what budget range?'],[2.1,'mi','Chennai, around 25–30L'],[3.3,'mo','Sending three finished projects in that range.'],[4.6,'mo','Free site-visit slots: Thu 11:00, Fri 16:00.'],[5.8,'mi','Thu 11:00'],[7,'mo','Booked. Slot confirmed & front-desk alert sent.']];
     const wa = $('#wa'), clk = $('#clk'); let timers = [], ticker, waPlayed = false;
     function playWA() {
       timers.forEach(clearTimeout); clearInterval(ticker);
@@ -1286,12 +1327,12 @@
 
     // Multi-currency Estimator + Rolling Numeric Output + Pricing Sync
     const CURRENCIES = {
-      USD: { symbol: '$', code: 'USD', locale: 'en-US', spMin: 1000, spMax: 50000, spStep: 500, spDef: 12000, dvMin: 1000, dvMax: 50000, dvStep: 500, dvDef: 8000 },
-      INR: { symbol: '₹', code: 'INR', locale: 'en-IN', spMin: 50000, spMax: 2500000, spStep: 25000, spDef: 500000, dvMin: 50000, dvMax: 5000000, dvStep: 50000, dvDef: 800000 },
-      GBP: { symbol: '£', code: 'GBP', locale: 'en-GB', spMin: 1000, spMax: 40000, spStep: 500, spDef: 10000, dvMin: 1000, dvMax: 40000, dvStep: 500, dvDef: 7000 }
+      USD: { symbol: '$', code: 'USD', locale: 'en-US', spMin: 500, spMax: 25000, spStep: 500, spDef: 3000, dvMin: 500, dvMax: 25000, dvStep: 500, dvDef: 2500 },
+      INR: { symbol: '₹', code: 'INR', locale: 'en-IN', spMin: 25000, spMax: 1500000, spStep: 25000, spDef: 75000, dvMin: 15000, dvMax: 2500000, dvStep: 15000, dvDef: 60000 },
+      GBP: { symbol: '£', code: 'GBP', locale: 'en-GB', spMin: 500, spMax: 20000, spStep: 500, spDef: 2500, dvMin: 500, dvMax: 20000, dvStep: 500, dvDef: 2000 }
     };
     let activeCur = 'INR';
-    const curSaved = { USD: { sp: 12000, dv: 8000 }, INR: { sp: 500000, dv: 800000 }, GBP: { sp: 10000, dv: 7000 } };
+    const curSaved = { USD: { sp: 3000, dv: 2500 }, INR: { sp: 75000, dv: 60000 }, GBP: { sp: 2500, dv: 2000 } };
     const fm = n => CURRENCIES[activeCur].symbol + Math.round(n).toLocaleString(CURRENCIES[activeCur].locale);
     const RTL = { 12: 'Under 5 min', 38: '30–60 min', 65: '2–4 hours', 84: 'Next day' };
     const animState = { lk: 0, rc: 0, aw: 0, raf: 0 };
@@ -1321,7 +1362,7 @@
     function vals() {
       const sp = +$('#sp').value, ld = +$('#ld').value, dv = +$('#dv').value, cr = +$('#cr').value, d = +$('[name=rt]:checked').value, dc = d / 100;
       const leak = ld * 12 * dc * (cr / 100) * dv;
-      return { sp, ld, dv, cr, d, leak, rc: leak * .76, aw: sp * 12 * dc, lost: ld * 12 * dc };
+      return { sp, ld, dv, cr, d, leak, rc: leak * .75, aw: sp * 12 * dc, lost: ld * 12 * dc };
     }
     function calc(smooth = false) {
       const v = vals(), cfg = CURRENCIES[activeCur];
@@ -1445,15 +1486,15 @@
     if (waLink && waText) {
       if (isValidWhatsAppNumber(WHATSAPP_NUMBER)) {
         const dg = WHATSAPP_NUMBER.replace(/\D/g, '');
-        waLink.href = 'https://wa.me/' + dg + '?text=' + encodeURIComponent('Hi VEQTRO, interested in revenue infrastructure');
+        waLink.href = 'https://wa.me/' + dg + '?text=' + encodeURIComponent('Hi VEQTRO, interested in growth & conversion systems');
         waLink.target = '_blank';
         waLink.removeAttribute('data-open');
         waText.textContent = 'WhatsApp Priority Line';
       } else {
         waLink.href = '#m';
-        waLink.setAttribute('data-open', 'General Forensic Audit');
+        waLink.setAttribute('data-open', 'General Growth & Conversion Audit');
         waLink.removeAttribute('target');
-        waText.textContent = 'Direct Senior Inquiry';
+        waText.textContent = 'Direct Growth Inquiry';
       }
     }
 
@@ -1465,8 +1506,8 @@
         if (pi) pi.value = plan;
         if (mt) mt.textContent = 'Request Walkthrough · ' + plan;
       } else {
-        if (pi) pi.value = 'General Forensic Audit';
-        if (mt) mt.textContent = 'Request your forensic audit';
+        if (pi) pi.value = 'General Growth & Conversion Audit';
+        if (mt) mt.textContent = 'Request your Growth & Leak Audit';
       }
       seg(1);
       m.showModal();
@@ -1481,7 +1522,7 @@
         return;
       }
       if (fBtn) fBtn.disabled = true;
-      st.textContent = 'Dispatching audit request to senior desk…';
+      st.textContent = 'Dispatching audit request to VEQTRO growth desk…';
       try {
         const r = await fetch(ENDPOINT, {
           method: 'POST',
@@ -1489,7 +1530,7 @@
           body: JSON.stringify(d)
         });
         if (r.ok) {
-          st.textContent = 'Request received. Our senior infrastructure desk will review your intake and dispatch a calendar invitation within 2 business hours.';
+          st.textContent = 'Request received. Our growth strategists will review your funnel and dispatch a calendar invitation within 2 business hours.';
           e.target.reset();
           if (isValidBookingUrl(BOOKING_URL)) setTimeout(() => seg(2), 900);
         } else {
