@@ -43,7 +43,7 @@
   inset: 0;
   pointer-events: none;
   opacity: 0;
-  background: radial-gradient(360px circle at var(--vq-mx, 50%) var(--vq-my, 50%), rgba(184, 105, 46, 0.085), transparent 65%);
+  background: radial-gradient(360px circle at var(--vq-mx, 50%) var(--vq-my, 50%), rgba(200, 125, 59, 0.11), transparent 65%);
   transition: opacity 0.35s ease;
 }
 .vq-spot:hover::after {
@@ -103,9 +103,9 @@ html.js-ready .vq-rv.vq-in {
   font-weight: 600;
 }
 .vq-acc-icon {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'DM Mono', 'JetBrains Mono', monospace;
   font-size: 16px;
-  color: #8B4A1B;
+  color: #E0A06A;
   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
   flex: none;
 }
@@ -136,17 +136,18 @@ html.js-ready .vq-rv.vq-in {
   z-index: 35;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   padding: 6px;
-  border-radius: 4px;
-  background: rgba(10, 11, 15, 0.9);
-  border: 1px solid rgba(234, 168, 115, 0.28);
-  box-shadow: 0 14px 36px rgba(10, 11, 15, 0.28);
-  backdrop-filter: blur(10px);
+  border-radius: 62.5rem;
+  background: rgba(9, 9, 13, 0.9);
+  border: 1px solid rgba(200, 125, 59, 0.34);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   opacity: 0;
   transform: translateY(14px);
   pointer-events: none;
-  transition: opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1), transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.32s cubic-bezier(0.16, 1, 0.3, 1), transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .vq-dock.on {
   opacity: 1;
@@ -154,32 +155,33 @@ html.js-ready .vq-rv.vq-in {
   pointer-events: auto;
 }
 .vq-dock-btn {
-  min-height: 36px;
-  padding: 6px 12px;
-  border-radius: 2px;
-  font-family: 'JetBrains Mono', monospace;
+  min-height: 34px;
+  padding: 6px 14px;
+  border-radius: 62.5rem;
+  font-family: 'DM Mono', monospace;
   font-size: 11px;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   cursor: pointer;
-  border: 1px solid rgba(234, 168, 115, 0.28);
+  border: 1px solid rgba(242, 239, 234, 0.2);
   background: transparent;
-  color: #F5F2EB;
+  color: #F2EFEA;
   transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 .vq-dock-btn:hover {
-  background: rgba(184, 105, 46, 0.2);
-  border-color: #EAA873;
+  background: rgba(200, 125, 59, 0.2);
+  border-color: #E0A06A;
   transform: translateY(-1px);
 }
 .vq-dock-btn.primary {
-  background: #B8692E;
-  border-color: #B8692E;
-  color: #FFFFFF;
+  background: #C87D3B;
+  border-color: #C87D3B;
+  color: #09090D;
+  font-weight: 500;
 }
 .vq-dock-btn.primary:hover {
-  background: #8B4A1B;
-  border-color: #8B4A1B;
+  background: #E0A06A;
+  border-color: #E0A06A;
 }
 
 @media (max-width: 640px) {

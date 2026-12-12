@@ -6,7 +6,7 @@
 
   function initSpotlights() {
     if (RM || !(window.matchMedia && window.matchMedia('(hover: hover)').matches)) return;
-    var targets = document.querySelectorAll('.led-cell, .ctl-card, .out-dark, .pr-card, .card-box, .card-dark, .sample-card, .faq-card');
+    var targets = document.querySelectorAll('.led-cell, .ctl-card, .out-dark, .pr-card, .card-box, .card-dark, .sample-card, .faq-card, .pg, .card, .note > div, .sg > div');
     for (var i = 0; i < targets.length; i++) {
       (function (el) {
         el.classList.add('vq-spot');
@@ -166,7 +166,7 @@
     var toggle = function () {
       dock.classList.toggle('on', window.scrollY > 460 && !footerVisible);
     };
-    var ft = document.querySelector('footer.ft');
+    var ft = document.querySelector('footer.ft, footer#contact');
     if (ft && 'IntersectionObserver' in window) {
       var ftObs = new IntersectionObserver(function (entries) {
         footerVisible = entries.some(function (e) { return e.isIntersecting; });

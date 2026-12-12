@@ -66,6 +66,9 @@
       '<p id="auditPlanBadge" class="mono-l" style="margin-bottom:14px;color:var(--copper-l);"></p>',
       '<form id="subPageAuditForm" class="f-grid" novalidate>',
       '  <input type="text" name="website_confirm" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">',
+      '  <label class="lbl">Company *',
+      '    <input type="text" name="company" id="fCompany" required autocomplete="organization" placeholder="Your clinic, studio or firm name">',
+      '  </label>',
       '  <label class="lbl">Website or Google Maps Link (optional)',
       '    <input type="text" name="url" id="fUrl" placeholder="https://yourclinic.com or Google Maps URL">',
       '  </label>',
@@ -118,7 +121,7 @@
       dlg.setAttribute('data-plan', plan || '');
       dlg.showModal();
       if (EVENTS) EVENTS.track('form_open', { label: plan || INDUSTRY || 'subpage' });
-      var first = document.getElementById('fUrl');
+      var first = document.getElementById('fCompany') || document.getElementById('fUrl');
       if (first) first.focus();
     }
     function closeModal(d) {
@@ -187,12 +190,17 @@
         return;
       }
 
+      var company = (document.getElementById('fCompany').value || '').trim();
       var url = document.getElementById('fUrl').value.trim();
       var budget = document.getElementById('fBudget').value;
       var email = document.getElementById('fEmail').value.trim();
       var wa = document.getElementById('fWa').value.trim();
       var consent = document.getElementById('fConsent').checked;
 
+      if (!company) {
+        errEl.textContent = 'Please enter your company or clinic name.';
+        return;
+      }
       if (url && !/^https?:\/\/.+/i.test(url) && url.indexOf('.') === -1) {
         errEl.textContent = 'Please enter a valid website or Google Maps link (or leave blank).';
         return;
@@ -216,11 +224,12 @@
       var qs = new URLSearchParams(window.location.search);
       var payload = {
         type: 'audit_request',
-        plan: dlg.getAttribute('data-plan') || document.title,
+        package: dlg.getAttribute('data-plan') || document.title,
+        company: company,
         url: url,
         budget: budget,
         email: email,
-        whatsapp: normWa,
+        phone: normWa,
         consent: true,
         consent_text_version: CONFIG.CONSENT_TEXT_VERSION || '2026-12-v1',
         consent_ts: new Date().toISOString(),
