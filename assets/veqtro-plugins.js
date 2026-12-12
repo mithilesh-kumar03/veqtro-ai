@@ -162,9 +162,18 @@
     dock.appendChild(auditBtn);
     document.body.appendChild(dock);
 
+    var footerVisible = false;
     var toggle = function () {
-      dock.classList.toggle('on', window.scrollY > 460);
+      dock.classList.toggle('on', window.scrollY > 460 && !footerVisible);
     };
+    var ft = document.querySelector('footer.ft');
+    if (ft && 'IntersectionObserver' in window) {
+      var ftObs = new IntersectionObserver(function (entries) {
+        footerVisible = entries.some(function (e) { return e.isIntersecting; });
+        toggle();
+      }, { threshold: 0.05 });
+      ftObs.observe(ft);
+    }
     window.addEventListener('scroll', toggle, { passive: true });
     toggle();
   }
