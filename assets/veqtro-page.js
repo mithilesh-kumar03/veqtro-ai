@@ -131,6 +131,36 @@
     document.getElementById('openPrivacyBtn').addEventListener('click', function () { privDlg.showModal(); });
     dlg.addEventListener('cancel', function (e) { e.preventDefault(); closeModal(dlg); });
 
+    var termsDlg = document.createElement('dialog');
+    termsDlg.id = 'termsDlg';
+    termsDlg.setAttribute('aria-labelledby', 'termsDlgTitle');
+    termsDlg.innerHTML = [
+      '<div class="dlg-hd">',
+      '  <h2 id="termsDlgTitle" style="font-family:var(--s);font-size:28px;font-weight:400;">Terms of Service</h2>',
+      '  <button type="button" class="dlg-close" id="termsDlgClose" aria-label="Close terms of service">&times;</button>',
+      '</div>',
+      '<div style="font-size:13.5px;color:#D4CFC7;display:grid;gap:12px;line-height:1.6;">',
+      '  <p><strong style="color:#FCFBF8;">1. Scope &amp; Deliverables:</strong> All pillars follow signed written deliverables. Client retains 100% ownership of Meta/Google ad accounts, GBP, WATI/Interakt instances, and rendered assets.</p>',
+      '  <p><strong style="color:#FCFBF8;">2. Performance Disclaimer:</strong> VEQTRO installs measurable acquisition &amp; conversion ops systems and makes zero revenue, lead-count, or ROAS guarantees.</p>',
+      '  <p><strong style="color:#FCFBF8;">3. Payment &amp; Cancellation:</strong> 50% advance / 50% launch on setups. Monthly retainers bill per 30-day cycle and cancel anytime with 30 days written notice to growth.veqtro@gmail.com. Setup fees are non-refundable once execution begins. Exclusive of GST (18%).</p>',
+      '</div>'
+    ].join('');
+    document.body.appendChild(termsDlg);
+    document.getElementById('termsDlgClose').addEventListener('click', function () { termsDlg.close(); });
+
+    var legBtns = document.querySelectorAll('[data-legal-modal]');
+    for (var l = 0; l < legBtns.length; l++) {
+      legBtns[l].addEventListener('click', function () {
+        var which = this.getAttribute('data-legal-modal');
+        if (which === 'privacy') privDlg.showModal();
+        else if (which === 'terms' || which === 'payments') termsDlg.showModal();
+        else if (which === 'faq') {
+          var f = document.querySelector('.faq-sec');
+          if (f) f.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    }
+
     var triggers = document.querySelectorAll('[data-open]');
     for (var i = 0; i < triggers.length; i++) {
       triggers[i].addEventListener('click', function () {
