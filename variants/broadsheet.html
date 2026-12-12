@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Variant 01 — Broadsheet Architecture | VEQTRO</title>
+<link rel="stylesheet" href="/assets/fonts.css" />
+<script src="/config/offers.js" defer></script>
+<script src="/assets/veqtro-leak-model.js" defer></script>
+<style>
+  :root {
+    --paper: #F5F2EB;
+    --card: #FCFBF8;
+    --ink: #111216;
+    --muted: #5A554E;
+    --obsidian: #0A0B0F;
+    --copper: #B8692E;
+    --copper-brown: #8B4A1B;
+    --champagne: #EAA873;
+    --hair: rgba(17, 18, 22, 0.16);
+    --hair-d: rgba(234, 168, 115, 0.24);
+    --s: 'Instrument Serif', Georgia, serif;
+    --b: 'Inter', system-ui, sans-serif;
+    --m: 'JetBrains Mono', monospace;
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  ::selection { background: var(--copper); color: #fff; }
+  html { scroll-behavior: smooth; background: var(--paper); color: var(--ink); font-family: var(--b); scrollbar-color: var(--copper-brown) var(--paper); }
+  body { overflow-x: clip; line-height: 1.58; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; position: relative; }
+  :focus-visible { outline: 2px solid var(--copper); outline-offset: 3px; border-radius: 2px; }
+
+  /* Subtle organic paper grain texture overlay */
+  .grain {
+    position: fixed; inset: 0; pointer-events: none; z-index: 60; opacity: 0.045;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .wrap { max-width: 1320px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px); }
+
+  /* Header */
+  header {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(245, 242, 235, 0.94); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--ink);
+  }
+  .hd-in { height: 70px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; }
+  .wm { font-family: var(--m); font-weight: 700; font-size: 19px; letter-spacing: 0.28em; color: var(--copper-brown); text-decoration: none; justify-self: start; }
+  .hd-links { display: flex; gap: 26px; justify-self: center; }
+  .hd-links a { font-family: var(--m); font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink); text-decoration: none; border-bottom: 1px solid transparent; padding-bottom: 2px; transition: border-color .25s ease, color .25s ease; }
+  .hd-links a:hover { color: var(--copper-brown); border-bottom-color: var(--copper); }
+  .hd-cta { justify-self: end; display: inline-flex; align-items: center; gap: 8px; background: var(--ink); color: var(--paper); border: 1px solid var(--ink); padding: 10px 18px; border-radius: 2px; font-size: 12.5px; font-weight: 600; cursor: pointer; text-decoration: none; transition: background .25s var(--ease), transform .25s var(--ease); }
+  .hd-cta:hover { background: var(--copper-brown); border-color: var(--copper-brown); transform: translateY(-1px); }
+
+  /* Editorial Broadsheet Split Hero */
+  .hero { border-bottom: 1px solid var(--ink); position: relative; }
+  .hero-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; }
+  .hero-left { padding: clamp(44px, 6vw, 84px) clamp(24px, 4vw, 56px) clamp(44px, 6vw, 84px) 0; border-right: 1px solid var(--ink); position: relative; }
+  /* Architectural crosshair */
+  .hero-left::after { content: "+"; position: absolute; right: -7px; bottom: -11px; font-family: var(--m); font-size: 14px; color: var(--copper-brown); background: var(--paper); line-height: 1; padding: 2px; }
+
+  .hero h1 { font-family: var(--s); font-size: clamp(48px, 6.2vw, 88px); line-height: 0.94; font-weight: 400; letter-spacing: -0.03em; max-width: 12.5ch; }
+  .hero h1 em { font-style: italic; color: var(--copper-brown); }
+  .hero-sub { font-size: 17px; color: #2D2A25; max-width: 54ch; margin: 26px 0 32px; line-height: 1.62; }
+
+  .btn-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .btn-primary { background: var(--copper); color: #fff; border: 1px solid var(--copper); padding: 14px 24px; font-weight: 600; font-size: 14px; border-radius: 2px; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; transition: background .25s var(--ease), transform .25s var(--ease); }
+  .btn-primary:hover { background: var(--copper-brown); border-color: var(--copper-brown); transform: translateY(-1px); }
+  .btn-ghost { background: transparent; color: var(--ink); border: 1px solid var(--ink); padding: 14px 22px; font-weight: 600; font-size: 14px; border-radius: 2px; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; transition: background .2s ease; }
+  .btn-ghost:hover { background: #EAE4D7; }
+
+  /* Hero Right Architectural Ledger Panel */
+  .hero-right { padding: clamp(32px, 4vw, 56px) 0 clamp(32px, 4vw, 56px) clamp(24px, 3vw, 44px); display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
+  .ledger-row { border-bottom: 1px solid var(--hair); padding-bottom: 18px; display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+  .ledger-row:last-child { border-bottom: 0; padding-bottom: 0; }
+  .ledger-k { font-family: var(--m); font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+  .ledger-v { font-family: var(--s); font-size: 40px; line-height: 1; color: var(--ink); }
+  .ledger-v.copper { color: var(--copper-brown); }
+
+  /* Broadsheet Ruled Pillars Section (zero identical rounded boxes) */
+  .ruled-sec { padding: clamp(56px, 7vw, 96px) 0; border-bottom: 1px solid var(--ink); }
+  .sec-intro { max-width: 66ch; margin-bottom: 44px; }
+  .sec-intro h2 { font-family: var(--s); font-size: clamp(36px, 4.5vw, 58px); line-height: 0.98; font-weight: 400; letter-spacing: -0.02em; }
+  .sec-intro p { margin-top: 14px; color: var(--muted); font-size: 16px; }
+
+  .cols-3 { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+  .col-item { padding: 34px 28px; border-right: 1px solid var(--ink); position: relative; transition: background .35s var(--ease); }
+  .col-item:last-child { border-right: 0; }
+  .col-item:hover { background: var(--card); }
+  .col-tag { font-family: var(--m); font-size: 11px; color: var(--copper-brown); letter-spacing: 0.12em; text-transform: uppercase; }
+  .col-item h3 { font-family: var(--s); font-size: 32px; font-weight: 400; line-height: 1.05; margin: 12px 0 14px; }
+  .col-item p { font-size: 14.5px; color: #3A3630; margin-bottom: 22px; }
+  .col-specs { list-style: none; border-top: 1px solid var(--hair); padding-top: 16px; display: grid; gap: 10px; font-size: 13.5px; }
+  .col-specs li { display: flex; align-items: flex-start; gap: 10px; }
+  .col-price { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--hair); display: flex; justify-content: space-between; align-items: baseline; }
+  .col-price strong { font-family: var(--s); font-size: 28px; font-weight: 400; }
+  .col-price span { font-family: var(--m); font-size: 11px; color: var(--copper-brown); }
+
+  /* Dark Obsidian Interactive Calculator Ledger */
+  .obs-band { background: var(--obsidian); color: #F5EFEB; padding: clamp(60px, 8vw, 100px) 0; border-bottom: 1px solid var(--hair-d); }
+  .obs-band h2 { font-family: var(--s); font-size: clamp(36px, 4.6vw, 58px); font-weight: 400; line-height: 0.98; margin-bottom: 12px; }
+  .calc-layout { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--hair-d); margin-top: 32px; background: #111216; }
+  .calc-inputs { padding: 32px; border-right: 1px solid var(--hair-d); display: grid; gap: 18px; }
+  .inp-row { display: grid; gap: 8px; }
+  .inp-head { display: flex; justify-content: space-between; font-family: var(--m); font-size: 11.5px; color: #D4CFC7; }
+  .inp-head b { color: var(--champagne); font-weight: 600; }
+  input[type="range"] { width: 100%; accent-color: var(--copper); cursor: pointer; }
+  .bucket-seg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .bucket-seg button { background: transparent; border: 1px solid var(--hair-d); color: #C7C1B8; padding: 10px 6px; font-family: var(--m); font-size: 11px; cursor: pointer; border-radius: 2px; transition: all .2s ease; }
+  .bucket-seg button.on { background: var(--copper); border-color: var(--copper); color: #fff; font-weight: 600; }
+
+  .calc-out { padding: 32px; display: flex; flex-direction: column; justify-content: space-between; gap: 20px; }
+  .out-metric { border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 18px; }
+  .out-lbl { font-family: var(--m); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--champagne); }
+  .out-num { font-family: var(--s); font-size: clamp(38px, 4.5vw, 56px); line-height: 1.02; margin-top: 6px; font-variant-numeric: lining-nums; }
+  .out-note { font-family: var(--m); font-size: 11px; color: #A6A098; line-height: 1.5; }
+
+  /* Broadsheet Pricing Table */
+  .tbl-sec { padding: clamp(56px, 7vw, 92px) 0; }
+  .price-tbl { width: 100%; border-collapse: collapse; margin-top: 28px; border-top: 2px solid var(--ink); }
+  .price-tbl th, .price-tbl td { padding: 20px 14px; border-bottom: 1px solid var(--hair); text-align: left; vertical-align: middle; }
+  .price-tbl th { font-family: var(--m); font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--copper-brown); }
+  .price-tbl td strong { font-family: var(--s); font-size: 26px; font-weight: 400; display: block; }
+  .price-tbl tr { transition: background .2s ease; }
+  .price-tbl tbody tr:hover { background: var(--card); }
+
+  /* Footer */
+  footer { background: var(--obsidian); color: #F5EFEB; padding: 52px 0 32px; border-top: 1px solid var(--hair-d); }
+  .ft-flex { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 24px; align-items: center; }
+
+  /* Animated Stroke Draw + Clip Wipe */
+  @keyframes revealUp { from { opacity: 0; clip-path: inset(0 0 100% 0); transform: translateY(14px); } to { opacity: 1; clip-path: inset(0 0 0 0); transform: translateY(0); } }
+  .hero h1 { animation: revealUp 0.9s var(--ease) both; }
+
+  dialog { margin: auto; background: var(--obsidian); color: #F5EFEB; border: 1px solid var(--hair-d); padding: 28px; width: min(500px, 92vw); border-radius: 2px; }
+  dialog::backdrop { background: rgba(10, 11, 15, 0.8); backdrop-filter: blur(6px); }
+  dialog form { display: grid; gap: 12px; margin-top: 16px; }
+  dialog input, dialog select { min-height: 42px; background: #15161C; border: 1px solid var(--hair-d); color: #F5EFEB; padding: 8px 12px; font-family: var(--b); width: 100%; }
+
+  @media (max-width: 960px) {
+    .hd-in { display: flex; justify-content: space-between; }
+    .hd-links { display: none; }
+    .hero-grid, .cols-3, .calc-layout { grid-template-columns: 1fr; }
+    .hero-left { border-right: 0; border-bottom: 1px solid var(--ink); padding-right: 0; }
+    .hero-right { padding-left: 0; }
+    .col-item { border-right: 0; border-bottom: 1px solid var(--ink); }
+    .col-item:last-child { border-bottom: 0; }
+    .calc-inputs { border-right: 0; border-bottom: 1px solid var(--hair-d); }
+    .price-tbl thead { display: none; }
+    .price-tbl tr { display: grid; padding: 14px 0; border-bottom: 1px solid var(--hair); }
+    .price-tbl td { border: 0; padding: 4px 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<header>
+  <div class="wrap hd-in">
+    <a href="#" class="wm">VEQTRO</a>
+    <nav class="hd-links" aria-label="Variant navigation">
+      <a href="#architecture">Systems</a>
+      <a href="#leakage">Leak Model</a>
+      <a href="#pricing">Commercials</a>
+    </nav>
+    <button type="button" class="hd-cta" data-open>
+      <span>Request Audit</span>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-left">
+        <h1>Paid traffic is costly. Slow replies make it <em>fatal</em>.</h1>
+        <p class="hero-sub">We build and run the acquisition and sub-10-second WhatsApp conversion engine for clinics, interior studios, real estate teams, and education consultancies across Chennai and India.</p>
+        <div class="btn-row">
+          <button type="button" class="btn-primary" data-open>
+            Book the ₹15,000 Pilot
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+          <a href="#leakage" class="btn-ghost">Run the Leak Ledger</a>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="ledger-row">
+          <span class="ledger-k">WhatsApp Target Reply</span>
+          <span class="ledger-v copper">&lt; 10s</span>
+        </div>
+        <div class="ledger-row">
+          <span class="ledger-k">Reminder Sequence</span>
+          <span class="ledger-v">24h + 2h</span>
+        </div>
+        <div class="ledger-row">
+          <span class="ledger-k">Fastest Pilot Go-Live</span>
+          <span class="ledger-v">5–7d</span>
+        </div>
+        <div class="ledger-row">
+          <span class="ledger-k">Account Ownership</span>
+          <span class="ledger-v">100%</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ruled-sec" id="architecture">
+    <div class="wrap">
+      <div class="sec-intro">
+        <h2>Three operational pillars. Zero lock-in contracts.</h2>
+        <p>Start with the single-channel Quick-Start Growth Pilot (₹15,000), contract an individual pillar, or bundle all three setups with 10% off combined setup fees.</p>
+      </div>
+      <div class="cols-3">
+        <article class="col-item">
+          <span class="col-tag">Service A · Demand</span>
+          <h3>Paid Ads &amp; Google Maps SEO</h3>
+          <p>Capture high-intent local buyers through Meta Ads, Google Search, and Google Business Profile Map-Pack visibility inside your own ad accounts.</p>
+          <ul class="col-specs">
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8B4A1B" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span>GBP optimization &amp; 5-star review capture</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8B4A1B" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span>Meta + Search UTM tracking hygiene</span></li>
+          </ul>
+          <div class="col-price">
+            <strong id="v1-a-setup">₹15,000–₹30,000</strong>
+            <span id="v1-a-sla">5–10 Days</span>
+          </div>
+        </article>
+
+        <article class="col-item">
+          <span class="col-tag">Service B · Conversion</span>
+          <h3>WhatsApp &amp; Conversion Ops</h3>
+          <p>Answer every after-hours enquiry under 10 seconds with WATI/Interakt flows, automated slot reminders, and front-desk closing scripts.</p>
+          <ul class="col-specs">
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8B4A1B" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span>Sub-10s triage &amp; no-show recovery</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8B4A1B" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span>Dormant enquiry database reactivation</span></li>
+          </ul>
+          <div class="col-price">
+            <strong id="v1-b-setup">₹20,000–₹60,000</strong>
+            <span id="v1-b-sla">5–14 Days</span>
+          </div>
+        </article>
+
+        <article class="col-item">
+          <span class="col-tag">Service C · Creative</span>
+          <h3>Content &amp; Motion Studio</h3>
+          <p>Monthly authority carousels, Story Highlights, and kinetic ad Reels tailored to turn skeptical researchers into booked consultations.</p>
+          <ul class="col-specs">
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8B4A1B" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span>Base 8 assets/mo · Scale 12+ cadence</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8B4A1B" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span>Full source &amp; render ownership</span></li>
+          </ul>
+          <div class="col-price">
+            <strong id="v1-c-setup">₹25,000–₹45,000</strong>
+            <span id="v1-c-sla">7–14 Days</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="obs-band" id="leakage">
+    <div class="wrap">
+      <h2>Measure slow follow-up cost before buying.</h2>
+      <p style="color:#C7C1B8;max-width:58ch;">Using VEQTRO working assumptions (12% / 38% / 65% / 84% response decay, 50%–75% illustrative recovery range — unvalidated planning model).</p>
+      <div class="calc-layout">
+        <div class="calc-inputs">
+          <div class="inp-row">
+            <div class="inp-head"><span>Monthly Inbound Leads</span><b id="v1-ld-out">120</b></div>
+            <input type="range" id="v1-ld" min="20" max="600" step="10" value="120" />
+          </div>
+          <div class="inp-row">
+            <div class="inp-head"><span>Average Deal Ticket</span><b id="v1-dv-out">₹60,000</b></div>
+            <input type="range" id="v1-dv" min="15000" max="1000000" step="15000" value="60000" />
+          </div>
+          <div class="inp-row">
+            <div class="inp-head"><span>Current Desk Close Rate</span><b id="v1-cr-out">20%</b></div>
+            <input type="range" id="v1-cr" min="5" max="40" step="1" value="20" />
+          </div>
+          <div class="inp-row">
+            <div class="inp-head"><span>Current Reply Bucket</span></div>
+            <div class="bucket-seg" role="group" aria-label="Response speed bucket">
+              <button type="button" data-b="lt5m">&lt; 5m</button>
+              <button type="button" data-b="m30_60" class="on">30–60m</button>
+              <button type="button" data-b="h2_4">2–4h</button>
+              <button type="button" data-b="nextDay">Next day</button>
+            </div>
+          </div>
+        </div>
+        <div class="calc-out" aria-live="polite">
+          <div class="out-metric">
+            <div class="out-lbl">Annual Revenue Leaked (Working Assumption)</div>
+            <div class="out-num" id="v1-leaked">₹65,66,400</div>
+          </div>
+          <div class="out-metric">
+            <div class="out-lbl">Recoverable Range (50% Conservative – 75% Base)</div>
+            <div class="out-num" style="color:#6EE7B7;font-size:clamp(30px,3.6vw,44px);" id="v1-range">₹32,83,200 – ₹49,24,800</div>
+          </div>
+          <p class="out-note">Illustrative operational model — not a revenue guarantee. Ad spend, WATI/Interakt fees, and GST (18%) remain direct and excluded.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tbl-sec" id="pricing">
+    <div class="wrap">
+      <div class="sec-intro" style="margin-bottom:10px;">
+        <h2>Published fee schedule.</h2>
+      </div>
+      <table class="price-tbl">
+        <thead>
+          <tr><th>Scope</th><th>One-Time Setup</th><th>Launch</th><th>Retainer / Inclusions</th><th></th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Quick-Start Growth Pilot</strong></td>
+            <td>₹15,000</td>
+            <td>5–7 Days</td>
+            <td>3-page leak audit + sub-10s WhatsApp flow + desk script kit (excludes GBP)</td>
+            <td><button class="btn-ghost" style="padding:9px 14px;" data-open="Pilot">Select →</button></td>
+          </tr>
+          <tr>
+            <td><strong>Service A · Ads &amp; Maps SEO</strong></td>
+            <td>₹15,000–₹30,000</td>
+            <td>5–10 Days</td>
+            <td>Optional retainer from ₹7,500/mo (Maps) to ₹45,000+/mo (full ads)</td>
+            <td><button class="btn-ghost" style="padding:9px 14px;" data-open="Service A">Select →</button></td>
+          </tr>
+          <tr>
+            <td><strong>Service B · WhatsApp Ops</strong></td>
+            <td>₹20,000–₹60,000</td>
+            <td>5–14 Days</td>
+            <td>Instant Kit ₹20k–₹35k · Full Ops ₹35k–₹60k · Optional ₹7,500–₹18,000/mo</td>
+            <td><button class="btn-ghost" style="padding:9px 14px;" data-open="Service B">Select →</button></td>
+          </tr>
+          <tr>
+            <td><strong>Service C · Content Studio</strong></td>
+            <td>₹25,000–₹45,000</td>
+            <td>7–14 Days</td>
+            <td>Monthly studio ₹18,000–₹35,000/mo (+₹15,000 one-time kickoff)</td>
+            <td><button class="btn-ghost" style="padding:9px 14px;" data-open="Service C">Select →</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap ft-flex">
+    <div>
+      <span class="wm" style="color:var(--champagne);">VEQTRO</span>
+      <p style="font-size:13px;color:#A6A098;margin-top:8px;">Chennai, Tamil Nadu · growth.veqtro@gmail.com · +91 93632 12934</p>
+    </div>
+    <p style="font-family:var(--m);font-size:11px;color:#8B8580;">Design Concept 01 · Broadsheet Architecture · Unmerged Preview</p>
+  </div>
+</footer>
+
+<dialog id="v1-dlg" aria-labelledby="v1-dlg-t">
+  <h3 id="v1-dlg-t" style="font-family:var(--s);font-size:32px;font-weight:400;">Request Audit</h3>
+  <p style="font-size:13px;color:#C7C1B8;margin-top:4px;">Expect your consultation invite within one business day.</p>
+  <form id="v1-form">
+    <input type="text" name="website_confirm" style="position:absolute;left:-9999px;" tabindex="-1" autocomplete="off" />
+    <input type="email" id="v1-em" required placeholder="Work Email *" />
+    <input type="tel" id="v1-wa" required placeholder="WhatsApp Number (+91) *" />
+    <label style="display:flex;gap:8px;align-items:flex-start;font-size:12px;color:#D4CFC7;">
+      <input type="checkbox" id="v1-chk" required style="width:16px;min-height:16px;margin-top:2px;" />
+      <span>I agree to VEQTRO contacting me via WhatsApp &amp; email about this audit request. Opt out anytime.</span>
+    </label>
+    <div id="v1-st" style="font-size:12.5px;color:var(--champagne);"></div>
+    <div style="display:flex;gap:10px;">
+      <button type="submit" class="btn-primary">Submit →</button>
+      <button type="button" class="btn-ghost" id="v1-close" style="color:#F5EFEB;border-color:var(--hair-d);">Close</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var bucket = 'm30_60';
+  var f = function (n) { return '₹' + Math.round(n).toLocaleString('en-IN'); };
+  function update() {
+    var ld = +document.getElementById('v1-ld').value;
+    var dv = +document.getElementById('v1-dv').value;
+    var cr = +document.getElementById('v1-cr').value;
+    document.getElementById('v1-ld-out').textContent = ld;
+    document.getElementById('v1-dv-out').textContent = f(dv);
+    document.getElementById('v1-cr-out').textContent = cr + '%';
+    if (!window.VEQTRO_LEAK_MODEL) return;
+    var res = window.VEQTRO_LEAK_MODEL.computeLeak({ leads: ld, dealValue: dv, closeRate: cr / 100, bucket: bucket });
+    document.getElementById('v1-leaked').textContent = f(res.leakedYear);
+    document.getElementById('v1-range').textContent = f(res.recoverableLow) + ' – ' + f(res.recoverableBase);
+  }
+  ['v1-ld', 'v1-dv', 'v1-cr'].forEach(function (id) { document.getElementById(id).addEventListener('input', update); });
+  document.querySelectorAll('.bucket-seg button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('.bucket-seg button').forEach(function (x) { x.classList.remove('on'); });
+      b.classList.add('on');
+      bucket = b.getAttribute('data-b');
+      update();
+    });
+  });
+  update();
+
+  var dlg = document.getElementById('v1-dlg');
+  document.querySelectorAll('[data-open]').forEach(function (el) { el.addEventListener('click', function () { dlg.showModal(); }); });
+  document.getElementById('v1-close').addEventListener('click', function () { dlg.close(); });
+  document.getElementById('v1-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var st = document.getElementById('v1-st');
+    if (!document.getElementById('v1-chk').checked) { st.textContent = 'Please accept contact consent.'; return; }
+    fetch('/api/lead', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ type: 'audit_request', variant: 'broadsheet', email: document.getElementById('v1-em').value, phone: document.getElementById('v1-wa').value, consent: true, consent_text_version: '2026-12-v1' })
+    }).then(function (r) {
+      st.textContent = r.ok ? 'Logged. Calendar invite arrives within one business day.' : 'Could not reach server — message +91 93632 12934 on WhatsApp.';
+    }).catch(function () {
+      st.textContent = 'Offline fallback — email growth.veqtro@gmail.com or WhatsApp +91 93632 12934.';
+    });
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Variant 03 — Interactive Ledger | VEQTRO</title>
+<link rel="stylesheet" href="/assets/fonts.css" />
+<script src="/config/offers.js" defer></script>
+<script src="/assets/veqtro-leak-model.js" defer></script>
+<style>
+  :root {
+    --paper: #F5F2EB;
+    --card: #FCFBF8;
+    --ink: #111216;
+    --obsidian: #0A0B0F;
+    --copper: #B8692E;
+    --copper-brown: #8B4A1B;
+    --champagne: #EAA873;
+    --muted: #5A554E;
+    --hair: rgba(17, 18, 22, 0.14);
+    --hair-d: rgba(234, 168, 115, 0.24);
+    --s: 'Instrument Serif', Georgia, serif;
+    --b: 'Inter', system-ui, sans-serif;
+    --m: 'JetBrains Mono', monospace;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  ::selection { background: var(--copper-brown); color: #fff; }
+  html { scroll-behavior: smooth; background: var(--paper); color: var(--ink); font-family: var(--b); scrollbar-color: var(--copper-brown) var(--paper); }
+  body {
+    overflow-x: clip; line-height: 1.6; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums;
+    background-image: radial-gradient(rgba(139, 74, 27, 0.12) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+  :focus-visible { outline: 2px solid var(--copper); outline-offset: 3px; border-radius: 2px; }
+
+  /* Two-Column Architectural Workspace Split */
+  .shell { display: grid; grid-template-columns: 330px 1fr; min-height: 100vh; }
+
+  /* Fixed Dark Rail */
+  aside.rail {
+    position: sticky; top: 0; height: 100vh; background: var(--obsidian); color: #F5EFEB;
+    border-right: 1px solid var(--hair-d); padding: 34px 28px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .wm { font-family: var(--m); font-weight: 700; font-size: 20px; letter-spacing: 0.26em; color: var(--champagne); text-decoration: none; }
+  .rail-nav { display: grid; gap: 14px; margin-top: 38px; }
+  .rail-nav a { font-family: var(--m); font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: #C7C1B8; text-decoration: none; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); display: flex; justify-content: space-between; transition: color .2s ease, padding-left .2s var(--ease); }
+  .rail-nav a:hover { color: var(--champagne); padding-left: 6px; }
+  .rail-summary { background: #14161D; border: 1px solid var(--hair-d); border-radius: 4px; padding: 18px; display: grid; gap: 10px; }
+  .rail-val { font-family: var(--s); font-size: 30px; color: var(--champagne); line-height: 1.05; }
+  .rail-btn { width: 100%; background: var(--copper); color: #fff; border: 1px solid var(--copper); padding: 12px 16px; border-radius: 2px; font-weight: 600; font-size: 13.5px; cursor: pointer; transition: background .2s ease; }
+  .rail-btn:hover { background: var(--copper-brown); }
+
+  /* Main Kinetic Canvas */
+  .canvas { padding: clamp(32px, 5vw, 68px) clamp(24px, 5vw, 64px); max-width: 980px; }
+  section { padding: 48px 0; border-bottom: 1px solid var(--hair); }
+  section:first-child { padding-top: 12px; }
+
+  .canvas h1 { font-family: var(--s); font-size: clamp(46px, 5.8vw, 80px); font-weight: 400; line-height: 0.96; letter-spacing: -0.025em; }
+  .canvas h1 em { font-style: italic; color: var(--copper-brown); }
+  .lead { font-size: 17.5px; color: #2D2A25; max-width: 58ch; margin: 20px 0 32px; }
+  .canvas h2 { font-family: var(--s); font-size: clamp(34px, 4vw, 48px); font-weight: 400; line-height: 1.02; margin-bottom: 18px; }
+
+  /* Interactive Scope Configurator */
+  .cfg-grid { display: grid; gap: 14px; margin-top: 22px; }
+  .cfg-option {
+    background: var(--card); border: 1px solid var(--hair); border-radius: 4px; padding: 22px 24px;
+    display: grid; grid-template-columns: auto 1fr auto; gap: 18px; align-items: center; cursor: pointer;
+    transition: border-color .25s var(--ease), transform .25s var(--ease), box-shadow .25s var(--ease);
+  }
+  .cfg-option:hover { border-color: var(--copper); transform: translateX(4px); }
+  .cfg-option.selected { border-color: var(--copper-brown); background: #FCF7EE; box-shadow: 0 10px 26px rgba(139, 74, 27, 0.08); }
+  .cfg-check {
+    width: 22px; height: 22px; border: 1.5px solid var(--ink); border-radius: 2px;
+    display: grid; place-items: center; background: transparent; transition: all .2s ease;
+  }
+  .cfg-option.selected .cfg-check { background: var(--copper); border-color: var(--copper); color: #fff; }
+  .cfg-title { font-family: var(--s); font-size: 27px; font-weight: 400; line-height: 1.1; }
+  .cfg-desc { font-size: 13.5px; color: var(--muted); margin-top: 4px; }
+  .cfg-fee { font-family: var(--s); font-size: 26px; text-align: right; white-space: nowrap; }
+  .cfg-sla { font-family: var(--m); font-size: 10.5px; color: var(--copper-brown); display: block; text-align: right; }
+
+  /* Animated Horizontal SVG Stage Connector */
+  .stages { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 24px; position: relative; }
+  .stage { background: var(--card); border: 1px solid var(--hair); padding: 20px; border-radius: 4px; }
+  .stage svg { margin-bottom: 12px; }
+  .stage h3 { font-family: var(--s); font-size: 24px; font-weight: 400; margin-bottom: 6px; }
+  .stage p { font-size: 13px; color: var(--muted); }
+
+  /* Compact Estimator Bar */
+  .est-box { background: var(--obsidian); color: #F5EFEB; border-radius: 4px; padding: 28px; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 28px; align-items: center; }
+  .est-box input { width: 100%; accent-color: var(--copper); margin-top: 6px; }
+
+  dialog { margin: auto; background: var(--obsidian); color: #F5EFEB; border: 1px solid var(--hair-d); padding: 28px; width: min(480px, 92vw); border-radius: 4px; }
+  dialog::backdrop { background: rgba(10, 11, 15, 0.8); backdrop-filter: blur(6px); }
+  dialog form { display: grid; gap: 12px; margin-top: 14px; }
+  dialog input { min-height: 42px; background: #14161D; border: 1px solid var(--hair-d); color: #F5EFEB; padding: 8px 12px; width: 100%; }
+
+  @media (max-width: 960px) {
+    .shell { grid-template-columns: 1fr; }
+    aside.rail { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--hair-d); }
+    .stages, .est-box { grid-template-columns: 1fr; }
+    .cfg-option { grid-template-columns: auto 1fr; }
+    .cfg-option > div:last-child { grid-column: 2; text-align: left; }
+    .cfg-fee, .cfg-sla { text-align: left; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="rail">
+    <div>
+      <a href="#" class="wm">VEQTRO</a>
+      <p style="font-size:12.5px;color:#A6A098;margin-top:8px;">Chennai · Pan-India Growth Operations</p>
+      <nav class="rail-nav" aria-label="Workspace sections">
+        <a href="#intro"><span>Overview</span><span>→</span></a>
+        <a href="#configurator"><span>Configure Scope</span><span>→</span></a>
+        <a href="#cadence"><span>4-Step Execution</span><span>→</span></a>
+        <a href="#est"><span>Leak Model</span><span>→</span></a>
+      </nav>
+    </div>
+
+    <div class="rail-summary" aria-live="polite">
+      <span style="font-family:var(--m);font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--champagne);">Selected Scope Estimate</span>
+      <div class="rail-val" id="v3-total">₹15,000</div>
+      <div style="font-size:12px;color:#C7C1B8;" id="v3-meta">Quick-Start Growth Pilot · 5–7 Days</div>
+      <button type="button" class="rail-btn" id="v3-open">Lock Scope &amp; Book →</button>
+    </div>
+  </aside>
+
+  <main class="canvas">
+    <section id="intro">
+      <h1>Fewer leads wasted. Zero extra <em>headcount</em>.</h1>
+      <p class="lead">Select the exact acquisition, WhatsApp speed-to-lead, and creative components your clinic or service firm needs — inside accounts you own, launched in days.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <a href="#configurator" class="rail-btn" style="width:auto;display:inline-flex;align-items:center;text-decoration:none;padding:13px 22px;">Configure Your Stack ↓</a>
+      </div>
+    </section>
+
+    <section id="configurator">
+      <h2>Configure your build scope.</h2>
+      <p style="color:var(--muted);font-size:15px;">Click to toggle pillars below — choosing all three automatically applies our 10% bundle discount on combined one-time setup fees.</p>
+      <div class="cfg-grid" id="cfg-list">
+        <div class="cfg-option selected" data-id="pilot" tabindex="0" role="checkbox" aria-checked="true">
+          <div class="cfg-check"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <div>
+            <div class="cfg-title">Quick-Start Growth Pilot</div>
+            <div class="cfg-desc">Single-channel 3-page Revenue &amp; Ads Leak Audit + sub-10s WhatsApp flow + front-desk script kit (excludes GBP).</div>
+          </div>
+          <div><span class="cfg-fee">₹15,000</span><span class="cfg-sla">5–7 Days Live</span></div>
+        </div>
+        <div class="cfg-option" data-id="A" tabindex="0" role="checkbox" aria-checked="false">
+          <div class="cfg-check"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <div>
+            <div class="cfg-title">Service A · Paid Acquisition &amp; Local Growth</div>
+            <div class="cfg-desc">Meta + Google Search ads + GBP Maps SEO + 5-star review velocity. Optional retainer from ₹7,500/mo to ₹45,000+/mo.</div>
+          </div>
+          <div><span class="cfg-fee">₹15k–₹30k</span><span class="cfg-sla">5–10 Days Launch</span></div>
+        </div>
+        <div class="cfg-option" data-id="B" tabindex="0" role="checkbox" aria-checked="false">
+          <div class="cfg-check"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <div>
+            <div class="cfg-title">Service B · WhatsApp &amp; Conversion Ops</div>
+            <div class="cfg-desc">Sub-10s WATI/Interakt flows, 24h + 2h reminders &amp; database reactivation (Instant ₹20k–₹35k · Full Ops ₹35k–₹60k).</div>
+          </div>
+          <div><span class="cfg-fee">₹20k–₹60k</span><span class="cfg-sla">5–14 Days Launch</span></div>
+        </div>
+        <div class="cfg-option" data-id="C" tabindex="0" role="checkbox" aria-checked="false">
+          <div class="cfg-check"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <div>
+            <div class="cfg-title">Service C · Content &amp; Motion Studio</div>
+            <div class="cfg-desc">Authority IG kit + monthly studio ₹18,000–₹35,000/mo (+₹15,000 one-time kickoff · Base 8 / Scale 12+ assets).</div>
+          </div>
+          <div><span class="cfg-fee">₹25k–₹45k</span><span class="cfg-sla">7–14 Days Launch</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cadence">
+      <h2>How sprints ship without drag.</h2>
+      <div class="stages">
+        <div class="stage">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8B4A1B" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+          <h3>01 Discovery</h3>
+          <p>Audit current ad waste, Maps ranking &amp; WhatsApp reply latency.</p>
+        </div>
+        <div class="stage">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8B4A1B" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg>
+          <h3>02 Architecture</h3>
+          <p>Approve written scope, funnel tree &amp; front-desk objection scripts.</p>
+        </div>
+        <div class="stage">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8B4A1B" stroke-width="1.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          <h3>03 Build</h3>
+          <p>Install live workflows cleanly inside your own accounts &amp; verify QA.</p>
+        </div>
+        <div class="stage">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8B4A1B" stroke-width="1.5"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-6"/></svg>
+          <h3>04 Optimize</h3>
+          <p>Weekly CPL &amp; response telemetry; cancel retainers anytime with 30d notice.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="est" style="border-bottom:0;">
+      <h2>Quick response-decay sanity check.</h2>
+      <div class="est-box">
+        <div>
+          <label style="font-family:var(--m);font-size:11px;display:block;margin-bottom:14px;">Monthly Inbound Leads: <b id="v3-ld-lbl">100</b>
+            <input type="range" id="v3-ld" min="20" max="500" step="10" value="100" />
+          </label>
+          <label style="font-family:var(--m);font-size:11px;display:block;">Average Ticket Value: <b id="v3-dv-lbl">₹45,000</b>
+            <input type="range" id="v3-dv" min="15000" max="500000" step="15000" value="45000" />
+          </label>
+        </div>
+        <div aria-live="polite">
+          <div style="font-family:var(--m);font-size:10.5px;color:var(--champagne);text-transform:uppercase;">Recoverable / Year (50%–75% Range)</div>
+          <div style="font-family:var(--s);font-size:clamp(28px,3.2vw,38px);color:#6EE7B7;margin:6px 0;" id="v3-est-out">₹20,52,000 – ₹30,78,000</div>
+          <div style="font-size:11.5px;color:#A6A098;">Assumes 30–60m reply bucket (38% decay) &amp; 20% desk close rate. Working model only.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<dialog id="v3-dlg" aria-labelledby="v3-dlg-t">
+  <h3 id="v3-dlg-t" style="font-family:var(--s);font-size:28px;font-weight:400;">Submit Configured Scope</h3>
+  <p id="v3-dlg-scope" style="font-family:var(--m);font-size:11px;color:var(--champagne);margin-top:4px;"></p>
+  <form id="v3-form">
+    <input type="email" id="v3-em" required placeholder="Work Email *" />
+    <input type="tel" id="v3-wa" required placeholder="WhatsApp (+91) *" />
+    <label style="display:flex;gap:8px;font-size:12px;color:#D4CFC7;">
+      <input type="checkbox" id="v3-chk" required style="width:16px;min-height:16px;margin-top:2px;" />
+      <span>I agree to VEQTRO contacting me via WhatsApp &amp; email about this audit request. Opt out anytime.</span>
+    </label>
+    <div id="v3-st" style="font-size:12.5px;color:var(--champagne);"></div>
+    <div style="display:flex;gap:10px;">
+      <button type="submit" class="rail-btn" style="width:auto;padding:10px 20px;">Send →</button>
+      <button type="button" id="v3-close" style="background:transparent;border:1px solid var(--hair-d);color:#fff;padding:10px 16px;cursor:pointer;">Close</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var selected = { pilot: true, A: false, B: false, C: false };
+  var fmt = function (n) { return '₹' + Math.round(n).toLocaleString('en-IN'); };
+
+  function syncSummary() {
+    var O = window.VEQTRO_OFFERS || { pilot: { price: 15000 }, A: { setup: [15000, 30000] }, B: { setup: [20000, 60000] }, C: { setup: [25000, 45000] }, bundle: { discountPct: 10 } };
+    var min = 0, max = 0, names = [];
+    if (selected.pilot) { min += O.pilot.price; max += O.pilot.price; names.push('Pilot'); }
+    if (selected.A) { min += O.A.setup[0]; max += O.A.setup[1]; names.push('Service A'); }
+    if (selected.B) { min += O.B.setup[0]; max += O.B.setup[1]; names.push('Service B'); }
+    if (selected.C) { min += O.C.setup[0]; max += O.C.setup[1]; names.push('Service C'); }
+    var bundle = selected.A && selected.B && selected.C;
+    if (bundle) { min = Math.round(min * (1 - O.bundle.discountPct / 100)); max = Math.round(max * (1 - O.bundle.discountPct / 100)); }
+    document.getElementById('v3-total').textContent = names.length ? (min === max ? fmt(min) : fmt(min) + '–' + fmt(max)) : '₹0';
+    document.getElementById('v3-meta').textContent = names.length ? (names.join(' + ') + (bundle ? ' (10% Bundle Applied)' : '')) : 'Select one or more pillars';
+  }
+
+  document.querySelectorAll('.cfg-option').forEach(function (card) {
+    function toggleCard() {
+      var id = card.getAttribute('data-id');
+      if (id === 'pilot') {
+        selected.pilot = !selected.pilot;
+        if (selected.pilot) { selected.A = selected.B = selected.C = false; }
+      } else {
+        selected[id] = !selected[id];
+        if (selected[id]) selected.pilot = false;
+      }
+      document.querySelectorAll('.cfg-option').forEach(function (c) {
+        var cid = c.getAttribute('data-id');
+        c.classList.toggle('selected', !!selected[cid]);
+        c.setAttribute('aria-checked', selected[cid] ? 'true' : 'false');
+      });
+      syncSummary();
+    }
+    card.addEventListener('click', toggleCard);
+    card.addEventListener('keydown', function (e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggleCard(); } });
+  });
+  syncSummary();
+
+  function updateEst() {
+    var ld = +document.getElementById('v3-ld').value;
+    var dv = +document.getElementById('v3-dv').value;
+    document.getElementById('v3-ld-lbl').textContent = ld;
+    document.getElementById('v3-dv-lbl').textContent = fmt(dv);
+    if (!window.VEQTRO_LEAK_MODEL) return;
+    var r = window.VEQTRO_LEAK_MODEL.computeLeak({ leads: ld, dealValue: dv, closeRate: 0.2, bucket: 'm30_60' });
+    document.getElementById('v3-est-out').textContent = fmt(r.recoverableLow) + ' – ' + fmt(r.recoverableBase);
+  }
+  ['v3-ld', 'v3-dv'].forEach(function (i) { document.getElementById(i).addEventListener('input', updateEst); });
+  updateEst();
+
+  var dlg = document.getElementById('v3-dlg');
+  document.getElementById('v3-open').addEventListener('click', function () {
+    document.getElementById('v3-dlg-scope').textContent = document.getElementById('v3-meta').textContent + ' · ' + document.getElementById('v3-total').textContent;
+    dlg.showModal();
+  });
+  document.getElementById('v3-close').addEventListener('click', function () { dlg.close(); });
+  document.getElementById('v3-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var st = document.getElementById('v3-st');
+    if (!document.getElementById('v3-chk').checked) { st.textContent = 'Please accept contact consent.'; return; }
+    fetch('/api/lead', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ type: 'audit_request', variant: 'kinetic', plan: document.getElementById('v3-meta').textContent, email: document.getElementById('v3-em').value, phone: document.getElementById('v3-wa').value, consent: true, consent_text_version: '2026-12-v1' })
+    }).then(function (r) {
+      st.textContent = r.ok ? 'Scope logged. Invite arrives within one business day.' : 'Could not reach server — WhatsApp +91 93632 12934.';
+    }).catch(function () {
+      st.textContent = 'Offline fallback — email growth.veqtro@gmail.com.';
+    });
+  });
+});
+</script>
+</body>
+</html>

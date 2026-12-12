@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Variant 02 — Nocturnal Atelier | VEQTRO</title>
+<link rel="stylesheet" href="/assets/fonts.css" />
+<script src="/config/offers.js" defer></script>
+<script src="/assets/veqtro-leak-model.js" defer></script>
+<style>
+  :root {
+    --paper: #F5F2EB;
+    --card: #FCFBF8;
+    --ink: #111216;
+    --obsidian: #0A0B0F;
+    --copper: #B8692E;
+    --copper-brown: #8B4A1B;
+    --champagne: #EAA873;
+    --muted: #5A554E;
+    --hair-l: rgba(17, 18, 22, 0.14);
+    --hair-d: rgba(234, 168, 115, 0.22);
+    --s: 'Instrument Serif', Georgia, serif;
+    --b: 'Inter', system-ui, sans-serif;
+    --m: 'JetBrains Mono', monospace;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  ::selection { background: var(--champagne); color: var(--obsidian); }
+  html { scroll-behavior: smooth; background: var(--obsidian); color: #F5EFEB; font-family: var(--b); scrollbar-color: var(--copper) var(--obsidian); }
+  body { overflow-x: clip; line-height: 1.6; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+  :focus-visible { outline: 2px solid var(--champagne); outline-offset: 3px; border-radius: 2px; }
+
+  .wrap { max-width: 1260px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px); }
+
+  /* Obsidian Header */
+  header {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(10, 11, 15, 0.88); backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--hair-d);
+  }
+  .hd-in { height: 72px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
+  .wm { font-family: var(--m); font-weight: 700; font-size: 20px; letter-spacing: 0.26em; color: var(--champagne); text-decoration: none; justify-self: start; }
+  .hd-nav { display: flex; gap: 26px; justify-self: center; }
+  .hd-nav a { font-family: var(--m); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #C7C1B8; text-decoration: none; transition: color .25s ease; }
+  .hd-nav a:hover { color: var(--champagne); }
+  .hd-btn { justify-self: end; background: var(--copper); color: #fff; border: 1px solid var(--copper); padding: 10px 18px; border-radius: 2px; font-weight: 600; font-size: 13px; cursor: pointer; transition: background .25s ease, transform .25s ease; }
+  .hd-btn:hover { background: var(--copper-brown); border-color: var(--copper-brown); transform: translateY(-1px); }
+
+  /* Nocturnal Hero with Spotlight + Iris Wipe Visual */
+  .hero { position: relative; padding: clamp(54px, 8vw, 108px) 0 clamp(44px, 6vw, 80px); border-bottom: 1px solid var(--hair-d); overflow: hidden; }
+  .hero::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(620px circle at var(--hx, 70%) var(--hy, 38%), rgba(184, 105, 46, 0.2), transparent 64%);
+  }
+  .hero-split { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 44px; align-items: center; position: relative; z-index: 1; }
+  .hero h1 { font-family: var(--s); font-size: clamp(46px, 5.8vw, 82px); line-height: 0.96; font-weight: 400; letter-spacing: -0.025em; }
+  .hero h1 em { font-style: italic; color: var(--champagne); }
+  .hero p { margin: 22px 0 30px; color: #D4CFC7; font-size: 17px; max-width: 52ch; }
+
+  .iris-frame {
+    position: relative; aspect-ratio: 4/3; border-radius: 4px; overflow: hidden;
+    border: 1px solid var(--hair-d); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    animation: irisOpen 1.1s var(--ease) both;
+  }
+  @keyframes irisOpen {
+    from { clip-path: circle(12% at 50% 50%); opacity: 0.4; }
+    to { clip-path: circle(90% at 50% 50%); opacity: 1; }
+  }
+  .iris-frame img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.8s var(--ease); }
+  .iris-frame:hover img { transform: scale(1.04); }
+  .iris-caption {
+    position: absolute; left: 16px; right: 16px; bottom: 16px; padding: 12px 14px;
+    background: rgba(10, 11, 15, 0.86); border: 1px solid var(--hair-d); border-radius: 2px;
+    display: flex; justify-content: space-between; align-items: center; font-family: var(--m); font-size: 11px; color: var(--champagne);
+  }
+
+  /* Marquee Ticker */
+  .ticker { border-bottom: 1px solid var(--hair-d); background: #111218; overflow: hidden; padding: 14px 0; }
+  .ticker-track { display: flex; gap: 48px; width: max-content; animation: slideLeft 28s linear infinite; font-family: var(--m); font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #D4CFC7; }
+  @keyframes slideLeft { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* Interactive Split-Screen Desk Comparison */
+  .sim-sec { background: var(--paper); color: var(--ink); padding: clamp(58px, 7vw, 96px) 0; border-bottom: 1px solid var(--hair-l); }
+  .sim-sec h2 { font-family: var(--s); font-size: clamp(36px, 4.6vw, 58px); font-weight: 400; line-height: 0.98; text-align: center; }
+  .sim-lead { text-align: center; color: var(--muted); max-width: 58ch; margin: 14px auto 34px; font-size: 16px; }
+  .sim-toggle { display: inline-flex; border: 1px solid var(--ink); border-radius: 2px; background: var(--card); margin: 0 auto 30px; overflow: hidden; }
+  .sim-wrap { text-align: center; }
+  .sim-toggle button { padding: 12px 22px; background: transparent; border: 0; font-family: var(--m); font-size: 11.5px; letter-spacing: 0.08em; cursor: pointer; color: var(--ink); transition: all .25s ease; }
+  .sim-toggle button.on { background: var(--ink); color: var(--paper); }
+
+  .phone-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: stretch; }
+  .timeline-panel { background: var(--card); border: 1px solid var(--hair-l); border-radius: 4px; padding: 28px; text-align: left; }
+  .timeline-panel.dark { background: var(--obsidian); color: #F5EFEB; border-color: var(--hair-d); }
+  .msg-bubble { padding: 12px 14px; border-radius: 2px; margin-top: 12px; font-size: 13.5px; border: 1px solid var(--hair-l); background: #fff; opacity: 0.4; transform: translateY(8px); transition: all .38s var(--ease); }
+  .timeline-panel.dark .msg-bubble { background: #14161D; border-color: var(--hair-d); color: #F5EFEB; }
+  .msg-bubble.active { opacity: 1; transform: translateY(0); }
+  .msg-time { display: block; font-family: var(--m); font-size: 10px; color: var(--copper-brown); margin-bottom: 4px; }
+  .timeline-panel.dark .msg-time { color: var(--champagne); }
+
+  /* Dark Offers Accordion Rows */
+  .offers-sec { padding: clamp(58px, 7vw, 96px) 0; background: var(--obsidian); color: #F5EFEB; }
+  .offers-sec h2 { font-family: var(--s); font-size: clamp(36px, 4.6vw, 56px); font-weight: 400; margin-bottom: 32px; }
+  .offer-row { border-top: 1px solid var(--hair-d); padding: 26px 0; display: grid; grid-template-columns: 1.3fr 1fr auto; gap: 24px; align-items: center; }
+  .offer-row:last-child { border-bottom: 1px solid var(--hair-d); }
+  .offer-row h3 { font-family: var(--s); font-size: 30px; font-weight: 400; }
+  .offer-row p { color: #C7C1B8; font-size: 14px; margin-top: 4px; max-width: 52ch; }
+  .offer-price { font-family: var(--s); font-size: 30px; color: var(--champagne); }
+  .offer-sla { font-family: var(--m); font-size: 11px; color: #A6A098; display: block; margin-top: 2px; }
+
+  footer { background: #07080B; border-top: 1px solid var(--hair-d); padding: 48px 0 28px; font-size: 13px; color: #A6A098; }
+
+  dialog { margin: auto; background: var(--obsidian); color: #F5EFEB; border: 1px solid var(--hair-d); padding: 28px; width: min(500px, 92vw); border-radius: 4px; }
+  dialog::backdrop { background: rgba(0,0,0,0.82); backdrop-filter: blur(6px); }
+  dialog form { display: grid; gap: 12px; margin-top: 14px; }
+  dialog input { min-height: 42px; background: #14161D; border: 1px solid var(--hair-d); color: #F5EFEB; padding: 8px 12px; width: 100%; }
+
+  @media (max-width: 960px) {
+    .hd-in { display: flex; justify-content: space-between; }
+    .hd-nav { display: none; }
+    .hero-split, .phone-grid, .offer-row { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, .ticker-track, .iris-frame { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap hd-in">
+    <a href="#" class="wm">VEQTRO</a>
+    <nav class="hd-nav" aria-label="Atelier navigation">
+      <a href="#sim">Inbox Simulation</a>
+      <a href="#offers">Pillars &amp; Fees</a>
+    </nav>
+    <button type="button" class="hd-btn" data-open>Book Pilot</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="v2-hero">
+    <div class="wrap hero-split">
+      <div>
+        <h1>Every silent 9 PM chat becomes someone else’s <em>morning booking</em>.</h1>
+        <p>We align local Meta &amp; Google acquisition, high-trust social proof, and sub-10-second WATI/Interakt WhatsApp triage inside accounts you own outright.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <button type="button" class="hd-btn" style="padding:14px 24px;font-size:14px;" data-open>Start Quick-Start Pilot (₹15,000)</button>
+          <a href="#sim" style="padding:14px 22px;border:1px solid var(--hair-d);color:#F5EFEB;text-decoration:none;border-radius:2px;font-size:14px;">Compare Desk Flows ↓</a>
+        </div>
+      </div>
+      <div class="iris-frame">
+        <picture>
+          <source srcset="/assets/plate-lens.avif" type="image/avif" />
+          <source srcset="/assets/plate-lens.webp" type="image/webp" />
+          <img src="/assets/plate-lens.jpg" width="1200" height="896" alt="VEQTRO optical precision lens" />
+        </picture>
+        <div class="iris-caption">
+          <span>Chennai · Pan-India Growth Desk</span>
+          <span>Zero Client Lock-In</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>Paid Acquisition &amp; Google Maps SEO (5–10 Days)</span>
+      <span>•</span>
+      <span>Sub-10s WhatsApp &amp; Conversion Ops (5–14 Days)</span>
+      <span>•</span>
+      <span>Authority Content &amp; Motion Studio (7–14 Days)</span>
+      <span>•</span>
+      <span>Quick-Start Pilot (₹15,000 · 5–7 Days)</span>
+      <span>•</span>
+      <span>Paid Acquisition &amp; Google Maps SEO (5–10 Days)</span>
+      <span>•</span>
+      <span>Sub-10s WhatsApp &amp; Conversion Ops (5–14 Days)</span>
+      <span>•</span>
+      <span>Authority Content &amp; Motion Studio (7–14 Days)</span>
+      <span>•</span>
+      <span>Quick-Start Pilot (₹15,000 · 5–7 Days)</span>
+    </div>
+  </div>
+
+  <section class="sim-sec" id="sim">
+    <div class="wrap sim-wrap">
+      <h2>Watch the difference speed creates.</h2>
+      <p class="sim-lead">Toggle between typical manual follow-up and VEQTRO's sub-10s automated WhatsApp sequence.</p>
+      <div class="sim-toggle" role="group" aria-label="Simulation mode">
+        <button type="button" data-mode="veqtro" class="on">With VEQTRO (&lt; 10s Flow)</button>
+        <button type="button" data-mode="manual">Without System (Next-Morning Desk)</button>
+      </div>
+      <div class="phone-grid">
+        <div class="timeline-panel">
+          <strong style="font-family:var(--m);font-size:11px;letter-spacing:0.1em;color:var(--copper-brown);">MANUAL FRONT-DESK BENCHMARK</strong>
+          <div class="msg-bubble" data-grp="manual"><span class="msg-time">21:14 IST</span>Lead clicks Instagram Ad &amp; messages: "Cost &amp; available dates this week?"</div>
+          <div class="msg-bubble" data-grp="manual"><span class="msg-time">21:20 IST</span>No answer. Prospect messages two competitors visible on Google Maps.</div>
+          <div class="msg-bubble" data-grp="manual"><span class="msg-time">10:42 IST (Next Day)</span>Reception sends generic brochure link; conversation goes cold.</div>
+        </div>
+        <div class="timeline-panel dark">
+          <strong style="font-family:var(--m);font-size:11px;letter-spacing:0.1em;color:var(--champagne);">INSTALLED SUB-10s WHATSAPP OPS</strong>
+          <div class="msg-bubble active" data-grp="veqtro"><span class="msg-time">21:14:04 IST (+4s)</span>WATI/Interakt greets prospect, collects scope &amp; budget range cleanly.</div>
+          <div class="msg-bubble active" data-grp="veqtro"><span class="msg-time">21:15:10 IST</span>Shares live consultation slots + case proof card before they leave chat.</div>
+          <div class="msg-bubble active" data-grp="veqtro"><span class="msg-time">T-24h &amp; T-2h</span>Automated confirmation reminders reduce forgotten no-show slots.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="offers-sec" id="offers">
+    <div class="wrap">
+      <h2>Transparent scope matrix.</h2>
+      <div class="offer-row">
+        <div><h3>Quick-Start Growth Pilot</h3><p>Single-channel 3-page Revenue &amp; Ads Leak Audit + sub-10s WhatsApp flow + script kit. GBP stays in Service A.</p></div>
+        <div><span class="offer-price">₹15,000</span><span class="offer-sla">5–7 Days Live</span></div>
+        <button type="button" class="hd-btn" data-open>Start Pilot →</button>
+      </div>
+      <div class="offer-row">
+        <div><h3>Service A · Paid Acquisition &amp; Local Growth</h3><p>Meta &amp; Google Search ads + GBP Map-Pack optimization &amp; review velocity. Retainers from ₹7,500/mo to ₹45,000+/mo.</p></div>
+        <div><span class="offer-price">₹15,000–₹30,000</span><span class="offer-sla">5–10 Days Launch</span></div>
+        <button type="button" class="hd-btn" data-open>Scope A →</button>
+      </div>
+      <div class="offer-row">
+        <div><h3>Service B · WhatsApp &amp; Conversion Ops</h3><p>Instant Kit ₹20k–₹35k · Full Ops &amp; Reactivation ₹35k–₹60k. Optional retainer ₹7,500–₹18,000/mo.</p></div>
+        <div><span class="offer-price">₹20,000–₹60,000</span><span class="offer-sla">5–14 Days Launch</span></div>
+        <button type="button" class="hd-btn" data-open>Scope B →</button>
+      </div>
+      <div class="offer-row">
+        <div><h3>Service C · Content &amp; Motion Studio</h3><p>Authority IG identity kit + monthly studio ₹18,000–₹35,000/mo (+₹15,000 one-time kickoff).</p></div>
+        <div><span class="offer-price">₹25,000–₹45,000</span><span class="offer-sla">7–14 Days Launch</span></div>
+        <button type="button" class="hd-btn" data-open>Scope C →</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;">
+    <span>VEQTRO · Chennai, Tamil Nadu · growth.veqtro@gmail.com · +91 93632 12934</span>
+    <span>Design Concept 02 · Nocturnal Atelier · Unmerged Preview</span>
+  </div>
+</footer>
+
+<dialog id="v2-dlg" aria-labelledby="v2-dlg-t">
+  <h3 id="v2-dlg-t" style="font-family:var(--s);font-size:30px;font-weight:400;">Book Audit Walkthrough</h3>
+  <form id="v2-form">
+    <input type="text" name="website_confirm" style="position:absolute;left:-9999px;" tabindex="-1" autocomplete="off" />
+    <input type="email" id="v2-em" required placeholder="Work Email *" />
+    <input type="tel" id="v2-wa" required placeholder="WhatsApp (+91) *" />
+    <label style="display:flex;gap:8px;font-size:12px;color:#D4CFC7;">
+      <input type="checkbox" id="v2-chk" required style="width:16px;min-height:16px;margin-top:2px;" />
+      <span>I agree to VEQTRO contacting me via WhatsApp &amp; email about this audit request. Opt out anytime.</span>
+    </label>
+    <div id="v2-st" style="font-size:12.5px;color:var(--champagne);"></div>
+    <div style="display:flex;gap:10px;">
+      <button type="submit" class="hd-btn">Submit →</button>
+      <button type="button" id="v2-close" style="background:transparent;border:1px solid var(--hair-d);color:#fff;padding:10px 16px;cursor:pointer;">Close</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var hero = document.getElementById('v2-hero');
+  if (hero) {
+    hero.addEventListener('pointermove', function (e) {
+      var r = hero.getBoundingClientRect();
+      hero.style.setProperty('--hx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%');
+      hero.style.setProperty('--hy', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%');
+    });
+  }
+
+  document.querySelectorAll('.sim-toggle button').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('.sim-toggle button').forEach(function (b) { b.classList.remove('on'); });
+      btn.classList.add('on');
+      var m = btn.getAttribute('data-mode');
+      document.querySelectorAll('.msg-bubble').forEach(function (el) {
+        el.classList.toggle('active', el.getAttribute('data-grp') === m);
+      });
+    });
+  });
+
+  var dlg = document.getElementById('v2-dlg');
+  document.querySelectorAll('[data-open]').forEach(function (el) { el.addEventListener('click', function () { dlg.showModal(); }); });
+  document.getElementById('v2-close').addEventListener('click', function () { dlg.close(); });
+  document.getElementById('v2-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var st = document.getElementById('v2-st');
+    if (!document.getElementById('v2-chk').checked) { st.textContent = 'Please accept contact consent.'; return; }
+    fetch('/api/lead', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ type: 'audit_request', variant: 'obsidian', email: document.getElementById('v2-em').value, phone: document.getElementById('v2-wa').value, consent: true, consent_text_version: '2026-12-v1' })
+    }).then(function (r) {
+      st.textContent = r.ok ? 'Logged. Invite sent within one business day.' : 'Server unavailable — WhatsApp +91 93632 12934.';
+    }).catch(function () {
+      st.textContent = 'Offline fallback — email growth.veqtro@gmail.com.';
+    });
+  });
+});
+</script>
+</body>
+</html>
