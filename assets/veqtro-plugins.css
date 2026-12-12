@@ -1,0 +1,210 @@
+/* Shared VEQTRO UI Plugins — Stoic Paper/Obsidian/Copper motion (prefers-reduced-motion compliant) */
+
+@keyframes vqPulseDot {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(184, 105, 46, 0.16); transform: scale(1); }
+  50% { box-shadow: 0 0 0 6px rgba(184, 105, 46, 0.06); transform: scale(1.12); }
+}
+
+.dot {
+  animation: vqPulseDot 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Centered nav underline hover effect */
+.nav-links a {
+  position: relative;
+  padding: 6px 2px;
+  transition: color 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  background: linear-gradient(90deg, #8B4A1B, #B8692E, #EAA873);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nav-links a:hover::after,
+.nav-links a[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+/* Soft Copper Spotlight Card Aura */
+.vq-spot {
+  position: relative;
+  overflow: hidden;
+}
+.vq-spot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(360px circle at var(--vq-mx, 50%) var(--vq-my, 50%), rgba(184, 105, 46, 0.085), transparent 65%);
+  transition: opacity 0.35s ease;
+}
+.vq-spot:hover::after {
+  opacity: 1;
+}
+
+/* Subpage Reading Progress Rail */
+.vq-rail {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 2px;
+  width: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, #8B4A1B, #B8692E, #EAA873);
+  pointer-events: none;
+}
+
+/* Reveal helper for subpages */
+html.js-ready .vq-rv {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+html.js-ready .vq-rv.vq-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Interactive FAQ Accordion enhancement on subpages */
+.faq-card.vq-acc {
+  padding: 0;
+  overflow: hidden;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.faq-card.vq-acc:hover {
+  border-color: rgba(184, 105, 46, 0.42);
+}
+.vq-acc-btn {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  padding: 18px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  cursor: pointer;
+  color: inherit;
+  font-family: inherit;
+}
+.vq-acc-btn h3 {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 600;
+}
+.vq-acc-icon {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 16px;
+  color: #8B4A1B;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  flex: none;
+}
+.faq-card.vq-acc.open .vq-acc-icon {
+  transform: rotate(45deg);
+}
+.vq-acc-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.faq-card.vq-acc.open .vq-acc-panel {
+  grid-template-rows: 1fr;
+}
+.vq-acc-inner {
+  overflow: hidden;
+  padding: 0 22px;
+}
+.faq-card.vq-acc.open .vq-acc-inner {
+  padding-bottom: 18px;
+}
+
+/* Floating Quick-Action Dock */
+.vq-dock {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 35;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px;
+  border-radius: 4px;
+  background: rgba(10, 11, 15, 0.9);
+  border: 1px solid rgba(234, 168, 115, 0.28);
+  box-shadow: 0 14px 36px rgba(10, 11, 15, 0.28);
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  transform: translateY(14px);
+  pointer-events: none;
+  transition: opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1), transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.vq-dock.on {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+.vq-dock-btn {
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 2px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border: 1px solid rgba(234, 168, 115, 0.28);
+  background: transparent;
+  color: #F5F2EB;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+.vq-dock-btn:hover {
+  background: rgba(184, 105, 46, 0.2);
+  border-color: #EAA873;
+  transform: translateY(-1px);
+}
+.vq-dock-btn.primary {
+  background: #B8692E;
+  border-color: #B8692E;
+  color: #FFFFFF;
+}
+.vq-dock-btn.primary:hover {
+  background: #8B4A1B;
+  border-color: #8B4A1B;
+}
+
+@media (max-width: 640px) {
+  .vq-dock {
+    right: 12px;
+    bottom: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dot,
+  .nav-links a::after,
+  .vq-spot::after,
+  html.js-ready .vq-rv,
+  .vq-acc-icon,
+  .vq-acc-panel,
+  .vq-dock,
+  .vq-dock-btn {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+  html.js-ready .vq-rv { opacity: 1 !important; }
+}
+
+@media print {
+  .vq-dock, .vq-rail { display: none !important; }
+}

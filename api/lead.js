@@ -60,6 +60,29 @@ export default async function handler(req, res) {
     payload = payload || {};
 
     const type = payload.type || 'speed_test';
+
+    // Honeypot bot filter — silently drop without logging or forwarding
+    if (payload.website_confirm || payload._hp) {
+      return res.status(200).json({ ok: true, dropped: true });
+    }
+
+    // First-party telemetry event beacon (cookie-free, zero PII)
+    if (type === 'event') {
+      try {
+        console.log(JSON.stringify({
+          event: 'VEQTRO_FIRST_PARTY_EVENT',
+          name: String(payload.name || '').slice(0, 60),
+          path: String(payload.path || '/').slice(0, 120),
+          label: payload.label ? String(payload.label).slice(0, 80) : null,
+          pillar: payload.pillar ? String(payload.pillar).slice(0, 40) : null,
+          utm_source: payload.utm_source || null,
+          utm_campaign: payload.utm_campaign || null,
+          ts: payload.ts || new Date().toISOString()
+        }));
+      } catch (_) {}
+      return res.status(204).end();
+    }
+
     const nowIST = new Date().toLocaleString('en-IN', {
       timeZone: 'Asia/Kolkata',
       dateStyle: 'medium',
@@ -85,6 +108,13 @@ export default async function handler(req, res) {
         return res.status(400).json({
           ok: false,
           error: 'Company name and at least one contact method (email or phone) are required.',
+          latency_ms: Date.now() - startTime
+        });
+      }
+      if (payload.consent !== true && payload.consent !== 'on' && payload.consent !== 'true') {
+        return res.status(400).json({
+          ok: false,
+          error: 'Explicit WhatsApp/email contact consent is required.',
           latency_ms: Date.now() - startTime
         });
       }
@@ -216,7 +246,7 @@ export default async function handler(req, res) {
           `💰 <b>Ad Spend:</b> ${budget}`,
           `🕒 <b>Time:</b> ${nowIST} IST`,
           `━━━━━━━━━━━━━━━━━━━━━━━━`,
-          `🚀 <i>Action: Review audit request and dispatch calendar invitation within 2 business hours!</i>`
+          `🚀 <i>Action: Review audit request and dispatch calendar invitation within one business day.</i>`
         ].join('\n');
       } else {
         telegramText = [
