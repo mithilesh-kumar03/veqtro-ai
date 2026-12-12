@@ -22,7 +22,7 @@
   right: 0;
   bottom: 0;
   height: 1.5px;
-  background: linear-gradient(90deg, #8B4A1B, #B8692E, #EAA873);
+  background: linear-gradient(90deg, #8F5522, #C87D3B, #E0A06A);
   transform: scaleX(0);
   transform-origin: center;
   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
@@ -59,7 +59,7 @@
   width: 100%;
   transform-origin: left center;
   transform: scaleX(0);
-  background: linear-gradient(90deg, #8B4A1B, #B8692E, #EAA873);
+  background: linear-gradient(90deg, #8F5522, #C87D3B, #E0A06A);
   pointer-events: none;
 }
 
