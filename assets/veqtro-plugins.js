@@ -181,7 +181,6 @@
   document.addEventListener('DOMContentLoaded', function () {
     initSpotlights();
     initSubpageRevealAndRail();
-    initTelemetryCountUp();
     initFaqAccordions();
     initFloatingDock();
   });

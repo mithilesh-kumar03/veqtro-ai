@@ -217,6 +217,29 @@
     box-shadow: 0 0 0 3px rgba(184, 105, 46, 0.16);
   }
 
+  /* Scroll-Scrubbed Kinetic Manifesto Ribbon */
+  .kinetic-ribbon {
+    background: var(--dark);
+    color: var(--paper);
+    border-top: 1px solid var(--line-d);
+    border-bottom: 1px solid var(--line-d);
+    overflow: hidden;
+    padding: clamp(18px, 2.4vw, 28px) 0;
+  }
+  .kinetic-ribbon-track {
+    font-family: var(--s);
+    font-size: clamp(26px, 4vw, 56px);
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    width: max-content;
+    color: var(--copper-l);
+    will-change: transform;
+    padding-inline: clamp(20px, 4vw, 48px);
+    transform: translate3d(0px, 0, 0);
+  }
+  .kinetic-ribbon-track em { font-style: italic; color: #FCFBF8; }
+
   /* Telemetry & Integrations Ledger */
   .ledger-wrap { border-bottom: 1px solid var(--line); background: var(--card-l); }
   .ledger { display: grid; grid-template-columns: repeat(3, 1fr); }
@@ -647,12 +670,12 @@
   }
   @media (prefers-reduced-motion: reduce) {
     .hero-copy > *, html.js-ready .rv, .panel.tab-anim { animation: none !important; opacity: 1 !important; transform: none !important; transition: none !important; }
-    .hero::before, .hero h1 em, #scroll-rail { animation: none !important; transition: none !important; }
+    .hero::before, .hero h1 em, #scroll-rail, .kinetic-ribbon-track { animation: none !important; transition: none !important; transform: none !important; }
     .d-card, .d-card-img, .pr-card, .chip, .flow i, .slots i, .close-card img { transition: none !important; transform: none !important; }
   }
   @media print {
     @page { size: A4; margin: 14mm; }
-    nav, main, footer, canvas, dialog:not([open]), #ts .btn, #ts #pst { display: none !important; }
+    nav, main, footer, canvas, .kinetic-ribbon, dialog:not([open]), #ts .btn, #ts #pst { display: none !important; }
     #ts[open] { display: block !important; position: static; width: 100%; max-height: none; border: 0; background: #fff; padding: 0; margin: 0; overflow: visible; }
     #sheet { border: 1px solid #ddd; padding: 18px; background: #fff; }
   }
@@ -692,6 +715,13 @@
         </div>
       </div>
     </section>
+
+    <!-- Scroll-Scrubbed Kinetic Statement Ribbon -->
+    <div class="kinetic-ribbon" aria-hidden="true">
+      <div class="kinetic-ribbon-track" id="kinetic-ribbon-track">
+        Keep the site you already paid for. <em>Keep your inbox from bleeding.</em> &nbsp;·&nbsp; Keep the ads you run. <em>Upgrade every reply after the click.</em> &nbsp;·&nbsp; Keep the site you already paid for. <em>Keep your inbox from bleeding.</em> &nbsp;·&nbsp; Keep the ads you run. <em>Upgrade every reply after the click.</em>
+      </div>
+    </div>
 
     <!-- Telemetry & Integrations Ledger -->
     <div class="ledger-wrap">
@@ -1458,7 +1488,7 @@
         const p = Math.min(1, (now - st) / dur);
         const e = 1 - Math.pow(1 - p, 3);
         cells[0].textContent = '< ' + Math.max(1, Math.round(e * 10)) + 's';
-        cells[1].textContent = Math.round((1 - e) * 12) + '%';
+        cells[1].textContent = Math.max(1, Math.round(e * 24)) + 'h + ' + Math.max(1, Math.round(e * 2)) + 'h';
         cells[2].textContent = Math.max(1, Math.round(e * 24)) + '/7';
         if (p < 1) requestAnimationFrame(tick);
         else { cells[0].textContent = '< 10s'; cells[1].textContent = '24h + 2h'; cells[2].textContent = '24/7'; }
@@ -1993,6 +2023,30 @@
     }
     if (faqSearch) faqSearch.addEventListener('input', filterFaq);
     $$('.faq-chip').forEach(c => c.onclick = () => { $$('.faq-chip').forEach(x => x.classList.remove('active')); c.classList.add('active'); faqCat = c.dataset.filter; filterFaq(); });
+
+    // Seamless Bidirectional Kinetic Ribbon on Scroll
+    const kTrack = $('#kinetic-ribbon-track');
+    if (kTrack && !RM) {
+      let curX = 0;
+      let targetX = 0;
+      let kTicking = false;
+      function updateRibbon() {
+        curX += (targetX - curX) * 0.14;
+        kTrack.style.transform = `translate3d(${curX.toFixed(1)}px, 0, 0)`;
+        if (Math.abs(targetX - curX) > 0.4) {
+          requestAnimationFrame(updateRibbon);
+        } else {
+          kTicking = false;
+        }
+      }
+      addEventListener('scroll', () => {
+        targetX = -(scrollY * 0.22);
+        if (!kTicking) {
+          kTicking = true;
+          requestAnimationFrame(updateRibbon);
+        }
+      }, { passive: true });
+    }
   </script>
 </body>
 </html>
