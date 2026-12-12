@@ -19,7 +19,6 @@
    - `https://veqtro.vercel.app/paid-ads-maps-seo`
    - `https://veqtro.vercel.app/whatsapp-conversion-ops`
    - `https://veqtro.vercel.app/content-motion-studio`
-   - `https://veqtro.vercel.app/dental-clinics`
    - `https://veqtro.vercel.app/sitemap.xml` and `https://veqtro.vercel.app/robots.txt`
 3. Open the estimator, switch INR → USD → GBP → INR, and verify legible wrapping with zero horizontal overflow.
 4. Open the audit modal, test inline validation on blank email/consent, verify Calendly booking embed loads, and confirm Esc closes cleanly.
@@ -34,5 +33,5 @@ If a critical bug, webhook break, or layout regression appears after go-live:
 ## 4. Day-1 Monitoring
 - Compare `form_open` vs `form_submit` vs `form_error` event counts in webhook logs.
 - Watch Vercel Functions logs (`/api/lead`) for non-2xx responses or CORS/CSP violation reports.
-- Confirm zero 404s across `/paid-ads-maps-seo`, `/whatsapp-conversion-ops`, `/content-motion-studio`, `/dental-clinics`, `/assets/og.png`, `/assets/fonts/*`.
+- Confirm zero 404s across `/paid-ads-maps-seo`, `/whatsapp-conversion-ops`, `/content-motion-studio`, `/assets/og.png`, `/assets/fonts/*`.
 - Re-run mobile & desktop Lighthouse audits against production URL after DNS/edge cache warm-up.

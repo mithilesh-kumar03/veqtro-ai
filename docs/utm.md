@@ -14,8 +14,8 @@ Use this exact parameter convention on every outbound link across Instagram DMs,
 
 ## Examples
 
-- **Dental Clinic Instagram DM:**  
-  `https://veqtro.vercel.app/dental-clinics?utm_source=ig&utm_medium=dm&utm_campaign=tn-launch-dec26&utm_content=dental-a`
+- **Clinic Instagram DM (WhatsApp Conversion Ops):**  
+  `https://veqtro.vercel.app/whatsapp-conversion-ops?utm_source=ig&utm_medium=dm&utm_campaign=tn-launch-dec26&utm_content=clinic-a`
 - **WhatsApp Outreach to Interior Studio (Home / Estimator):**  
   `https://veqtro.vercel.app/?utm_source=wa&utm_medium=msg&utm_campaign=tn-launch-dec26&utm_content=interior-a#estimator`
 - **Cold Email to Clinic Owner (WhatsApp Conversion Ops):**  
