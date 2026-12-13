@@ -187,7 +187,14 @@ html.js-ready .vq-rv.vq-in {
 @media (max-width: 640px) {
   .vq-dock {
     right: 12px;
-    bottom: 12px;
+    bottom: 10px;
+    padding: 4px;
+    gap: 4px;
+  }
+  .vq-dock-btn {
+    min-height: 30px;
+    padding: 5px 10px;
+    font-size: 10px;
   }
 }
 
