@@ -81,6 +81,7 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 .bb{font-family:'Bebas Neue',sans-serif;font-weight:400;text-transform:uppercase;line-height:.88}
 .mono{font-family:'DM Mono',monospace}
 section,footer{border-radius:2rem;position:relative;overflow:hidden;margin-top:.75rem}
+section[id],footer[id]{scroll-margin-top:.75rem}
 .pad{padding:5rem 2.5rem}
 /* scroll progress rail */
 #scroll-rail{position:fixed;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--cu3),var(--cu),var(--cu2));transform-origin:left center;transform:scaleX(0);z-index:70;pointer-events:none}
@@ -219,12 +220,13 @@ input:focus,select:focus,textarea:focus{border-color:var(--cu2);outline:0}
 .cl h2{font-size:9rem}.cl p{max-width:34rem;margin:1.2rem auto 2rem}
 @media(max-width:1024px){.cl h2{font-size:5.5rem}}
 footer{background:var(--sf);padding:4rem 2.5rem 2rem}
-.fg{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2.5rem}
+.fg{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2.5rem;position:relative;z-index:2}
 @media(max-width:1024px){.fg{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.fg{grid-template-columns:1fr;gap:1.75rem}footer{padding:3rem 1.4rem 1.75rem}}
 footer h4{font-weight:500;font-size:.85rem;color:var(--soft);margin-bottom:.8rem}
 footer ul{list-style:none;padding:0;display:grid;gap:.55rem;font-size:.9rem}
 footer a{text-decoration:none;opacity:.85}footer a:hover{opacity:1;color:var(--cu2)}
-.fw{font-size:22vw;text-align:center;margin-top:2.5rem;background:linear-gradient(0deg,var(--cu) 0%,var(--cu) var(--p,0%),#1c1c24 var(--p,0%));-webkit-background-clip:text;background-clip:text;color:transparent;font-family:'Bebas Neue';letter-spacing:.04em;line-height:.8}
+.fw{font-size:22vw;text-align:center;margin-top:3.2rem;background:linear-gradient(0deg,var(--cu) 0%,var(--cu) var(--p,0%),#1c1c24 var(--p,0%));-webkit-background-clip:text;background-clip:text;color:transparent;font-family:'Bebas Neue';letter-spacing:.04em;line-height:.85;pointer-events:none;user-select:none}
 .copy{margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--hl);font-size:.8rem;color:var(--soft);display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
 .legal-links{display:flex;gap:1rem;flex-wrap:wrap}
 .legal-btn{background:none;border:0;color:var(--soft);font-family:'DM Mono',monospace;font-size:.75rem;padding:0;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(200,125,59,.35)}
@@ -433,7 +435,7 @@ dialog .seg{margin-bottom:.85rem}
 
 <footer id="contact" class="ft">
 <div class="fg">
-<div><div class="logo" style="font-size:1.6rem">VEQTRO</div><p style="color:var(--soft);font-size:.9rem;margin-top:1rem;max-width:20rem">Intelligence meets infrastructure. Client acquisition, Maps SEO, sub-10s WhatsApp conversion ops and authority content for high-ticket service brands. <span id="footer-location">Chennai, Tamil Nadu · serving clients across India</span>.</p></div>
+<div><div class="logo" style="font-size:1.6rem"><svg viewBox="0 0 24 24"><path d="M12 2c.6 5.4 4.6 9.4 10 10-5.4.6-9.4 4.6-10 10-.6-5.4-4.6-9.4-10-10 5.4-.6 9.4-4.6 10-10z"/></svg>VEQTRO<svg viewBox="0 0 24 24"><path d="M12 2c.6 5.4 4.6 9.4 10 10-5.4.6-9.4 4.6-10 10-.6-5.4-4.6-9.4-10-10 5.4-.6 9.4-4.6 10-10z"/></svg></div><p style="color:var(--soft);font-size:.9rem;margin-top:1rem;max-width:20rem">Intelligence meets infrastructure. Client acquisition, Maps SEO, sub-10s WhatsApp conversion ops and authority content for high-ticket service brands. <span id="footer-location">Chennai, Tamil Nadu · serving clients across India</span>.</p></div>
 <div><h4>Growth pillars</h4><ul><li><a href="/paid-ads-maps-seo">Paid ads and Maps SEO</a></li><li><a href="/whatsapp-conversion-ops">WhatsApp and conversion ops</a></li><li><a href="/content-motion-studio">Content and motion studio</a></li><li><a href="#estimator">Revenue leak estimator</a></li><li><a href="#audit">3-page leak audit</a></li></ul></div>
 <div><h4>Trust and governance</h4><ul style="color:var(--soft)"><li>Ad accounts stay client-owned</li><li>Transparent milestone scopes</li><li>Verified consent and opt-in flows</li><li>No unrealistic ROAS promises</li></ul></div>
 <div><h4>Direct channels</h4><ul><li><a href="https://www.instagram.com/veqtro.ai/" target="_blank" rel="noopener noreferrer">Instagram @veqtro.ai</a></li><li><a href="https://www.facebook.com/profile.php?id=61590175846298" target="_blank" rel="noopener noreferrer">Facebook</a></li><li><a id="waDirectLink" href="https://wa.me/919363212934?text=Hi%20VEQTRO,%20interested%20in%20growth%20%26%20conversion%20systems" target="_blank" rel="noopener noreferrer"><span id="waDirectText">WhatsApp priority line</span></a></li><li><a href="mailto:growth.veqtro@gmail.com">growth.veqtro@gmail.com</a></li></ul></div>
@@ -735,7 +737,15 @@ function reveal() {
   document.body.classList.add('ready');
   const ld = $('#ld');
   if (ld) { ld.classList.add('go'); setTimeout(() => ld.remove(), 750); }
-  requestAnimationFrame(() => $('#h1').classList.add('in'));
+  requestAnimationFrame(() => {
+    $('#h1').classList.add('in');
+    if (location.hash) {
+      try {
+        const tgt = document.querySelector(location.hash);
+        if (tgt) tgt.scrollIntoView({ behavior: 'auto', block: 'start' });
+      } catch (_) {}
+    }
+  });
 }
 (function () {
   const seen = sessionStorage.getItem('vq');
