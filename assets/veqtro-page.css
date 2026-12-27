@@ -165,9 +165,27 @@ dialog::backdrop { background: rgba(9, 9, 13, .68); backdrop-filter: blur(18px);
 .f-err { color: var(--cu2); font-size: .8rem; min-height: 1.1rem; }
 .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 
+/* Pillar D structured offer sections */
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin-top: .75rem; }
+.section-block { background: var(--sf); border: 1px solid var(--hl); border-radius: 2rem; padding: clamp(2rem, 3.5vw, 3rem); margin-top: .75rem; }
+.section-block.light { background: var(--fg); color: #09090D; border-color: transparent; }
+.section-block.light .mono { color: var(--cu3); }
+.section-block h2 { font-family: var(--d); font-weight: 400; text-transform: uppercase; font-size: clamp(2.1rem, 3.8vw, 3.2rem); line-height: .92; margin: .4rem 0 1rem; }
+.offer-row { display: grid; grid-template-columns: 1.35fr .65fr; gap: 2rem; align-items: start; }
+.offer-price-box { background: rgba(9, 9, 13, .45); border: 1px solid var(--hl); border-radius: var(--r); padding: 1.4rem; }
+.section-block.light .offer-price-box { background: #09090D; color: var(--fg); border-color: transparent; }
+.offer-price-box .price-mini { font-family: var(--d); font-size: clamp(2.2rem, 3.8vw, 3rem); line-height: .95; color: var(--cu2); margin: .25rem 0 .5rem; }
+.offer-note { font-size: .84rem; color: var(--soft); margin-top: .8rem; line-height: 1.5; }
+.section-block.light .offer-note { color: #5E5B54; }
+.step-card { background: var(--bg); border: 1px solid var(--hl); border-radius: var(--r); padding: 1.4rem; }
+.step-card h3 { font-family: var(--d); font-weight: 400; font-size: 1.65rem; letter-spacing: .02em; margin: .35rem 0 .5rem; }
+.step-card p { font-size: .9rem; color: var(--soft); line-height: 1.55; }
+.note-banner { margin-top: 1rem; padding: .95rem 1.15rem; border-radius: 1rem; border: 1px solid var(--hl); background: rgba(200, 125, 59, .09); font-size: .86rem; color: rgba(242, 239, 234, .9); line-height: 1.5; }
+.section-block.light .note-banner { background: rgba(200, 125, 59, .12); color: #09090D; }
+
 @media (max-width: 960px) {
   .nav-links, .nav-actions .btn-outline { display: none; }
-  .grid-2, .price-band, .ft-grid { grid-template-columns: 1fr; }
+  .grid-2, .grid-3, .offer-row, .price-band, .ft-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
   .logo { font-size: 1.35rem; }
