@@ -86,6 +86,7 @@
 }
 </script>
 <script src="/config/offers.js" defer></script>
+<script src="/config/portfolio.js" defer></script>
 <script src="/assets/veqtro-events.js" defer></script>
 <script src="/assets/veqtro-plugins.js" defer></script>
 <script src="/assets/veqtro-page.js" defer></script>
@@ -124,7 +125,7 @@
       </div>
       <div class="hero-meta-row">
         <button type="button" class="btn btn-copper" data-plan="Conversion Review (Pillar D)" data-open>Request a Conversion Review</button>
-        <button type="button" class="btn btn-outline" data-plan="Website Scope Discussion (Pillar D)" data-open>Discuss Your Website</button>
+        <a href="#selected-work" class="btn btn-outline">Check Our Demo Site ↓</a>
       </div>
     </section>
 
@@ -134,6 +135,73 @@
       <h2 id="probHeading">Good traffic leaks when the path to enquire is unclear.</h2>
       <p style="color:rgba(242,239,234,.84);max-width:66ch;line-height:1.65;">Many local service businesses rely on outdated pages, buried phone numbers, broken mobile forms, or unorganised enquiry spreadsheets. When visitors cannot quickly understand what you offer or how to reach your team, they leave before your front desk ever hears from them. Pillar D delivers narrow, fixed-scope fixes — conversion websites built on lightweight static technology by default, configuration of supported third-party CRMs already owned by your business, clean tracking, and targeted speed/SEO improvements.</p>
     </section>
+
+    <!-- 3b. Selected Work & Concept Demo (Pillar D Only) -->
+    <section class="section-block" id="selected-work" aria-labelledby="pdWorkHeading">
+      <div class="pd-work-head">
+        <div>
+          <span class="mono">Selected Work &amp; Demonstrations</span>
+          <h2 id="pdWorkHeading" style="margin-bottom:0;">Website concepts, built to convert.</h2>
+        </div>
+        <p>Explore how VEQTRO approaches modern web experiences — combining thoughtful design, purposeful interactions and conversion-focused functionality.</p>
+      </div>
+      <div id="pdPortfolioMount"></div>
+      <div class="pd-next">
+        <div>
+          <h3>Your business could be next.</h3>
+          <p>Have a website idea in mind? Let's build a digital experience around your business, your customers and your growth objectives.</p>
+        </div>
+        <button type="button" class="btn btn-copper" data-plan="Custom Website Inquiry (Pillar D Portfolio)" data-open>Let's build your website ↗</button>
+      </div>
+    </section>
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        var mount = document.getElementById('pdPortfolioMount');
+        var items = Array.isArray(window.VEQTRO_PORTFOLIO) ? window.VEQTRO_PORTFOLIO : [];
+        if (!mount || !items.length) return;
+        var esc = function (s) { return String(s || '').replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); };
+        mount.innerHTML = items.map(function (p) {
+          var caps = (p.capabilities || []).map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('');
+          var stack = (p.techStack || []).map(function (t) { return '<span class="pd-tag">' + esc(t) + '</span>'; }).join('');
+          return '<article class="pd-work-case" id="project-' + esc(p.id) + '">' +
+            '<div class="pd-stage">' +
+              '<a class="pd-shot-d" href="' + esc(p.liveUrl) + '" target="_blank" rel="noopener noreferrer" aria-label="Open ' + esc(p.name) + ' live demo in a new tab">' +
+                '<div class="pd-shot-bar" aria-hidden="true"><span class="pd-shot-dots"><i></i><i></i><i></i></span><span>' + esc(p.name) + ' · Desktop 1440px</span><span>' + esc(p.status) + '</span></div>' +
+                '<img src="' + esc(p.desktopPreview) + '" alt="' + esc(p.desktopAlt) + '" width="1440" height="900" loading="lazy" decoding="async">' +
+              '</a>' +
+              '<a class="pd-shot-m" href="' + esc(p.liveUrl) + '" target="_blank" rel="noopener noreferrer" aria-label="Preview ' + esc(p.name) + ' mobile view">' +
+                '<img src="' + esc(p.mobilePreview) + '" alt="' + esc(p.mobileAlt) + '" width="480" height="1039" loading="lazy" decoding="async">' +
+              '</a>' +
+            '</div>' +
+            '<div class="pd-info">' +
+              '<div class="pd-meta-top"><span class="mono">Project ' + esc(p.number) + '</span><span class="pd-status-pill">' + esc(p.status) + '</span></div>' +
+              '<div><h3 class="pd-title">' + esc(p.name) + '</h3><p class="pd-cat">Category: ' + esc(p.industry) + ' · ' + esc(p.projectType) + '</p></div>' +
+              '<p class="pd-label-bar">' + esc(p.statusLabel) + '</p>' +
+              '<p class="pd-desc">' + esc(p.description) + '</p>' +
+              '<div><p class="pd-subhead">Demonstrated Capabilities</p><ul class="pd-caps">' + caps + '</ul></div>' +
+              '<div><p class="pd-subhead">Verified Technology Stack</p><div class="pd-stack">' + stack + '</div></div>' +
+              '<div class="pd-actions">' +
+                '<a class="btn btn-copper" href="' + esc(p.liveUrl) + '" target="_blank" rel="noopener noreferrer">Explore live demo ↗</a>' +
+                '<button type="button" class="btn btn-outline" data-plan="Similar Website Project (' + esc(p.name) + ')" data-open>Discuss a similar project</button>' +
+              '</div>' +
+            '</div>' +
+          '</article>';
+        }).join('');
+        // Wire newly injected modal trigger into existing auditDlg opener
+        mount.querySelectorAll('[data-open]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var dlg = document.getElementById('auditDlg');
+            var badge = document.getElementById('auditPlanBadge');
+            var plan = this.getAttribute('data-plan') || 'Similar Website Project';
+            if (dlg && typeof dlg.showModal === 'function') {
+              if (badge) badge.textContent = 'SELECTED FOCUS · ' + plan;
+              dlg.setAttribute('data-plan', plan);
+              dlg.showModal();
+            }
+          });
+        });
+      });
+    </script>
 
     <!-- 4. D1 One-Page Website Offer -->
     <section class="section-block light" id="d1" aria-labelledby="d1Heading">
