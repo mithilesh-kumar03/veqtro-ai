@@ -27,6 +27,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 ::selection { background: var(--cu); color: #09090D; }
 
 .wrap { max-width: 82rem; margin: 0 auto; padding: 0 clamp(1.1rem, 3.5vw, 2.5rem); }
+/* Lock sub-page <main> bands onto the exact same edge-to-edge rail as nav, footer, and index.html */
+main.wrap { max-width: none; padding: 0; margin: 0; }
+nav.site-nav .wrap { max-width: none; padding: 0 clamp(1.25rem, 3.2vw, 2.6rem); }
+footer.ft .wrap { max-width: none; padding: 0; }
 .mono { font-family: var(--m); font-size: .74rem; letter-spacing: .12em; text-transform: uppercase; color: var(--cu2); font-weight: 500; }
 .mono-l { font-family: var(--m); font-size: .74rem; letter-spacing: .12em; text-transform: uppercase; color: var(--cu2); font-weight: 500; }
 
@@ -124,7 +128,7 @@ nav.site-nav.is-scrolled {
 /* Breadcrumb */
 .crumb {
   display: flex; gap: .5rem; align-items: center; flex-wrap: wrap;
-  padding: .85rem 0 .65rem; font-family: var(--m); font-size: .72rem; color: var(--soft);
+  padding: .9rem clamp(1.25rem, 3.2vw, 2.6rem) .55rem; font-family: var(--m); font-size: .72rem; color: var(--soft);
 }
 .crumb a { color: var(--cu2); text-decoration: none; }
 .crumb a:hover { text-decoration: underline; }
@@ -139,10 +143,10 @@ nav.site-nav.is-scrolled {
   background: radial-gradient(68% 60% at 72% 38%, #3f2410, var(--bg) 74%);
   border: 1px solid var(--hl);
   border-radius: 2rem;
-  min-height: clamp(29rem, 62svh, 39rem);
-  padding: clamp(2.4rem, 5vw, 4.2rem) clamp(1.5rem, 4vw, 3.4rem);
+  min-height: clamp(29rem, 62svh, 38rem);
+  padding: clamp(2.4rem, 5vw, 4rem) clamp(1.5rem, 3.5vw, 3rem);
   display: grid;
-  grid-template-columns: minmax(0, 1.38fr) minmax(0, .72fr);
+  grid-template-columns: minmax(0, 1.38fr) minmax(0, .68fr);
   gap: clamp(1.75rem, 3.5vw, 3.25rem);
   align-items: end;
   text-align: left;
@@ -273,7 +277,7 @@ nav.site-nav.is-scrolled {
 .sla-pill { display: inline-block; font-family: var(--m); font-size: .72rem; text-transform: uppercase; color: var(--fg); background: #09090D; padding: .36rem .88rem; border-radius: 62.5rem; margin-bottom: .75rem; }
 
 /* Pillar D structured offer sections */
-.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: .85rem; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: .85rem; align-items: stretch; }
 .section-block {
   background: linear-gradient(165deg, var(--sf2), var(--sf));
   border: 1px solid var(--hl); border-radius: 2rem;
@@ -284,8 +288,8 @@ nav.site-nav.is-scrolled {
 .section-block.light { background: var(--fg); color: #09090D; border-color: transparent; }
 .section-block.light .mono { color: var(--cu3); }
 .section-block h2 { font-family: var(--d); font-weight: 400; text-transform: uppercase; font-size: clamp(2.15rem, 3.8vw, 3.25rem); line-height: .91; margin: .4rem 0 1rem; }
-.offer-row { display: grid; grid-template-columns: 1.35fr .65fr; gap: 2rem; align-items: start; }
-.offer-price-box { background: rgba(9, 9, 13, .55); border: 1px solid var(--hl); border-radius: var(--r); padding: 1.5rem; backdrop-filter: blur(8px); }
+.offer-row { display: grid; grid-template-columns: minmax(0, 1.38fr) minmax(0, .62fr); gap: clamp(1.75rem, 3.5vw, 3rem); align-items: center; }
+.offer-price-box { background: rgba(9, 9, 13, .55); border: 1px solid var(--hl); border-radius: var(--r); padding: 1.65rem; backdrop-filter: blur(8px); display: flex; flex-direction: column; justify-content: center; }
 .section-block.light .offer-price-box { background: #09090D; color: var(--fg); border-color: transparent; }
 .offer-price-box .price-mini { font-family: var(--d); font-size: clamp(2.25rem, 3.8vw, 3.05rem); line-height: .95; color: var(--cu2); margin: .25rem 0 .5rem; }
 .offer-note { font-size: .84rem; color: var(--soft); margin-top: .85rem; line-height: 1.5; }
@@ -328,7 +332,7 @@ nav.site-nav.is-scrolled {
 .faq-sec { background: var(--sf); border: 1px solid var(--hl); border-radius: 2rem; padding: clamp(2.5rem, 4vw, 3.75rem) clamp(1.4rem, 3.5vw, 2.5rem); margin-top: .85rem; }
 .faq-sec > .mono, .faq-sec > h2 { display: block; text-align: center; }
 .faq-sec h2 { font-family: var(--d); font-weight: 400; text-transform: uppercase; font-size: clamp(2.6rem, 4.5vw, 4rem); line-height: .9; margin: .5rem 0 2rem; }
-.faq-list { display: grid; gap: .75rem; max-width: 60rem; margin: 0 auto; }
+.faq-list { display: grid; gap: .75rem; max-width: 68rem; margin: 0 auto; }
 .faq-card { background: var(--bg); border: 1px solid var(--hl); border-radius: var(--r); padding: 1.25rem 1.4rem; }
 .faq-card h3 { font-size: 1rem; font-weight: 500; color: var(--fg); }
 .faq-card p { font-size: .9rem; color: var(--soft); line-height: 1.6; margin-top: .4rem; }
@@ -348,7 +352,7 @@ nav.site-nav.is-scrolled {
 footer.ft {
   position: relative; overflow: hidden;
   background: var(--sf); color: var(--fg); border: 1px solid var(--hl);
-  border-radius: 2rem; padding: 3.5rem clamp(1.5rem, 3.5vw, 2.5rem) 2rem; margin-top: .85rem;
+  border-radius: 2rem; padding: clamp(2.5rem, 4vw, 3.5rem) clamp(1.5rem, 3.5vw, 3rem) 2rem; margin-top: .85rem;
 }
 .ft-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 2.25rem; align-items: start; position: relative; z-index: 2; }
 .ft-links { list-style: none; display: grid; gap: .55rem; margin-top: .9rem; font-size: .9rem; color: var(--soft); }
