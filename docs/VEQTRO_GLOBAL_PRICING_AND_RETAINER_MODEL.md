@@ -3,13 +3,13 @@
 **Effective Date:** 05 December 2026  
 **Status:** Authoritative Commercial & Operational Reference  
 **Parent Source of Truth:** `VEQTRO_MASTER_BUSINESS_OVERVIEW.md`  
-**Technical Engineering Partner:** `TRIYX` *(handles Website Development, Custom CRM builds, APIs & Custom Software)*
+**Custom Tech (Separate Quote):** Website development, custom CRM builds, and API integrations can be arranged under a separate quote and scope.
 
 ---
 
 ## 1. Commercial Structure & Growth Ecosystem
 
-VEQTRO owns **Demand Generation, Local Search Authority, Social Creative Production & WhatsApp Lead Conversion**. Whenever a client also needs a custom Next.js website, landing page build, custom CRM, ERP, or backend engineering, VEQTRO coordinates seamless handoff to technical sister studio **TRIYX**.
+VEQTRO owns **Demand Generation, Local Search Authority, Social Creative Production & WhatsApp Lead Conversion**. Whenever a client also needs a custom Next.js website, landing page build, custom CRM, or backend engineering, VEQTRO can arrange it under a separate quote and scope.
 
 VEQTRO delivers three modular, independently purchasable core growth service pillars:
 
@@ -35,7 +35,7 @@ Clients may contract any single pillar, any combination, or the full 3-pillar gr
 | | **Monthly Reels & Creative Retainer** | **₹15,000 kickoff** | **₹18,000–₹35,000 / mo** | 8 assets/mo Starter (`₹18k`: 4 kinetic reels + 4 carousels/ads) to 12+ assets/mo Scale (`₹30k–₹35k`: full multi-angle creative testing + copywriting & calendar). | Monthly Cycle |
 
 *Quick-Start Growth Pilot (5–7 Days): Single-channel **Revenue & Ads Audit + Instant WhatsApp Flow & Script Launch** from **₹15,000**.*  
-*Need a Custom Website, Landing Page (`₹25k–₹75k+`) or Custom CRM (`₹75k–₹2L+`)? Handed off seamlessly to sister engineering studio **TRIYX**.*
+*Need a Custom Website, Landing Page (`₹25k–₹75k+`) or Custom CRM (`₹75k–₹2L+`)? Available under a separate quote and scope.*
 
 ---
 

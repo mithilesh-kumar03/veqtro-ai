@@ -3,7 +3,7 @@
 **Document Version:** 5.0.0  
 **Effective Date:** 05 December 2026  
 **Status:** Authoritative Single Source of Truth (SSOT)  
-**Engineering Partner Studio:** **TRIYX** *(Websites, Custom CRMs, SaaS, Mobile Apps, ERPs & Private AI)*
+**Optional Add-Ons (Separate Quote):** Custom Websites, Landing Pages, Custom CRMs & API Integrations
 
 ---
 
@@ -12,8 +12,8 @@
 **VEQTRO** is a **Client Acquisition, Local Authority & Conversion Growth Partner** for high-ticket service businesses.
 
 * **What We Are:** A dedicated growth, paid acquisition, local search authority, social creative, and WhatsApp conversion operations partner (`Intelligence Meets Infrastructure`).
-* **How We Partner with TRIYX:** VEQTRO handles **demand, traffic, creative, local authority, and lead conversion**. Sister studio **TRIYX** (`triyx.vercel.app`) handles **100% of technical code & engineering** — including custom websites, landing pages, custom CRMs, internal ERPs, Tally sync daemons, mobile apps, CAPI backends, and speed/security rescues.
-* **What We Are Not:** We do not build custom software/CRMs in-house (routed to TRIYX), and we never make guaranteed revenue or guaranteed ROAS promises. We install measurable acquisition, response, and conversion systems that help businesses capture and close more of their market demand.
+* **Custom Web & CRM Requests:** VEQTRO focuses primarily on **demand, traffic, creative, local authority, and lead conversion**. Custom websites, landing pages, custom CRMs, or backend integrations can be arranged under a separate quote and scope.
+* **What We Are Not:** We never make guaranteed revenue or guaranteed ROAS promises. We install measurable acquisition, response, and conversion systems that help businesses capture and close more of their market demand.
 
 ---
 
@@ -47,7 +47,7 @@ VEQTRO specializes in high-ticket local and regional service firms across India 
                                        │
           Technical Build Needed? (Website · Custom CRM · CAPI · Mobile App · ERP)
                                        ▼
-                Seamless Bi-Directional Handoff → TRIYX (:8765 ↔ :8766)
+                Custom Web / CRM Requests → Separate Quote & Scope
 ```
 
 ### Service Pillar A — Paid Acquisition & Local Growth Engine
@@ -66,5 +66,5 @@ VEQTRO specializes in high-ticket local and regional service firms across India 
 
 ---
 
-## 4. Technical Handoff Scope (Handled by TRIYX)
-Whenever a VEQTRO client requires custom engineering—building a **Next.js website (`₹25k–₹75k+`)**, **Custom Sales CRM (`₹75k–₹2L+`)**, **Server-side Meta CAPI / webhook backend**, **Offline Tally/ERP sync**, **Private AI over internal files**, or **Site Speed/Security repair**—VEQTRO hands the build spec directly to **TRIYX** via `/api/handoff_triyx` (`:8765 → :8766`), protecting 100% of client value inside the ecosystem.
+## 4. Optional Custom Tech Scope (Separate Quote)
+Whenever a VEQTRO client requires custom engineering—building a **Next.js website (`₹25k–₹75k+`)**, **Custom Sales CRM (`₹75k–₹2L+`)**, **Server-side Meta CAPI / webhook backend**, or **Site Speed/Security repair**—VEQTRO can scope and arrange it under a separate quote and agreement.
