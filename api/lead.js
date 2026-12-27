@@ -14,6 +14,15 @@ function escapeHtml(str) {
     .replace(/'/g, '&#039;');
 }
 
+function isValidEmail(email) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+
+function isValidPhone(phone) {
+  const digits = String(phone || '').replace(/\D/g, '');
+  return digits.length >= 8 && digits.length <= 15;
+}
+
 export default async function handler(req, res) {
   // CORS Headers
   res.setHeader('Access-Control-Allow-Credentials', 'true');
@@ -34,8 +43,8 @@ export default async function handler(req, res) {
     const isSheetsConfigured = Boolean(process.env.GOOGLE_SHEETS_WEBHOOK_URL || process.env.SHEETDB_URL || 'https://sheetdb.io/api/v1/q4wba2cyyt3wr');
     return res.status(200).json({
       status: 'online',
-      service: 'VEQTRO Autonomous Revenue Intake Bridge',
-      version: '2.4.3',
+      service: 'VEQTRO Revenue Intake Bridge',
+      version: '2.5.0',
       telegram_configured: isTelegramConfigured,
       sheets_configured: isSheetsConfigured,
       timestamp: new Date().toISOString()
@@ -54,7 +63,7 @@ export default async function handler(req, res) {
       try {
         payload = JSON.parse(payload);
       } catch (_) {
-        payload = { raw: payload };
+        payload = {};
       }
     }
     payload = payload || {};
@@ -89,11 +98,19 @@ export default async function handler(req, res) {
       timeStyle: 'medium'
     });
 
+    const email = String(payload.email || '').trim();
+    const phone = String(payload.phone || '').trim();
+    const hasEmail = Boolean(email);
+    const hasPhone = Boolean(phone);
+    const consentEmail = payload.consent_email === true || payload.consent_email === 'true' || payload.consent_email === 'on';
+    const consentWhatsApp = payload.consent_whatsapp === true || payload.consent_whatsapp === 'true' || payload.consent_whatsapp === 'on';
+    const consentVersion = String(payload.consent_text_version || '2026-12-v2').slice(0, 40);
+    const consentTs = String(payload.consent_ts || new Date().toISOString()).slice(0, 40);
+    const budget = String(payload.budget || '').trim() || 'Not currently running paid ads.';
+
     // Validation
     if (type === 'speed_test') {
-      const rawPhone = String(payload.phone || '').trim();
-      const digits = rawPhone.replace(/\D/g, '');
-      if (!digits || digits.length < 8 || digits.length > 15) {
+      if (!isValidPhone(phone)) {
         return res.status(400).json({
           ok: false,
           error: 'A valid business contact number with country code (8 to 15 digits) is required.',
@@ -102,39 +119,69 @@ export default async function handler(req, res) {
       }
     } else if (type === 'audit_request') {
       const company = String(payload.company || '').trim();
-      const email = String(payload.email || '').trim();
-      const phone = String(payload.phone || '').trim();
-      if (!company || (!email && !phone)) {
+      if (!company) {
         return res.status(400).json({
           ok: false,
-          error: 'Company name and at least one contact method (email or phone) are required.',
+          error: 'Please provide your business or clinic name.',
           latency_ms: Date.now() - startTime
         });
       }
-      if (payload.consent !== true && payload.consent !== 'on' && payload.consent !== 'true') {
+      if (!hasEmail && !hasPhone) {
         return res.status(400).json({
           ok: false,
-          error: 'Explicit WhatsApp/email contact consent is required.',
+          error: 'Please provide at least one contact channel (email or WhatsApp number).',
+          latency_ms: Date.now() - startTime
+        });
+      }
+      if (hasEmail && !isValidEmail(email)) {
+        return res.status(400).json({
+          ok: false,
+          error: 'Please provide a valid email address.',
+          latency_ms: Date.now() - startTime
+        });
+      }
+      if (hasPhone && !isValidPhone(phone)) {
+        return res.status(400).json({
+          ok: false,
+          error: 'Please provide a valid WhatsApp number (8 to 15 digits).',
+          latency_ms: Date.now() - startTime
+        });
+      }
+      const hasSeparatedConsentFlags = ('consent_email' in payload) || ('consent_whatsapp' in payload);
+      if (hasSeparatedConsentFlags) {
+        const usableEmailConsent = hasEmail && consentEmail;
+        const usableWaConsent = hasPhone && consentWhatsApp;
+        if (!usableEmailConsent && !usableWaConsent) {
+          return res.status(400).json({
+            ok: false,
+            error: 'Please confirm permission for at least one contact channel you provided (email or WhatsApp).',
+            latency_ms: Date.now() - startTime
+          });
+        }
+      } else if (payload.consent !== true && payload.consent !== 'on' && payload.consent !== 'true') {
+        return res.status(400).json({
+          ok: false,
+          error: 'Explicit contact permission is required.',
           latency_ms: Date.now() - startTime
         });
       }
     }
 
-    // Safe structured logging for Vercel Runtime Logs (preserves lead in serverless logs)
+    // Minimal non-PII operational log (never logs names, emails, phones, or URLs)
     try {
-      const logRecord = {
-        event: 'VEQTRO_INBOUND_INTAKE',
+      console.log(JSON.stringify({
+        event: 'VEQTRO_INBOUND_INTAKE_META',
         type,
-        timestamp: nowIST,
-        company: payload.company ? String(payload.company).slice(0, 100) : null,
-        url: payload.url ? String(payload.url).slice(0, 150) : null,
-        email: payload.email ? String(payload.email).slice(0, 100) : null,
-        phone: payload.phone ? String(payload.phone).slice(0, 30) : null,
-        budget: payload.budget ? String(payload.budget).slice(0, 50) : null,
-        package: payload.package ? String(payload.package).slice(0, 50) : null,
-        page: payload.page ? String(payload.page).slice(0, 150) : null
-      };
-      console.log(JSON.stringify(logRecord));
+        package: payload.package ? String(payload.package).slice(0, 60) : null,
+        has_email: hasEmail,
+        has_phone: hasPhone,
+        has_budget: Boolean(String(payload.budget || '').trim()),
+        consent_email: consentEmail,
+        consent_whatsapp: consentWhatsApp,
+        consent_text_version: consentVersion,
+        consent_ts: consentTs,
+        timestamp: nowIST
+      }));
     } catch (_) {
       // Non-blocking
     }
@@ -147,9 +194,9 @@ export default async function handler(req, res) {
 
     if (sheetsWebhookUrl) {
       try {
-        const rawPhone = String(payload.phone || '').trim();
-        const formattedPhone = rawPhone.startsWith('+') ? `'${rawPhone}` : rawPhone;
-        const defaultCompany = type === 'speed_test' ? 'Speed Test Benchmark' : 'Website Lead';
+        const formattedPhone = phone.startsWith('+') ? `'${phone}` : phone;
+        const defaultCompany = type === 'speed_test' ? 'Intake Request' : 'Website Lead';
+        const consentSummary = `consent:${consentVersion}|email:${consentEmail ? 'yes' : 'no'}|wa:${consentWhatsApp ? 'yes' : 'no'}|ts:${consentTs}`;
 
         let sheetBody;
         if (sheetsWebhookUrl.includes('sheetdb.io')) {
@@ -158,9 +205,9 @@ export default async function handler(req, res) {
               {
                 "Timestamp": nowIST,
                 "Company": payload.company || defaultCompany,
-                "Email": payload.email || '',
+                "Email": email,
                 "Phone Number": formattedPhone,
-                "Ad Budget": payload.budget ? (payload.package ? `${payload.budget} [${payload.package}]` : payload.budget) : (payload.package || 'Not specified')
+                "Ad Budget": `${budget} [${payload.package || 'Audit'}] (${consentSummary})`
               }
             ]
           });
@@ -169,12 +216,16 @@ export default async function handler(req, res) {
             timestamp: nowIST,
             type,
             company: payload.company || defaultCompany,
-            email: payload.email || '',
-            phone: rawPhone,
+            email,
+            phone,
             website: payload.url || '',
-            budget: payload.budget || '',
+            budget,
             package: payload.package || '',
-            page: payload.page || 'https://veqtro.vercel.app'
+            consent_email: consentEmail,
+            consent_whatsapp: consentWhatsApp,
+            consent_text_version: consentVersion,
+            consent_ts: consentTs,
+            page: payload.landing_path || payload.page || 'https://veqtro.vercel.app'
           });
         }
 
@@ -188,22 +239,21 @@ export default async function handler(req, res) {
         if (sheetRes.ok) {
           sheetsSaved = true;
         } else {
-          console.warn('[VEQTRO API] Google Sheets responded with status:', sheetRes.status);
+          console.warn('[VEQTRO API] Lead storage responded with status:', sheetRes.status);
         }
       } catch (err) {
-        console.warn('[VEQTRO API] Google Sheets write network error:', err.message);
+        console.warn('[VEQTRO API] Lead storage network error:', err.name || 'FetchError');
       }
 
-      // If persistent storage is configured but write failed, return error response
       if (!sheetsSaved) {
         return res.status(502).json({
           ok: false,
-          error: 'Lead storage temporarily unavailable. Please retry or email growth.veqtro@gmail.com directly.',
+          error: 'Automated intake storage is temporarily unavailable. Please use the prefilled WhatsApp or email fallback below.',
           latency_ms: Date.now() - startTime
         });
       }
     } else {
-      console.warn('[VEQTRO API] GOOGLE_SHEETS_WEBHOOK_URL is not configured in environment variables.');
+      console.warn('[VEQTRO API] GOOGLE_SHEETS_WEBHOOK_URL is not configured.');
     }
 
     // -------------------------------------------------------------------------
@@ -217,44 +267,42 @@ export default async function handler(req, res) {
       let telegramText = '';
 
       if (type === 'speed_test') {
-        const phone = escapeHtml(String(payload.phone || 'Not provided').slice(0, 30));
+        const safePhone = escapeHtml(phone.slice(0, 30) || 'Not provided');
         const originPage = escapeHtml(String(payload.page || 'https://veqtro.vercel.app').slice(0, 150));
         telegramText = [
-          `⚡ <b>VEQTRO INTAKE BENCHMARK TRIGGERED</b>`,
+          `⚡ <b>VEQTRO WORKFLOW DEMO REQUEST</b>`,
           `━━━━━━━━━━━━━━━━━━━━━━━━`,
-          `📱 <b>Phone:</b> <code>${phone}</code>`,
+          `📱 <b>Phone:</b> <code>${safePhone}</code>`,
           `🕒 <b>Time:</b> ${nowIST} IST`,
           `🌐 <b>Origin:</b> ${originPage}`,
           `━━━━━━━━━━━━━━━━━━━━━━━━`,
-          `🎯 <i>Action: Ingestion benchmark recorded. Qualified for manual review.</i>`
+          `🎯 <i>Action: Review manually before replying.</i>`
         ].join('\n');
       } else if (type === 'audit_request') {
         const company = escapeHtml(String(payload.company || 'Not provided').slice(0, 100));
         const siteUrl = escapeHtml(String(payload.url || 'Not provided').slice(0, 150));
-        const email = escapeHtml(String(payload.email || 'Not provided').slice(0, 100));
-        const phone = escapeHtml(String(payload.phone || 'Not provided').slice(0, 30));
-        const budget = escapeHtml(String(payload.budget || 'Not specified').slice(0, 50));
-        const pkg = escapeHtml(String(payload.package || 'General Forensic Audit').slice(0, 50));
+        const safeEmail = escapeHtml(email.slice(0, 100) || 'Not provided');
+        const safePhone = escapeHtml(phone.slice(0, 30) || 'Not provided');
+        const safeBudget = escapeHtml(budget.slice(0, 60));
+        const pkg = escapeHtml(String(payload.package || 'General Growth & Conversion Audit').slice(0, 60));
         telegramText = [
-          `📑 <b>NEW EXECUTIVE INTAKE: ${pkg.toUpperCase()}</b>`,
+          `📑 <b>NEW INTAKE: ${pkg.toUpperCase()}</b>`,
           `━━━━━━━━━━━━━━━━━━━━━━━━`,
-          `📦 <b>Target Package:</b> <code>${pkg}</code>`,
+          `📦 <b>Target Scope:</b> <code>${pkg}</code>`,
           `🏢 <b>Company:</b> <b>${company}</b>`,
-          `📱 <b>Phone/WhatsApp:</b> <code>${phone}</code>`,
+          `📱 <b>WhatsApp:</b> <code>${safePhone}</code> (Consent: ${consentWhatsApp ? 'Yes' : 'No'})`,
           `🌐 <b>Website:</b> ${siteUrl}`,
-          `✉️ <b>Work Email:</b> <code>${email}</code>`,
-          `💰 <b>Ad Spend:</b> ${budget}`,
+          `✉️ <b>Email:</b> <code>${safeEmail}</code> (Consent: ${consentEmail ? 'Yes' : 'No'})`,
+          `💰 <b>Ad Budget:</b> ${safeBudget}`,
+          `🔐 <b>Consent Ver:</b> ${escapeHtml(consentVersion)}`,
           `🕒 <b>Time:</b> ${nowIST} IST`,
           `━━━━━━━━━━━━━━━━━━━━━━━━`,
-          `🚀 <i>Action: Review audit request and dispatch calendar invitation within one business day.</i>`
+          `🚀 <i>Reply only via permitted channel(s) within one business day.</i>`
         ].join('\n');
       } else {
         telegramText = [
-          `🔔 <b>VEQTRO GENERAL INGESTION ALERT</b>`,
-          `━━━━━━━━━━━━━━━━━━━━━━━━`,
-          `<b>Event:</b> ${escapeHtml(type)}`,
-          `<b>Details:</b> <pre>${escapeHtml(JSON.stringify(payload, null, 2))}</pre>`,
-          `🕒 <b>Time:</b> ${nowIST} IST`
+          `🔔 <b>VEQTRO GENERAL INTAKE</b>`,
+          `Type: ${escapeHtml(type)} | Time: ${nowIST} IST`
         ].join('\n');
       }
 
@@ -275,33 +323,32 @@ export default async function handler(req, res) {
         if (teleRes.ok && teleData.ok) {
           telegramDelivered = true;
         } else {
-          console.warn('[VEQTRO API] Telegram dispatch API error:', teleData.description || teleRes.statusText);
+          console.warn('[VEQTRO API] Telegram dispatch returned status:', teleRes.status);
         }
       } catch (err) {
-        console.warn('[VEQTRO API] Telegram network dispatch failed:', err.message);
+        console.warn('[VEQTRO API] Telegram dispatch error:', err.name || 'FetchError');
       }
-    } else {
-      console.warn('[VEQTRO API] Telegram credentials not configured in server environment variables.');
     }
 
     const latencyMs = Date.now() - startTime;
 
-    // Lead is confirmed: storage succeeded (or was unconfigured during dev), regardless of Telegram status
     return res.status(200).json({
       ok: true,
       type,
       latency_ms: latencyMs,
       lead_stored: Boolean(sheetsSaved || !sheetsWebhookUrl),
       telegram_dispatched: telegramDelivered,
+      consent_text_version: consentVersion,
+      consent_ts: consentTs,
       status: 'received',
-      message: 'Intake payload securely received.',
+      message: 'Your audit request has been received.',
       timestamp: nowIST
     });
   } catch (error) {
-    console.error('[VEQTRO API] Unhandled server error in lead ingestion:', error.message);
+    console.error('[VEQTRO API] Unhandled error in lead ingestion:', error.name || 'Error');
     return res.status(500).json({
       ok: false,
-      error: 'Internal server error processing intake payload.',
+      error: 'Internal server error processing intake payload. Please use the WhatsApp or email fallback.',
       latency_ms: Date.now() - startTime
     });
   }

@@ -1,22 +1,25 @@
 # VEQTRO
 
-> Client Acquisition, Local Authority & Sub-10s WhatsApp Conversion Studio (Chennai, Tamil Nadu · Serving clients across India)
+> VEQTRO builds the digital infrastructure that helps businesses attract, capture and convert customers. (Chennai, Tamil Nadu · Serving clients across India)
 
-VEQTRO installs measurable client acquisition, Google Business Profile / Maps authority, sub-10s WATI/Interakt WhatsApp qualification, and authority content systems for high-ticket local service businesses (dental/skin clinics, interior studios, real estate developers, and education consultancies).
+We improve your digital presence, enquiry capture and customer conversion journey through paid acquisition, local visibility, conversion websites, WhatsApp workflows and authority content.
 
 ## Core Services & Canonical URLs
 
-- [Home · Overview, Leak Estimator & 3-Page Audit](https://veqtro.vercel.app/): Overview of all 3 pillars, interactive Revenue Leak Estimator, and audit booking.
-- [Service Pillar A · Paid Acquisition & Local Growth](https://veqtro.vercel.app/paid-ads-maps-seo): Meta & Google Search Ads, Google Maps Map-Pack SEO, and automated 5-star review capture. Setup ₹15,000–₹30,000 (5–10 days launch); optional retainer from ₹7,500/mo to ₹45,000+/mo.
-- [Service Pillar B · WhatsApp & Conversion Ops](https://veqtro.vercel.app/whatsapp-conversion-ops): No-code sub-10s WATI/Interakt qualification flows, 24h + 2h appointment reminders, dormant-lead reactivation, and front-desk scripts. Setup ₹20,000–₹60,000 (5–14 days launch); optional retainer ₹7,500–₹18,000/mo.
+- [Home · Overview, Leak Estimator & 3-Page Audit](https://veqtro.vercel.app/): Overview of all four capabilities, interactive Revenue Leak Estimator, and audit booking.
+- [Service Pillar A · Paid Acquisition & Local Growth](https://veqtro.vercel.app/paid-ads-maps-seo): Meta & Google Search Ads, Google Business Profile optimisation, and policy-compliant review invitation workflows. Setup ₹15,000–₹30,000 (5–10 days launch); optional retainer from ₹7,500/mo (Maps and review operations) to ₹45,000+/mo (full ads management).
+- [Service Pillar B · WhatsApp & Conversion Ops](https://veqtro.vercel.app/whatsapp-conversion-ops): WATI/Interakt WhatsApp acknowledgement and qualification workflows (delivery timing depends on provider and platform availability), appointment reminders, dormant-lead reactivation, and front-desk scripts. Setup ₹20,000–₹60,000 (5–14 days launch); optional retainer ₹7,500–₹18,000/mo.
 - [Service Pillar C · Content & Motion Studio](https://veqtro.vercel.app/content-motion-studio): Social authority kit (₹25,000–₹45,000 setup, 7–14 days launch) and monthly reels/carousels studio (₹18,000–₹35,000/mo + ₹15,000 one-time kickoff).
-- Quick-Start Growth Pilot: ₹15,000 standalone single-channel 3-page Revenue & Ads Leak Audit + instant sub-10s WhatsApp flow + script kit (5–7 days live).
+- [Service Pillar D · Conversion Websites & Lead Systems](https://veqtro.vercel.app/websites-and-crm): One-page conversion landing page (₹25,000–₹35,000), 3–5 page business website (₹40,000–₹55,000), existing client-owned CRM configuration (₹25,000–₹35,000), advanced tracking & attribution (₹12,000–₹20,000), and speed & SEO rescue sprint (₹12,000–₹25,000).
+- Quick-Start Growth Pilot: ₹15,000 standard (limited founding-client campaign ₹9,999, separate from Pillar D pricing). Includes 3-page Revenue & Ads Leak Audit, one standard WATI/Interakt WhatsApp acknowledgement and qualification workflow, and front-desk response script kit (5–7 days). Excludes Google Business Profile optimisation, website development, CRM configuration/development, full ads management, and paid subscriptions.
 
 ## Governance & Scope Boundaries
 
-- 100% client ownership of Meta Business Manager, Google Ads, Google Business Profile, lead lists, and creative assets.
-- Zero unrealistic ROAS or lead volume guarantees.
-- Custom websites and custom CRMs can be arranged under a separate quote and scope.
+- All prices are in INR and exclusive of applicable GST (currently assumed at 18%, subject to accountant verification), advertising expenditure, and third-party subscriptions.
+- Client retains 100% ownership of domain, hosting, analytics, ad accounts, CRM accounts, lead lists, and approved creative assets.
+- VEQTRO builds fixed-scope conversion websites and configures supported client-owned CRM platforms. Bespoke CRM software, custom SaaS applications, and multi-tenant platforms are outside our standard delivery scope.
+- VEQTRO does not guarantee leads, revenue, rankings, ROAS, or conversion improvements.
+- Review workflows invite genuine, unbiased feedback without gating, incentives, or suppression.
 
 ## Contact
 
