@@ -50,7 +50,7 @@
 
   function observePillars() {
     if (!('IntersectionObserver' in root) || !root.document) return;
-    var els = root.document.querySelectorAll('#pillar-a,#pillar-b,#pillar-c');
+    var els = root.document.querySelectorAll('#pillar-a,#pillar-b,#pillar-c,#pillar-d');
     if (!els.length) return;
     var obs = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {

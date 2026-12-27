@@ -154,6 +154,7 @@
 
     document.getElementById('auditDlgClose').addEventListener('click', function () { closeModal(dlg); });
     document.getElementById('privDlgClose').addEventListener('click', function () { privDlg.close(); });
+    privDlg.addEventListener('click', function (e) { if (e.target === privDlg) privDlg.close(); });
     document.getElementById('openPrivacyBtn').addEventListener('click', function () { privDlg.showModal(); });
     dlg.addEventListener('cancel', function (e) { e.preventDefault(); closeModal(dlg); });
 
@@ -173,6 +174,7 @@
     ].join('');
     document.body.appendChild(termsDlg);
     document.getElementById('termsDlgClose').addEventListener('click', function () { termsDlg.close(); });
+    termsDlg.addEventListener('click', function (e) { if (e.target === termsDlg) termsDlg.close(); });
 
     var legBtns = document.querySelectorAll('[data-legal-modal]');
     for (var l = 0; l < legBtns.length; l++) {
@@ -311,7 +313,312 @@
     });
   }
 
+  /* =====================================================================
+     FLAGSHIP SUB-PAGE CRAFT LAYER (matches index.html WebGL & atmosphere)
+     ===================================================================== */
+  var PILLAR_META = {
+    '/paid-ads-maps-seo': {
+      code: 'Pillar A',
+      launchKey: 'A.launch',
+      priceKey: 'A.setup',
+      fallbackPrice: '₹15,000–₹30,000',
+      fallbackLaunch: '5–10 Days Launch',
+      tier: 'Ads + Local Maps',
+      model: 'Client Ad Accounts',
+      retainer: 'From ₹7.5k/mo opt.'
+    },
+    '/paid-ads-maps-seo.html': null,
+    '/whatsapp-conversion-ops': {
+      code: 'Pillar B',
+      launchKey: 'B.launch',
+      priceKey: 'B.setup',
+      fallbackPrice: '₹20,000–₹60,000',
+      fallbackLaunch: '5–14 Days Launch',
+      tier: 'Instant / Full Ops',
+      model: 'Client WATI / Interakt',
+      retainer: '₹7.5k–₹18k/mo opt.'
+    },
+    '/whatsapp-conversion-ops.html': null,
+    '/content-motion-studio': {
+      code: 'Pillar C',
+      launchKey: 'C.launch',
+      priceKey: 'C.setup',
+      fallbackPrice: '₹25,000–₹45,000',
+      fallbackLaunch: '7–14 Days Launch',
+      tier: 'Kit + Monthly Studio',
+      model: '100% Source Ownership',
+      retainer: '₹18k–₹35k/mo'
+    },
+    '/content-motion-studio.html': null,
+    '/websites-and-crm': {
+      code: 'Pillar D',
+      launchKey: 'D.D1.days',
+      priceKey: 'D.web',
+      fallbackPrice: '₹25,000–₹55,000',
+      fallbackLaunch: '7–14 Days Delivery',
+      tier: 'Web + CRM + Tracking',
+      model: 'Client Domain & CRM',
+      retainer: '14-Day Bug Warranty'
+    },
+    '/websites-and-crm.html': null
+  };
+  PILLAR_META['/paid-ads-maps-seo.html'] = PILLAR_META['/paid-ads-maps-seo'];
+  PILLAR_META['/whatsapp-conversion-ops.html'] = PILLAR_META['/whatsapp-conversion-ops'];
+  PILLAR_META['/content-motion-studio.html'] = PILLAR_META['/content-motion-studio'];
+  PILLAR_META['/websites-and-crm.html'] = PILLAR_META['/websites-and-crm'];
+
+  function enhanceHero() {
+    var hero = document.querySelector('.page-hero');
+    if (!hero) return;
+    var path = window.location.pathname;
+    var meta = PILLAR_META[path];
+
+    // Wrap existing hero content inside .hero-main-col for flagship asymmetric split
+    if (!hero.querySelector('.hero-main-col')) {
+      var mainCol = document.createElement('div');
+      mainCol.className = 'hero-main-col';
+      while (hero.firstChild) mainCol.appendChild(hero.firstChild);
+      hero.appendChild(mainCol);
+
+      var firstSpan = mainCol.querySelector('.mono');
+      if (firstSpan) firstSpan.classList.add('hero-kicker');
+    }
+
+    if (path.indexOf('websites-and-crm') !== -1) hero.classList.add('hero-long');
+
+    // Append frosted telemetry quick-spec card synced to canonical OFFERS
+    if (meta && !hero.querySelector('.hero-spec-card')) {
+      var card = document.createElement('aside');
+      card.className = 'hero-spec-card';
+      card.setAttribute('aria-label', meta.code + ' quick specification');
+      card.innerHTML = [
+        '<div class="hero-spec-card__head">',
+        '  <span class="mono">' + meta.code + ' Spec</span>',
+        '  <span class="hero-spec-pill" data-offer="' + meta.launchKey + '">' + meta.fallbackLaunch + '</span>',
+        '</div>',
+        '<div>',
+        '  <span class="mono" style="font-size:.68rem;color:var(--soft);">Fixed-Scope Range</span>',
+        '  <div class="hero-spec-price" data-offer="' + meta.priceKey + '">' + meta.fallbackPrice + '</div>',
+        '</div>',
+        '<ul class="hero-spec-rows">',
+        '  <li><span>Structure</span><span>' + meta.tier + '</span></li>',
+        '  <li><span>Ownership</span><span>' + meta.model + '</span></li>',
+        '  <li><span>Ongoing</span><span>' + meta.retainer + '</span></li>',
+        '  <li><span>Terms</span><span>50% / 50% Split</span></li>',
+        '</ul>'
+      ].join('');
+      hero.appendChild(card);
+    }
+
+    // Inject the EXACT WebGL liquid-copper shader canvas from index.html
+    var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (rm || hero.querySelector('canvas.vq-sub-gl')) return;
+    var c = document.createElement('canvas');
+    c.className = 'vq-sub-gl';
+    c.setAttribute('aria-hidden', 'true');
+    hero.insertBefore(c, hero.firstChild);
+
+    var gl = c.getContext('webgl', { antialias: false, alpha: false });
+    if (!gl) { c.remove(); return; }
+
+    var vs = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+    var fs = [
+      'precision highp float;uniform vec2 r,m;uniform float t,s;',
+      'float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
+      'float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}',
+      'float fb(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*n(p);p*=2.03;a*=.5;}return v;}',
+      'float F(vec2 p){vec2 q=vec2(fb(p+.1*t),fb(p+vec2(5.2,1.3)-.1*t));vec2 w=vec2(fb(p+3.*q+vec2(1.7,9.2)+.12*t),fb(p+3.*q+vec2(8.3,2.8)-.1*t));return fb(p+(3.+s)*w);}',
+      'void main(){vec2 uv=gl_FragCoord.xy/r;vec2 p=(gl_FragCoord.xy-.5*r)/r.y*1.65;vec2 d=uv-m;float di=length(d*vec2(r.x/r.y,1.));p+=normalize(d+1e-4)*.14*exp(-di*4.);',
+      'float f=F(p),fx=F(p+vec2(.012,0.))-f,fy=F(p+vec2(0.,.012))-f;vec3 N=normalize(vec3(-fx*16.,-fy*16.,1.));',
+      'float sp=pow(max(dot(N,normalize(vec3(.4,.6,.7))),0.),26.);float fr=pow(1.-N.z,2.);',
+      'float band=smoothstep(.15,.95,abs(sin(f*7.+t*.3)));',
+      'vec3 c=mix(vec3(.035,.035,.05),vec3(.56,.33,.13),smoothstep(.18,.62,f));c=mix(c,vec3(.78,.49,.23),band*.55);c+=vec3(.88,.63,.42)*(sp*.75+fr*.5);',
+      'c*=(1.-.45*s)*(1.+.07*sin(t*1.05));c*=smoothstep(1.55,.15,length(uv-.5)*1.45);c+=(h(gl_FragCoord.xy+t)-.5)*.012;gl_FragColor=vec4(c,1.);}'
+    ].join('\n');
+
+    var mk = function (ty, src) { var sh = gl.createShader(ty); gl.shaderSource(sh, src); gl.compileShader(sh); return sh; };
+    var pr = gl.createProgram();
+    gl.attachShader(pr, mk(gl.VERTEX_SHADER, vs));
+    gl.attachShader(pr, mk(gl.FRAGMENT_SHADER, fs));
+    gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { c.remove(); return; }
+    gl.useProgram(pr);
+    var b = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, b);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    var a = gl.getAttribLocation(pr, 'a');
+    gl.enableVertexAttribArray(a);
+    gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
+    var ur = gl.getUniformLocation(pr, 'r');
+    var ut = gl.getUniformLocation(pr, 't');
+    var um = gl.getUniformLocation(pr, 'm');
+    var us = gl.getUniformLocation(pr, 's');
+    var mx = 0.68, my = 0.48, tx = 0.68, ty = 0.48, vis = true;
+
+    var rs = function () {
+      var scale = window.innerWidth < 768 ? 0.5 : 0.65;
+      var dpr = Math.min(window.devicePixelRatio || 1, 1.5) * scale;
+      c.width = Math.max(1, Math.floor(c.clientWidth * dpr));
+      c.height = Math.max(1, Math.floor(c.clientHeight * dpr));
+      gl.viewport(0, 0, c.width, c.height);
+    };
+    rs();
+    window.addEventListener('resize', rs, { passive: true });
+    window.addEventListener('pointermove', function (e) {
+      var rect = c.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      tx = (e.clientX - rect.left) / rect.width;
+      ty = 1 - (e.clientY - rect.top) / rect.height;
+    }, { passive: true });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (en) { vis = en[0].isIntersecting; }).observe(c);
+    }
+    c.addEventListener('webglcontextlost', function (e) { vis = false; e.preventDefault(); });
+
+    (function loop(now) {
+      requestAnimationFrame(loop);
+      if (!vis) return;
+      mx += (tx - mx) * 0.06;
+      my += (ty - my) * 0.06;
+      var sc = Math.min(Math.max((window.scrollY || 0) / Math.max(1, window.innerHeight), 0), 1);
+      gl.uniform2f(ur, c.width, c.height);
+      gl.uniform1f(ut, now / 1000);
+      gl.uniform2f(um, mx, my);
+      gl.uniform1f(us, sc);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    })(0);
+  }
+
+  function enhanceChrome() {
+    // 1. Sticky frosted header state
+    var nav = document.querySelector('nav.site-nav');
+    if (nav) {
+      var syncNav = function () { nav.classList.toggle('is-scrolled', (window.scrollY || 0) > 28); };
+      syncNav();
+      window.addEventListener('scroll', syncNav, { passive: true });
+
+      // 2. Real mobile navigation menu drawer (fixes missing links < 980px)
+      var navIn = nav.querySelector('.nav-in');
+      if (navIn && !navIn.querySelector('.vq-menu-btn')) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'vq-menu-btn';
+        btn.setAttribute('aria-expanded', 'false');
+        btn.setAttribute('aria-label', 'Open service navigation');
+        btn.textContent = 'Pillars ☰';
+        navIn.appendChild(btn);
+
+        var drawer = document.createElement('div');
+        drawer.className = 'vq-mobile-nav';
+        drawer.setAttribute('role', 'dialog');
+        drawer.setAttribute('aria-modal', 'true');
+        drawer.setAttribute('aria-label', 'Service pillars');
+        drawer.setAttribute('aria-hidden', 'true');
+        var curPath = window.location.pathname;
+        var links = [
+          { href: '/', label: 'Home Overview', code: '00' },
+          { href: '/paid-ads-maps-seo', label: 'Ads & Maps SEO', code: 'A' },
+          { href: '/whatsapp-conversion-ops', label: 'WhatsApp Ops', code: 'B' },
+          { href: '/content-motion-studio', label: 'Content Studio', code: 'C' },
+          { href: '/websites-and-crm', label: 'Websites & Lead Systems', code: 'D' }
+        ];
+        drawer.innerHTML = [
+          '<button type="button" class="vq-mobile-close" aria-label="Close navigation">&times;</button>',
+          '<ul class="vq-mobile-links">',
+          links.map(function (l) {
+            var active = (l.href !== '/' && curPath.indexOf(l.href) === 0) ? ' aria-current="page"' : '';
+            return '<li><a href="' + l.href + '"' + active + '>' + l.label + '<span>' + l.code + '</span></a></li>';
+          }).join(''),
+          '</ul>',
+          '<p class="mono" style="color:var(--soft);font-size:.7rem;">VEQTRO &middot; Chennai, Tamil Nadu, India</p>'
+        ].join('');
+        document.body.appendChild(drawer);
+
+        var toggle = function (open) {
+          drawer.classList.toggle('is-open', open);
+          drawer.setAttribute('aria-hidden', String(!open));
+          btn.setAttribute('aria-expanded', String(open));
+          document.body.style.overflow = open ? 'hidden' : '';
+          if (open) drawer.querySelector('.vq-mobile-close').focus();
+          else btn.focus();
+        };
+        btn.addEventListener('click', function () { toggle(true); });
+        drawer.querySelector('.vq-mobile-close').addEventListener('click', function () { toggle(false); });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && drawer.classList.contains('is-open')) toggle(false);
+        });
+      }
+    }
+
+    // 3. Pillar-to-Pillar Cross-Navigation Strip before footer
+    var main = document.querySelector('main');
+    if (main && !main.querySelector('.vq-pillars-strip')) {
+      var curPath2 = window.location.pathname;
+      var strip = document.createElement('section');
+      strip.className = 'vq-pillars-strip';
+      strip.setAttribute('aria-label', 'Explore all VEQTRO growth pillars');
+      var all = [
+        { href: '/paid-ads-maps-seo', code: 'Pillar A', name: 'Ads & Maps SEO', price: '₹15k–₹30k setup' },
+        { href: '/whatsapp-conversion-ops', code: 'Pillar B', name: 'WhatsApp Ops', price: '₹20k–₹60k setup' },
+        { href: '/content-motion-studio', code: 'Pillar C', name: 'Content Studio', price: '₹25k–₹45k kit' },
+        { href: '/websites-and-crm', code: 'Pillar D', name: 'Websites & Lead Systems', price: '₹12k–₹55k scope' }
+      ];
+      strip.innerHTML = [
+        '<div class="vq-pillars-strip__head">',
+        '  <div><span class="mono">Connected System</span><h2>Explore All Four Pillars</h2></div>',
+        '  <a href="/#pillars" class="btn btn-outline" style="padding:.55rem 1.2rem;font-size:.8rem;">Full Overview on Home →</a>',
+        '</div>',
+        '<div class="vq-pillar-links">',
+        all.map(function (p) {
+          var isCur = curPath2.indexOf(p.href) === 0 ? ' aria-current="page"' : '';
+          return '<a class="vq-p-tile" href="' + p.href + '"' + isCur + '>' +
+            '<span class="vq-p-tile__code">' + p.code + '</span>' +
+            '<span class="vq-p-tile__name">' + p.name + '</span>' +
+            '<span class="vq-p-tile__price">' + p.price + '</span>' +
+          '</a>';
+        }).join(''),
+        '</div>'
+      ].join('');
+      var ctaStrip = main.querySelector('.cta-strip');
+      if (ctaStrip) main.insertBefore(strip, ctaStrip);
+      else main.appendChild(strip);
+    }
+
+    // 4. Add monumental copper-outlined VEQTRO footer wordmark matching index.html
+    var ft = document.querySelector('footer.ft');
+    if (ft && !ft.querySelector('.ft-wordmark')) {
+      var wm = document.createElement('p');
+      wm.className = 'ft-wordmark';
+      wm.setAttribute('aria-hidden', 'true');
+      wm.textContent = 'VEQTRO';
+      var bottom = ft.querySelector('.ft-bottom');
+      if (bottom && bottom.parentNode) bottom.parentNode.insertBefore(wm, bottom);
+      else ft.appendChild(wm);
+    }
+
+    // 5. Bind copper cursor-spotlight aura on dynamically created/sub-page cards
+    var spotTargets = document.querySelectorAll('.card-dark, .section-block:not(.light), .step-card, .offer-price-box, .vq-p-tile');
+    var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var hasHover = window.matchMedia && window.matchMedia('(hover: hover)').matches;
+    for (var s = 0; s < spotTargets.length; s++) {
+      (function (el) {
+        if (el.dataset.vqSpotBound) return;
+        el.dataset.vqSpotBound = '1';
+        el.classList.add('vq-spot');
+        if (!rm && hasHover) {
+          el.addEventListener('pointermove', function (e) {
+            var r = el.getBoundingClientRect();
+            el.style.setProperty('--vq-mx', (e.clientX - r.left).toFixed(1) + 'px');
+            el.style.setProperty('--vq-my', (e.clientY - r.top).toFixed(1) + 'px');
+          });
+        }
+      })(spotTargets[s]);
+    }
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
+    enhanceHero();
+    enhanceChrome();
     renderOfferFields();
     wireCurrency();
     mountAuditModal();

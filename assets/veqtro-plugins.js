@@ -6,9 +6,11 @@
 
   function initSpotlights() {
     if (RM || !(window.matchMedia && window.matchMedia('(hover: hover)').matches)) return;
-    var targets = document.querySelectorAll('.led-cell, .ctl-card, .out-dark, .pr-card, .card-box, .card-dark, .sample-card, .faq-card, .pg, .card, .note > div, .sg > div');
+    var targets = document.querySelectorAll('.led-cell, .ctl-card, .out-dark, .pr-card, .card-box, .card-dark, .section-block:not(.light), .step-card, .offer-price-box, .vq-p-tile, .sample-card, .faq-card, .pg, .card, .note > div, .sg > div');
     for (var i = 0; i < targets.length; i++) {
       (function (el) {
+        if (el.dataset.vqSpotBound) return;
+        el.dataset.vqSpotBound = '1';
         el.classList.add('vq-spot');
         el.addEventListener('pointermove', function (e) {
           var r = el.getBoundingClientRect();
@@ -29,13 +31,12 @@
       var updateRail = function () {
         var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
         rail.style.transform = 'scaleX(' + Math.min(1, Math.max(0, window.scrollY / max)).toFixed(4) + ')';
-        nav.style.boxShadow = window.scrollY > 10 ? '0 8px 28px rgba(17, 18, 22, 0.06)' : 'none';
       };
       window.addEventListener('scroll', updateRail, { passive: true });
       updateRail();
     }
 
-    var els = document.querySelectorAll('.page-hero, .grid-2 > *, .price-band, .faq-sec, .cta-strip');
+    var els = document.querySelectorAll('.page-hero, .grid-2 > *, .grid-3 > *, .section-block, .vq-pillars-strip, .price-band, .faq-sec, .cta-strip');
     if (!els.length) return;
     if (RM || !('IntersectionObserver' in window)) {
       for (var i = 0; i < els.length; i++) els[i].classList.add('vq-in');
@@ -53,39 +54,6 @@
       els[j].classList.add('vq-rv');
       obs.observe(els[j]);
     }
-  }
-
-  function initTelemetryCountUp() {
-    var nums = document.querySelectorAll('.led-num[data-countup]');
-    if (!nums.length || RM) return;
-    function animateCell(el) {
-      var kind = el.getAttribute('data-countup');
-      var t0 = performance.now();
-      var dur = 680;
-      function frame(now) {
-        var p = Math.min(1, (now - t0) / dur);
-        var e = 1 - Math.pow(1 - p, 3);
-        if (kind === 'lt10s') {
-          el.textContent = '< ' + Math.max(1, Math.round(e * 10)) + 's';
-        } else if (kind === '24h2h') {
-          el.textContent = Math.max(1, Math.round(e * 24)) + 'h + ' + Math.max(1, Math.round(e * 2)) + 'h';
-        } else if (kind === '247') {
-          el.textContent = Math.max(1, Math.round(e * 24)) + '/' + Math.max(1, Math.round(e * 7));
-        }
-        if (p < 1) requestAnimationFrame(frame);
-      }
-      requestAnimationFrame(frame);
-    }
-    if (!('IntersectionObserver' in window)) return;
-    var done = false;
-    var obs = new IntersectionObserver(function (entries) {
-      if (!done && entries.some(function (x) { return x.isIntersecting; })) {
-        done = true;
-        for (var i = 0; i < nums.length; i++) animateCell(nums[i]);
-        obs.disconnect();
-      }
-    }, { threshold: 0.25 });
-    obs.observe(nums[0].closest('.ledger') || nums[0]);
   }
 
   function initFaqAccordions() {
