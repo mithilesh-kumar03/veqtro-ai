@@ -442,6 +442,101 @@ dialog::backdrop { background: rgba(9, 9, 13, .68); backdrop-filter: blur(18px);
 .pd-link-actions { display: flex; flex-direction: column; gap: .65rem; min-width: 240px; }
 .pd-link-actions .btn { width: 100%; }
 
+/* =====================================================================
+   COMPACT PILLAR D GRID SYSTEM (Neat, packed, zero wasted space)
+   ===================================================================== */
+.d-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1rem; align-items: stretch; }
+.d-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1rem; align-items: stretch; }
+
+.d-card {
+  display: flex; flex-direction: column;
+  border-radius: 1.6rem;
+  padding: clamp(1.45rem, 2.2vw, 1.95rem);
+  background: linear-gradient(165deg, var(--sf2), var(--sf));
+  border: 1px solid var(--hl);
+  color: var(--fg);
+  transition: border-color .28s ease, transform .28s var(--e);
+}
+.d-card:hover { border-color: var(--hl-strong); transform: translateY(-2px); }
+.d-card.light { background: var(--fg); color: #09090D; border-color: transparent; }
+.d-card.light .mono { color: var(--cu3); }
+
+.d-card-head {
+  display: flex; justify-content: space-between; align-items: center; gap: .75rem;
+  margin-bottom: .65rem;
+}
+.d-card-head .sla-pill { margin-bottom: 0; background: var(--cu); color: #09090D; font-size: .66rem; padding: .28rem .7rem; }
+.d-card h2 {
+  font-family: var(--d); font-weight: 400; text-transform: uppercase;
+  font-size: clamp(1.85rem, 2.5vw, 2.3rem); line-height: .96; letter-spacing: .012em;
+  margin: 0 0 .5rem; text-wrap: balance;
+}
+.d-card-price {
+  font-family: var(--d); font-size: clamp(1.95rem, 2.6vw, 2.45rem); line-height: 1;
+  color: var(--cu2); margin-bottom: .9rem;
+}
+.d-card.light .d-card-price { color: var(--cu3); }
+.d-card-list {
+  list-style: none; display: grid; gap: .5rem;
+  font-size: .88rem; line-height: 1.48;
+  color: rgba(242, 239, 234, .86);
+  padding-top: .85rem; margin-bottom: 1rem;
+  border-top: 1px solid rgba(242, 239, 234, .12);
+}
+.d-card.light .d-card-list { color: #2D2B27; border-top-color: rgba(9, 9, 13, .12); }
+.d-card-list li { display: flex; gap: .55rem; align-items: flex-start; }
+.d-card-list .mk { font-family: var(--m); color: var(--cu2); font-weight: 600; flex-shrink: 0; font-size: .8rem; margin-top: .08rem; }
+.d-card.light .d-card-list .mk { color: var(--cu3); }
+
+.d-card-foot {
+  margin-top: auto;
+  display: flex; flex-direction: column; gap: .7rem;
+}
+.d-card-note {
+  font-size: .78rem; color: var(--soft); line-height: 1.46;
+}
+.d-card.light .d-card-note { color: #54504A; }
+.d-card-foot .btn { width: 100%; padding: .72rem 1.2rem; font-size: .84rem; }
+
+/* Compact Link-Only Concept Demo Bar */
+.demo-strip {
+  margin-top: 1rem;
+  border-radius: 1.6rem;
+  border: 1px solid var(--hl-strong);
+  background: linear-gradient(125deg, #16141a, var(--bg) 75%);
+  padding: clamp(1.35rem, 2.2vw, 1.75rem) clamp(1.45rem, 2.6vw, 2.2rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) auto;
+  gap: 1rem 2rem;
+  align-items: center;
+}
+.demo-strip-main { display: grid; gap: .32rem; min-width: 0; }
+.demo-strip-title {
+  font-family: var(--d); font-weight: 400; text-transform: uppercase;
+  font-size: clamp(1.7rem, 2.4vw, 2.2rem); line-height: .98; color: var(--fg);
+  display: flex; align-items: center; gap: .7rem; flex-wrap: wrap;
+}
+.demo-pill {
+  font-family: var(--m); font-size: .62rem; letter-spacing: .08em; text-transform: uppercase;
+  padding: .2rem .6rem; border-radius: 999px;
+  border: 1px solid var(--hl-strong); background: rgba(200, 125, 59, .14); color: var(--cu2);
+  vertical-align: middle;
+}
+.demo-strip-desc { font-size: .86rem; color: rgba(242, 239, 234, .78); line-height: 1.5; max-width: 64ch; margin: 0; }
+.demo-strip-actions { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; flex-shrink: 0; }
+.demo-strip-actions .btn { padding: .72rem 1.25rem; font-size: .84rem; }
+
+/* Compact Rules / Process Rows inside Governance grid */
+.compact-steps { list-style: none; display: grid; gap: .65rem; margin-top: .25rem; }
+.compact-steps li {
+  display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: .6rem; align-items: start;
+  font-size: .88rem; line-height: 1.48; padding-bottom: .65rem; border-bottom: 1px solid rgba(9, 9, 13, .12);
+}
+.compact-steps li:last-child { border-bottom: 0; padding-bottom: 0; }
+.compact-steps strong { color: #09090D; font-weight: 600; }
+.compact-steps .sn { font-family: var(--m); font-size: .72rem; color: var(--cu3); font-weight: 600; padding-top: .12rem; }
+.card-dark .compact-meta { font-size: .82rem; color: var(--soft); line-height: 1.52; margin-top: .95rem; padding-top: .85rem; border-top: 1px solid rgba(242, 239, 234, .12); }
+
 /* Pillar D Hero Capabilities Row */
 .hero-caps {
   display: flex; flex-wrap: wrap; gap: .45rem .85rem;
@@ -593,6 +688,7 @@ dialog::backdrop { background: rgba(9, 9, 13, .68); backdrop-filter: blur(18px);
 .mg-legal-note strong { color: var(--cu2); font-weight: 500; }
 
 @media (max-width: 980px) {
+  .d-grid-2, .d-grid-3, .demo-strip { grid-template-columns: 1fr; }
   .mg-head, .mg-body-grid { grid-template-columns: 1fr; }
   .mg-disclosure-top { justify-self: start; max-width: 60ch; }
   .mg-media-grid { grid-template-columns: 1fr; }
@@ -611,7 +707,7 @@ dialog::backdrop { background: rgba(9, 9, 13, .68); backdrop-filter: blur(18px);
   .grid-2, .grid-3, .offer-row, .price-band, .ft-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
-  .pd-link-actions .btn, .cta-strip-actions, .cta-strip-actions .btn { width: 100%; }
+  .demo-strip-actions, .demo-strip-actions .btn, .pd-link-actions .btn, .cta-strip-actions, .cta-strip-actions .btn { width: 100%; }
   .logo { font-size: 1.35rem; }
   .nav-actions .btn { padding: .55rem 1rem; font-size: .8rem; }
   .vq-pillar-links { grid-template-columns: 1fr; }
