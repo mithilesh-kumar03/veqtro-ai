@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="theme-color" content="#09090D" />
 <title>Conversion Websites &amp; Lead Systems | VEQTRO</title>
-<meta name="description" content="Conversion-focused websites, client-owned CRM configuration, WhatsApp enquiry workflows and tracking for high-ticket service businesses in Chennai and India." />
+<meta name="description" content="Explore conversion-focused websites, responsive business experiences and lead-system implementation by VEQTRO. See our interactive Monolith Garage website concept." />
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
 <link rel="canonical" href="https://veqtro.vercel.app/websites-and-crm" />
 <meta property="og:site_name" content="VEQTRO" />
 <meta property="og:locale" content="en_IN" />
 <meta property="og:title" content="Conversion Websites &amp; Lead Systems | VEQTRO" />
-<meta property="og:description" content="Conversion-focused websites, client-owned CRM configuration, WhatsApp enquiry workflows and tracking for high-ticket service businesses in Chennai and India." />
+<meta property="og:description" content="Explore conversion-focused websites, responsive business experiences and lead-system implementation by VEQTRO. See our interactive Monolith Garage website concept." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://veqtro.vercel.app/websites-and-crm" />
 <meta property="og:image" content="https://veqtro.vercel.app/assets/og.png" />
@@ -20,7 +20,7 @@
 <meta property="og:image:alt" content="VEQTRO — Conversion Websites &amp; Lead Systems" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Conversion Websites &amp; Lead Systems | VEQTRO" />
-<meta name="twitter:description" content="Conversion-focused websites, client-owned CRM configuration, WhatsApp enquiry workflows and tracking for high-ticket service businesses in Chennai and India." />
+<meta name="twitter:description" content="Explore conversion-focused websites, responsive business experiences and lead-system implementation by VEQTRO. See our interactive Monolith Garage website concept." />
 <meta name="twitter:image" content="https://veqtro.vercel.app/assets/og.png" />
 <meta name="twitter:image:alt" content="VEQTRO — Conversion Websites &amp; Lead Systems" />
 <link rel="icon" href="/favicon.ico" />
@@ -110,11 +110,18 @@
       <a href="/">Home</a> <span aria-hidden="true">/</span> <span>Service Pillar D · Conversion Websites &amp; Lead Systems</span>
     </nav>
 
-    <!-- 2. Compact Hero -->
+    <!-- 2. Pillar D Hero -->
     <section class="page-hero hero-long">
       <span class="mono">Service Pillar D · Fixed-Scope Digital Infrastructure</span>
       <h1>Your website should do more than look good. <em>It should make the next customer action clear.</em></h1>
       <p class="hero-lead">VEQTRO builds practical digital experiences that help visitors understand your services, contact your business and enter a structured enquiry process.</p>
+      <ul class="hero-caps" aria-label="Core capabilities">
+        <li>Conversion-focused business websites</li>
+        <li>Responsive design</li>
+        <li>Interactive interfaces</li>
+        <li>Enquiry capture</li>
+        <li>Client-owned CRM configuration</li>
+      </ul>
       <div class="cur-bar">
         <div class="cur-toggle" role="group" aria-label="Display currency">
           <button type="button" class="cur-btn active" data-cur="INR" aria-pressed="true">INR</button>
@@ -125,83 +132,11 @@
       </div>
       <div class="hero-meta-row">
         <button type="button" class="btn btn-copper" data-plan="Conversion Review (Pillar D)" data-open>Request a Conversion Review</button>
-        <a href="https://mithilesh-kumar03.github.io/monolith-garage-demo/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Check Our Demo Site ↗</a>
+        <a href="#selected-work" class="btn btn-outline">Explore Our Work</a>
       </div>
     </section>
 
-    <!-- 3. Business Problem Explanation -->
-    <section class="section-block" aria-labelledby="probHeading">
-      <span class="mono">Why Visitors Drop Off</span>
-      <h2 id="probHeading">Good traffic leaks when the path to enquire is unclear.</h2>
-      <div class="body-copy">
-        <p>Many local service businesses rely on outdated pages, buried phone numbers, broken mobile forms, or unorganised enquiry spreadsheets.</p>
-        <p>When visitors cannot quickly understand what you offer or how to reach your team, they leave before your front desk ever hears from them.</p>
-      </div>
-      <div class="grid-3" style="margin-top:1.5rem;">
-        <div class="step-card">
-          <span class="mono">Conversion Websites</span>
-          <p>Lightweight, mobile-first pages built with clear WhatsApp, call and enquiry paths.</p>
-        </div>
-        <div class="step-card">
-          <span class="mono">Client-Owned CRM Setup</span>
-          <p>Structured setup of supported third-party CRMs already owned by your business.</p>
-        </div>
-        <div class="step-card">
-          <span class="mono">Tracking &amp; Speed Fixes</span>
-          <p>Clean analytics, basic schema and targeted mobile/SEO improvements on existing sites.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3b. Selected Work — Clean Concept Demo Link Row (Pillar D Only) -->
-    <section class="section-block" id="selected-work" aria-labelledby="pdWorkHeading">
-      <div class="pd-work-head">
-        <div>
-          <span class="mono">Selected Work &amp; Live Demo</span>
-          <h2 id="pdWorkHeading" style="margin-bottom:0;">Check our demo site.</h2>
-        </div>
-        <p>Open an independent concept build in a new tab to test our layout quality, interactive controls, and mobile responsiveness directly.</p>
-      </div>
-      <div id="pdPortfolioMount"></div>
-    </section>
-    <script>
-      document.addEventListener('DOMContentLoaded', function () {
-        var mount = document.getElementById('pdPortfolioMount');
-        var items = Array.isArray(window.VEQTRO_PORTFOLIO) ? window.VEQTRO_PORTFOLIO : [];
-        if (!mount || !items.length) return;
-        var esc = function (s) { return String(s || '').replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); };
-        mount.innerHTML = items.map(function (p) {
-          var stack = (p.techStack || []).map(function (t) { return '<span class="pd-tag">' + esc(t) + '</span>'; }).join('');
-          return '<article class="pd-link-row" id="project-' + esc(p.id) + '">' +
-            '<div class="pd-link-main">' +
-              '<div class="pd-meta-inline"><span class="mono">Project ' + esc(p.number) + '</span><span class="pd-status-pill">' + esc(p.status) + '</span></div>' +
-              '<h3 class="pd-title">' + esc(p.name) + '</h3>' +
-              '<p class="pd-cat">' + esc(p.industry) + ' · ' + esc(p.projectType) + '</p>' +
-              '<p class="pd-desc">' + esc(p.description) + '</p>' +
-              '<div class="pd-stack">' + stack + '</div>' +
-            '</div>' +
-            '<div class="pd-link-actions">' +
-              '<a class="btn btn-copper" href="' + esc(p.liveUrl) + '" target="_blank" rel="noopener noreferrer">Open Live Demo ↗</a>' +
-              '<button type="button" class="btn btn-outline" data-plan="Similar Website Project (' + esc(p.name) + ')" data-open>Discuss a similar project</button>' +
-            '</div>' +
-          '</article>';
-        }).join('');
-        mount.querySelectorAll('[data-open]').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            var dlg = document.getElementById('auditDlg');
-            var badge = document.getElementById('auditPlanBadge');
-            var plan = this.getAttribute('data-plan') || 'Similar Website Project';
-            if (dlg && typeof dlg.showModal === 'function') {
-              if (badge) badge.textContent = 'SELECTED FOCUS · ' + plan;
-              dlg.setAttribute('data-plan', plan);
-              dlg.showModal();
-            }
-          });
-        });
-      });
-    </script>
-
-    <!-- 4. D1 One-Page Website Offer -->
+    <!-- 3. D1 One-Page Website Offer -->
     <section class="section-block light" id="d1" aria-labelledby="d1Heading">
       <div class="offer-row">
         <div>
@@ -250,7 +185,91 @@
       </div>
     </section>
 
-    <!-- 6. D3 Existing CRM Configuration -->
+    <!-- 4. MONOLITH GARAGE — Editorial Selected-Work Showcase (Pillar D Only) -->
+    <section class="mg-showcase" id="selected-work" aria-labelledby="mgHeading">
+      <header class="mg-head">
+        <div>
+          <span class="mono">Selected Work / 001</span>
+          <h2 id="mgHeading">Beyond a website. An interactive business experience.</h2>
+        </div>
+        <p class="mg-disclosure-top">Designed and developed by VEQTRO as an independent demonstration. Not a commissioned client project.</p>
+      </header>
+
+      <div class="mg-media-grid">
+        <figure class="mg-plate mg-plate--desktop">
+          <img src="/assets/monolith-desktop.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Monolith Garage concept website desktop landing screen featuring dark studio coupe hero and coverage CTA" />
+          <figcaption><span>Monolith Garage · Desktop Landing View</span><span>1440 px</span></figcaption>
+        </figure>
+        <figure class="mg-plate mg-plate--mobile">
+          <img src="/assets/monolith-mobile.webp" width="390" height="844" loading="lazy" decoding="async" alt="Monolith Garage concept website responsive mobile view showing adapted typography and touch CTA" />
+          <figcaption><span>Mobile Preview</span><span>390 px</span></figcaption>
+        </figure>
+        <figure class="mg-plate mg-plate--wide">
+          <img src="/assets/monolith-configurator.webp" width="1120" height="700" loading="lazy" decoding="async" alt="Close-up of Monolith Garage interactive SVG paint protection coverage configurator and sample dossier controls" />
+          <figcaption><span>Interactive Module · SVG Vehicle Protection Coverage Configurator</span><span>Real Live Capture</span></figcaption>
+        </figure>
+      </div>
+
+      <article class="mg-body-grid" id="project-monolith-garage">
+        <div>
+          <span class="mono">Project 001 · Independent Concept</span>
+          <h3 class="mg-project-title">Monolith Garage</h3>
+          <ul class="mg-meta-table">
+            <li><span class="mg-meta-k">Category</span><span class="mg-meta-v">Automotive Detailing / Paint Protection Film</span></li>
+            <li><span class="mg-meta-k">Status</span><span class="mg-meta-v">Independent Concept Project</span></li>
+            <li><span class="mg-meta-k">Credit</span><span class="mg-meta-v">Design &amp; Development: VEQTRO</span></li>
+            <li><span class="mg-meta-k">Tech Stack</span><span class="mg-meta-v"><div class="mg-stack-list"><span class="mg-chip">HTML5</span><span class="mg-chip">CSS3</span><span class="mg-chip">Vanilla JS</span><span class="mg-chip">GSAP 3.13</span><span class="mg-chip">ScrollTrigger</span><span class="mg-chip">Lenis</span><span class="mg-chip">Custom SVG</span><span class="mg-chip">Clash Display</span></div></span></li>
+          </ul>
+        </div>
+        <div>
+          <p class="mg-desc-copy">An interactive automotive studio website concept demonstrating how thoughtful design, technical functionality and purposeful interactions can create a more engaging digital customer experience.</p>
+          <span class="mono mg-feat-label">Verified Interactive Capabilities</span>
+          <ul class="mg-features">
+            <li><span class="n">01</span><span>Interactive optical paint comparison</span></li>
+            <li><span class="n">02</span><span>Vehicle protection coverage configurator</span></li>
+            <li><span class="n">03</span><span>Service and installation process presentation</span></li>
+            <li><span class="n">04</span><span>Interactive visual gallery</span></li>
+            <li><span class="n">05</span><span>Configuration and specification dossier</span></li>
+            <li><span class="n">06</span><span>Responsive layouts and interaction design</span></li>
+          </ul>
+          <div class="mg-actions">
+            <a class="btn btn-copper" href="https://mithilesh-kumar03.github.io/monolith-garage-demo/" target="_blank" rel="noopener noreferrer">Explore Live Website ↗</a>
+            <button type="button" class="btn btn-outline" id="mgBuildBtn" data-plan="Conversion Website / Web Development">Build Something Like This</button>
+          </div>
+        </div>
+      </article>
+
+      <aside class="mg-legal-note" role="note" aria-label="Concept demonstration disclosure">
+        <strong>Disclosure:</strong> Concept demonstration using fictional business identity and illustrative commercial specifications. Product measurements, package prices and technical values are examples, not verified customer outcomes or independent industry measurements.
+      </aside>
+    </section>
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        var buildBtn = document.getElementById('mgBuildBtn');
+        if (!buildBtn) return;
+        buildBtn.addEventListener('click', function () {
+          var enquiry = document.getElementById('enquiry-cta');
+          var plan = buildBtn.getAttribute('data-plan') || 'Conversion Website / Web Development';
+          if (enquiry) enquiry.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+          window.setTimeout(function () {
+            var dlg = document.getElementById('auditDlg');
+            var badge = document.getElementById('auditPlanBadge');
+            if (dlg && typeof dlg.showModal === 'function') {
+              if (badge) badge.textContent = 'SELECTED FOCUS · ' + plan;
+              dlg.setAttribute('data-plan', plan);
+              document.getElementById('fErr').textContent = '';
+              document.getElementById('fFallback').style.display = 'none';
+              document.getElementById('fSuccess').style.display = 'none';
+              if (!dlg.open) dlg.showModal();
+              var first = document.getElementById('fCompany');
+              if (first) first.focus();
+            }
+          }, 320);
+        });
+      });
+    </script>
+
+    <!-- 5. D3 Existing CRM Configuration -->
     <section class="section-block light" id="d3" aria-labelledby="d3Heading">
       <div class="offer-row">
         <div>
@@ -452,15 +471,15 @@
       </div>
     </section>
 
-    <!-- 13. Primary CTA -->
-    <section class="cta-strip">
+    <!-- 11. Final Enquiry CTA -->
+    <section class="cta-strip" id="enquiry-cta">
       <div>
         <span class="mono">Next Step · Chennai &amp; India</span>
         <h2>Start with a practical review of your current website and enquiry flow.</h2>
       </div>
       <div class="cta-strip-actions">
-        <button type="button" class="btn btn-dark" data-plan="Conversion Review (Pillar D)" data-open>Request a Conversion Review</button>
-        <button type="button" class="btn btn-outline" data-plan="Website Scope Discussion (Pillar D)" data-open>Discuss Your Website</button>
+        <button type="button" class="btn btn-dark" data-plan="Conversion Website / Web Development" data-open>Request a Conversion Review</button>
+        <button type="button" class="btn btn-outline" data-plan="Conversion Website / Web Development" data-open>Discuss Your Website</button>
       </div>
     </section>
   </main>
