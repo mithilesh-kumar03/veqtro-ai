@@ -27,8 +27,8 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/assets/veqtro-page.css" />
-<link rel="stylesheet" href="/assets/veqtro-plugins.css" />
+<link rel="stylesheet" href="/assets/veqtro-page.css?v=20261228d" />
+<link rel="stylesheet" href="/assets/veqtro-plugins.css?v=20261228d" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -83,10 +83,10 @@
   ]
 }
 </script>
-<script src="/config/offers.js" defer></script>
-<script src="/assets/veqtro-events.js" defer></script>
-<script src="/assets/veqtro-plugins.js" defer></script>
-<script src="/assets/veqtro-page.js" defer></script>
+<script src="/config/offers.js?v=20261228d" defer></script>
+<script src="/assets/veqtro-events.js?v=20261228d" defer></script>
+<script src="/assets/veqtro-plugins.js?v=20261228d" defer></script>
+<script src="/assets/veqtro-page.js?v=20261228d" defer></script>
 </head>
 <body>
   <nav class="site-nav" aria-label="Primary">
@@ -125,136 +125,147 @@
       </div>
     </section>
 
-    <!-- 2. Website Builds: D1 + D2 (Compact 2-Column Grid) -->
-    <section class="d-grid-2" aria-label="Website build packages">
-      <article class="d-card light" id="d1">
-        <div class="d-card-head">
-          <span class="mono">D1 · Landing Page</span>
-          <span class="sla-pill" data-offer="D.D1.days">7–14 Days</span>
+    <!-- 2. Category 01: Conversion Websites (Unified Obsidian Band: D1 | D2 + Demo Link Row) -->
+    <section class="cat-band" aria-labelledby="catWebHeading">
+      <div class="cat-head">
+        <div>
+          <span class="mono">Category 01 · Websites</span>
+          <h2 id="catWebHeading">Conversion Websites</h2>
         </div>
-        <h2>One-Page Conversion Site</h2>
-        <div class="d-card-price" data-offer="D.D1">₹25,000–₹35,000</div>
-        <ul class="d-card-list">
-          <li><span class="mk">✓</span><span>One responsive page with clear service flow, WhatsApp/call CTAs &amp; enquiry form.</span></li>
-          <li><span class="mk">✓</span><span>Basic on-page SEO, structured data &amp; GA4 / Search Console setup.</span></li>
-          <li><span class="mk">✓</span><span>Testing + two consolidated revision rounds.</span></li>
-        </ul>
-        <div class="d-card-foot">
-          <p class="d-card-note">Lightweight static HTML/CSS/JS by default; Next.js only when justified.</p>
-          <button type="button" class="btn btn-dark" data-plan="D1 — One-Page Conversion Landing Page" data-open>Scope D1 Landing Page</button>
-        </div>
-      </article>
-
-      <article class="d-card" id="d2">
-        <div class="d-card-head">
-          <span class="mono">D2 · Multi-Page Site</span>
-          <span class="sla-pill" data-offer="D.D2.days">7–14 Days</span>
-        </div>
-        <h2>3–5 Page Business Website</h2>
-        <div class="d-card-price" data-offer="D.D2">₹40,000–₹55,000</div>
-        <ul class="d-card-list">
-          <li><span class="mk">✓</span><span>Three to five agreed pages, mobile-first layout &amp; enquiry routing.</span></li>
-          <li><span class="mk">✓</span><span>On-page SEO, schema markup &amp; basic analytics configuration.</span></li>
-          <li><span class="mk">✓</span><span>Two revision rounds + launch checklist in your own accounts.</span></li>
-        </ul>
-        <div class="d-card-foot">
-          <p class="d-card-note">Timeline starts once content, assets, access &amp; approvals are received.</p>
-          <button type="button" class="btn btn-copper" data-plan="D2 — Three-to-Five-Page Business Website" data-open>Scope D2 Website</button>
-        </div>
-      </article>
-    </section>
-
-    <!-- 3. Clean Link-Only Concept Demo Strip -->
-    <section class="demo-strip" id="selected-work" aria-label="Live concept demo">
-      <div class="demo-strip-main">
-        <span class="mono">Selected Work / 001</span>
-        <div class="demo-strip-title">Monolith Garage <span class="demo-pill">Independent Concept</span></div>
-        <p class="demo-strip-desc">Automotive PPF concept website designed by VEQTRO — featuring optical paint comparison, SVG coverage configurator &amp; dossier drawer. Fictional brand, illustrative specs.</p>
+        <p>Lightweight static HTML/CSS/JS by default; Next.js only when project requirements justify it.</p>
       </div>
-      <div class="demo-strip-actions">
-        <a class="btn btn-copper" href="https://mithilesh-kumar03.github.io/monolith-garage-demo/" target="_blank" rel="noopener noreferrer">Open Live Demo ↗</a>
-        <button type="button" class="btn btn-outline" data-plan="Conversion Website / Web Development" data-open>Build Like This</button>
+
+      <div class="cat-web-grid">
+        <article class="cat-web-col" id="d1">
+          <div class="cat-col-top">
+            <span class="mono">D1 · Landing Page</span>
+            <span class="sla-pill" data-offer="D.D1.days">7–14 Days</span>
+          </div>
+          <h3>One-Page Conversion Site</h3>
+          <div class="cat-price" data-offer="D.D1">₹25,000–₹35,000</div>
+          <ul class="cat-bullets">
+            <li><span class="mk">✓</span><span>One responsive page with service sections, WhatsApp/call CTAs &amp; form.</span></li>
+            <li><span class="mk">✓</span><span>Basic on-page SEO, structured data &amp; GA4 / Search Console setup.</span></li>
+            <li><span class="mk">✓</span><span>Technical testing and two consolidated revision rounds.</span></li>
+          </ul>
+          <div class="cat-web-foot">
+            <span class="note">Starts once content, assets &amp; approvals are in.</span>
+            <button type="button" class="btn btn-copper" data-plan="D1 — One-Page Conversion Landing Page" data-open>Scope D1 →</button>
+          </div>
+        </article>
+
+        <article class="cat-web-col" id="d2">
+          <div class="cat-col-top">
+            <span class="mono">D2 · Multi-Page Site</span>
+            <span class="sla-pill" data-offer="D.D2.days">7–14 Days</span>
+          </div>
+          <h3>3–5 Page Business Website</h3>
+          <div class="cat-price" data-offer="D.D2">₹40,000–₹55,000</div>
+          <ul class="cat-bullets">
+            <li><span class="mk">✓</span><span>Three to five agreed pages, mobile-first layout &amp; enquiry routing.</span></li>
+            <li><span class="mk">✓</span><span>Basic on-page SEO, schema markup &amp; analytics configuration.</span></li>
+            <li><span class="mk">✓</span><span>Two revision rounds + launch handover in your own accounts.</span></li>
+          </ul>
+          <div class="cat-web-foot">
+            <span class="note">Client owns domain, hosting &amp; approved assets.</span>
+            <button type="button" class="btn btn-copper" data-plan="D2 — Three-to-Five-Page Business Website" data-open>Scope D2 →</button>
+          </div>
+        </article>
       </div>
-    </section>
 
-    <!-- 4. Lead Systems & Optimisation: D3 + D4 + D5 (Compact 3-Column Grid) -->
-    <section class="d-grid-3" aria-label="CRM, tracking, and speed optimization packages">
-      <article class="d-card light" id="d3">
-        <div class="d-card-head">
-          <span class="mono">D3 · CRM Setup</span>
-          <span class="sla-pill" data-offer="D.D3.days">5–10 Days</span>
+      <div class="cat-demo-foot" id="selected-work">
+        <div class="cat-demo-info">
+          <div class="cat-demo-title">Monolith Garage <span class="demo-pill">Independent Concept Demo</span></div>
+          <p>Automotive PPF concept built by VEQTRO — fictional identity and illustrative specs.</p>
         </div>
-        <h2>Existing CRM Config</h2>
-        <div class="d-card-price" data-offer="D.D3">₹25,000–₹35,000</div>
-        <ul class="d-card-list">
-          <li><span class="mk">✓</span><span>One pipeline (max 6 stages), up to 3 users &amp; 1 lead source.</span></li>
-          <li><span class="mk">✓</span><span>One standard follow-up automation &amp; staff handover guide.</span></li>
-        </ul>
-        <div class="d-card-foot">
-          <p class="d-card-note">Client-owned third-party CRM only. No custom CRM software builds.</p>
-          <button type="button" class="btn btn-dark" data-plan="D3 — Existing Lead CRM Configuration" data-open>Scope D3 CRM Setup</button>
+        <div class="cat-demo-btns">
+          <a class="btn btn-outline" href="https://mithilesh-kumar03.github.io/monolith-garage-demo/" target="_blank" rel="noopener noreferrer">Open Live Demo ↗</a>
+          <button type="button" class="btn btn-copper" data-plan="Conversion Website / Web Development" data-open>Build Like This</button>
         </div>
-      </article>
-
-      <article class="d-card" id="d4">
-        <div class="d-card-head">
-          <span class="mono">D4 · Measurement</span>
-          <span class="sla-pill" data-offer="D.D4.days">3–7 Days</span>
-        </div>
-        <h2>Tracking &amp; Attribution</h2>
-        <div class="d-card-price" data-offer="D.D4">₹12,000–₹20,000</div>
-        <ul class="d-card-list">
-          <li><span class="mk">✓</span><span>One domain, up to 5 validated conversion events &amp; UTM guide.</span></li>
-          <li><span class="mk">✓</span><span>Client-owned analytics accounts + simple CPL sheet if needed.</span></li>
-        </ul>
-        <div class="d-card-foot">
-          <p class="d-card-note">CAPI &amp; Enhanced Conversions are separate scopes. No patient data sent to pixels.</p>
-          <button type="button" class="btn btn-copper" data-plan="D4 — Advanced Tracking &amp; Attribution" data-open>Scope D4 Tracking</button>
-        </div>
-      </article>
-
-      <article class="d-card light" id="d5">
-        <div class="d-card-head">
-          <span class="mono">D5 · Existing Sites</span>
-          <span class="sla-pill" data-offer="D.D5.days">3–5 Days</span>
-        </div>
-        <h2>Speed &amp; SEO Rescue</h2>
-        <div class="d-card-price" data-offer="D.D5">₹12,000–₹25,000</div>
-        <ul class="d-card-list">
-          <li><span class="mk">✓</span><span>Up to 5 pages: mobile fixes, image compression &amp; schema SEO.</span></li>
-          <li><span class="mk">✓</span><span>CTA/enquiry-path tightening + short written testing report.</span></li>
-        </ul>
-        <div class="d-card-foot">
-          <p class="d-card-note">Speed targets are optimisation goals, not guaranteed Google rankings.</p>
-          <button type="button" class="btn btn-dark" data-plan="D5 — Speed &amp; SEO Rescue Sprint" data-open>Scope D5 Rescue</button>
-        </div>
-      </article>
-    </section>
-
-    <!-- 5. Compact Process, Ownership & Exclusions -->
-    <section class="grid-2" aria-label="Delivery process, ownership and exclusions">
-      <div class="card-box">
-        <span class="mono">Process &amp; Ownership</span>
-        <h2 id="howHeading">Client-Owned By Default</h2>
-        <ul class="compact-steps">
-          <li><span class="sn">01</span><span><strong>Confirm scope &amp; access</strong> — written deliverables, collaborator access inside your own domain, hosting &amp; CRM accounts.</span></li>
-          <li><span class="sn">02</span><span><strong>Build &amp; refine</strong> — timelines start after assets &amp; approvals; 2 revision rounds on D1/D2.</span></li>
-          <li><span class="sn">03</span><span><strong>Handover &amp; warranty</strong> — full asset ownership on settlement + 14-day defect correction for agreed functionality.</span></li>
-        </ul>
-      </div>
-      <div class="card-dark">
-        <span class="mono-l">Terms &amp; Exclusions</span>
-        <h2>Out of Standard Scope</h2>
-        <ul class="list-clean">
-          <li><span class="mk">&times;</span><span>Custom CRM software, PostgreSQL SaaS, custom auth or ERP/inventory sync.</span></li>
-          <li><span class="mk">&times;</span><span>Bespoke APIs, complex data migrations or unlimited maintenance retainers.</span></li>
-          <li><span class="mk">&times;</span><span>Ad spend, domain/hosting, CRM licenses, WATI/Interakt &amp; GST (18%).</span></li>
-        </ul>
-        <p class="compact-meta">Milestones: 50% advance / 50% on launch. No guaranteed leads, revenue, rankings or ROAS. Smaller entry: Quick-Start Growth Pilot (<strong data-offer="pilot.price" style="color:var(--cu2);">₹15,000</strong> standard; limited founding promo ₹9,999).</p>
       </div>
     </section>
 
-    <!-- 6. Concise FAQs -->
+    <!-- 3. Category 02: Lead Systems & Optimisation (Unified Paper Band: Crisp Horizontal Rows D3 / D4 / D5) -->
+    <section class="cat-band light" aria-labelledby="catSysHeading">
+      <div class="cat-head">
+        <div>
+          <span class="mono">Category 02 · Systems &amp; Fixes</span>
+          <h2 id="catSysHeading">Lead Systems &amp; Optimisation</h2>
+        </div>
+        <p>Focused, fixed-scope add-ons for existing CRMs, tracking, and live websites.</p>
+      </div>
+
+      <ul class="cat-rows">
+        <li class="cat-row" id="d3">
+          <span class="cat-code">D3</span>
+          <div class="cat-row-main">
+            <h3>Existing CRM Configuration</h3>
+            <p>One pipeline (max 6 stages), up to 3 users, 1 supported lead source, 1 follow-up automation &amp; handover guide.</p>
+            <small>Client-owned third-party CRM only. No custom CRM software builds.</small>
+          </div>
+          <span class="cat-row-sla" data-offer="D.D3.days">5–10 Days</span>
+          <span class="cat-row-price" data-offer="D.D3">₹25,000–₹35,000</span>
+          <button type="button" class="btn btn-dark" data-plan="D3 — Existing Lead CRM Configuration" data-open>Scope D3</button>
+        </li>
+
+        <li class="cat-row" id="d4">
+          <span class="cat-code">D4</span>
+          <div class="cat-row-main">
+            <h3>Tracking &amp; Attribution</h3>
+            <p>One domain, up to 5 validated conversion events, client-owned analytics &amp; UTM guide (+ simple CPL sheet if needed).</p>
+            <small>CAPI &amp; Enhanced Conversions are separate scopes. No patient data sent to ad pixels.</small>
+          </div>
+          <span class="cat-row-sla" data-offer="D.D4.days">3–7 Days</span>
+          <span class="cat-row-price" data-offer="D.D4">₹12,000–₹20,000</span>
+          <button type="button" class="btn btn-dark" data-plan="D4 — Advanced Tracking &amp; Attribution" data-open>Scope D4</button>
+        </li>
+
+        <li class="cat-row" id="d5">
+          <span class="cat-code">D5</span>
+          <div class="cat-row-main">
+            <h3>Speed &amp; SEO Rescue Sprint</h3>
+            <p>Up to 5 existing pages: mobile usability fixes, image optimisation, relevant schema SEO, CTA tightening &amp; test report.</p>
+            <small>Speed targets are optimisation goals, not guaranteed Google rankings or CWV scores.</small>
+          </div>
+          <span class="cat-row-sla" data-offer="D.D5.days">3–5 Days</span>
+          <span class="cat-row-price" data-offer="D.D5">₹12,000–₹25,000</span>
+          <button type="button" class="btn btn-dark" data-plan="D5 — Speed &amp; SEO Rescue Sprint" data-open>Scope D5</button>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 4. Category 03: Ownership, Process & Scope Boundaries (Unified Obsidian Band) -->
+    <section class="cat-band" aria-labelledby="howHeading">
+      <div class="cat-head">
+        <div>
+          <span class="mono">Category 03 · Governance</span>
+          <h2 id="howHeading">Process, Ownership &amp; Boundaries</h2>
+        </div>
+        <p>Clear written scopes, client-owned accounts, and zero hidden retainers.</p>
+      </div>
+
+      <div class="gov-grid">
+        <div class="gov-col">
+          <h3>Client-Owned By Default</h3>
+          <ul class="gov-steps">
+            <li><span class="sn">01</span><span><strong>Confirm scope &amp; access</strong> — written deliverables, collaborator access inside your own domain, hosting &amp; CRM accounts.</span></li>
+            <li><span class="sn">02</span><span><strong>Build &amp; refine</strong> — timelines start after assets &amp; approvals; 2 revision rounds on D1/D2.</span></li>
+            <li><span class="sn">03</span><span><strong>Handover &amp; warranty</strong> — full asset ownership on settlement + 14-day defect correction for agreed functionality.</span></li>
+          </ul>
+        </div>
+        <div class="gov-col">
+          <h3>Out of Standard Scope</h3>
+          <ul class="cat-bullets" style="margin-bottom:0;">
+            <li><span class="mk">&times;</span><span>Custom CRM software, PostgreSQL SaaS, custom auth or ERP/inventory sync.</span></li>
+            <li><span class="mk">&times;</span><span>Bespoke APIs, complex data migrations or unlimited maintenance retainers.</span></li>
+            <li><span class="mk">&times;</span><span>Ad spend, domain/hosting, CRM licenses, WATI/Interakt &amp; GST (18%).</span></li>
+          </ul>
+        </div>
+      </div>
+      <p class="gov-meta">Milestones: 50% advance / 50% at launch or handover. VEQTRO does not guarantee leads, revenue, rankings, ROAS or conversion lifts. Smaller starting point: Quick-Start Growth Pilot (<strong data-offer="pilot.price" style="color:var(--cu2);">₹15,000</strong> standard; limited founding campaign ₹9,999).</p>
+    </section>
+
+    <!-- 5. Concise FAQs -->
     <section class="faq-sec" aria-label="Frequently Asked Questions">
       <span class="mono">Questions &amp; Answers</span>
       <h2>Frequently Asked Questions</h2>
@@ -286,7 +297,7 @@
       </div>
     </section>
 
-    <!-- 7. Closing CTA -->
+    <!-- 6. Closing CTA -->
     <section class="cta-strip" id="enquiry-cta">
       <div>
         <span class="mono">Next Step · Chennai &amp; India</span>
