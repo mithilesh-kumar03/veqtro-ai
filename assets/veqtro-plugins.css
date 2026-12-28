@@ -50,13 +50,14 @@
   opacity: 1;
 }
 
-/* Subpage Reading Progress Rail */
+/* Subpage Reading Progress Rail — fixed flush at top edge, never overflows pill nav */
 .vq-rail {
-  position: absolute;
+  position: fixed;
+  top: 0;
   left: 0;
-  bottom: -1px;
   height: 2px;
   width: 100%;
+  z-index: 95;
   transform-origin: left center;
   transform: scaleX(0);
   background: linear-gradient(90deg, #8F5522, #C87D3B, #E0A06A);
@@ -100,7 +101,8 @@ html.js-ready .vq-rv.vq-in {
 .vq-acc-btn h3 {
   margin: 0;
   font-size: 15.5px;
-  font-weight: 600;
+  font-weight: 500;
+  line-height: 1.44;
 }
 .vq-acc-icon {
   font-family: 'DM Mono', 'JetBrains Mono', monospace;
@@ -125,7 +127,11 @@ html.js-ready .vq-rv.vq-in {
   padding: 0 22px;
 }
 .faq-card.vq-acc.open .vq-acc-inner {
-  padding-bottom: 18px;
+  padding-bottom: 20px;
+}
+.vq-acc-inner p {
+  margin-top: 0;
+  line-height: 1.68;
 }
 
 /* Floating Quick-Action Dock */

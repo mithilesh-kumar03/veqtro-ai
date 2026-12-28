@@ -22,12 +22,12 @@
   }
 
   function initSubpageRevealAndRail() {
-    var nav = document.querySelector('nav.site-nav');
-    if (nav && !document.getElementById('scroll-rail')) {
+    if (!document.getElementById('scroll-rail') && document.querySelector('nav.site-nav')) {
       var rail = document.createElement('div');
+      rail.id = 'scroll-rail';
       rail.className = 'vq-rail';
       rail.setAttribute('aria-hidden', 'true');
-      nav.appendChild(rail);
+      document.body.appendChild(rail);
       var updateRail = function () {
         var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
         rail.style.transform = 'scaleX(' + Math.min(1, Math.max(0, window.scrollY / max)).toFixed(4) + ')';
@@ -49,10 +49,15 @@
           obs.unobserve(entries[k].target);
         }
       }
-    }, { threshold: 0.08 });
+    }, { threshold: 0.01, rootMargin: '0px 0px 80px 0px' });
     for (var j = 0; j < els.length; j++) {
+      var r = els[j].getBoundingClientRect();
       els[j].classList.add('vq-rv');
-      obs.observe(els[j]);
+      if (r.top < window.innerHeight + 100) {
+        els[j].classList.add('vq-in');
+      } else {
+        obs.observe(els[j]);
+      }
     }
   }
 
