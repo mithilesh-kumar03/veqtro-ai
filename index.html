@@ -122,8 +122,6 @@ section,footer{border-radius:2rem;position:relative;overflow:hidden;margin-top:.
 section[id],footer[id]{scroll-margin-top:.75rem}
 .pad{padding:4.75rem 2.5rem}
 @media(max-width:640px){.pad{padding:3.25rem 1.25rem}}
-/* scroll progress rail */
-#scroll-rail{position:fixed;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--cu3),var(--cu),var(--cu2));transform-origin:left center;transform:scaleX(0);z-index:70;pointer-events:none}
 /* split headings */
 .js .sp .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
 .js .sp .w>i{display:inline-block;font-style:normal;transform:translateY(115%);transition:transform .72s var(--e) calc(var(--i)*30ms);will-change:transform}
@@ -311,14 +309,13 @@ dialog .seg{margin-bottom:.85rem}
 @media print{
   @page{size:A4;margin:14mm}
   body{background:#fff;color:#000;padding:0}
-  #scroll-rail,#ld,header,main,footer,canvas,.vq-dock,dialog:not([open]),#ts .cta,#ts #pst{display:none!important}
+  #ld,header,main,footer,canvas,.vq-dock,dialog:not([open]),#ts .cta,#ts #pst{display:none!important}
   #ts[open]{display:block!important;position:static;width:100%;max-height:none;border:0;background:#fff;padding:0;margin:0;overflow:visible}
   #sheet{border:1px solid #ccc;background:#fff}
 }
 </style>
 </head>
 <body>
-<div id="scroll-rail" aria-hidden="true"></div>
 <div id="ld"><div class="lh t"></div><div class="lh b"></div>
 <div class="lc"><div class="logo"><svg viewBox="0 0 24 24"><path d="M12 2c.6 5.4 4.6 9.4 10 10-5.4.6-9.4 4.6-10 10-.6-5.4-4.6-9.4-10-10 5.4-.6 9.4-4.6 10-10z"/></svg>VEQTRO<svg viewBox="0 0 24 24"><path d="M12 2c.6 5.4 4.6 9.4 10 10-5.4.6-9.4 4.6-10 10-.6-5.4-4.6-9.4-10-10 5.4-.6 9.4-4.6 10-10z"/></svg></div>
 <div class="bar"><i id="lb"></i></div><div class="mono" id="ln" style="color:var(--cu);font-size:.9rem">000</div></div></div>
@@ -923,15 +920,12 @@ c*=(1.-.5*s)*(1.+.08*sin(t*1.05));c*=smoothstep(1.5,.15,length(uv-.5)*1.5);c+=(h
   })(0);
 })();
 
-/* 7. Scroll UI: top progress rail and footer wordmark fill */
+/* 7. Scroll UI: footer wordmark fill */
 (function () {
-  const rail = $('#scroll-rail'), fw = $('#fw');
+  const fw = $('#fw');
   let ticking = false;
   function update() {
     ticking = false;
-    const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
-    const prog = Math.min(1, Math.max(0, scrollY / max));
-    if (rail) rail.style.transform = 'scaleX(' + prog.toFixed(4) + ')';
     if (fw) {
       const f = fw.getBoundingClientRect();
       const p = Math.min(Math.max((innerHeight - f.top) / (innerHeight * .75), 0), 1);

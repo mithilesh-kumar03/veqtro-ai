@@ -50,20 +50,6 @@
   opacity: 1;
 }
 
-/* Subpage Reading Progress Rail — fixed flush at top edge, never overflows pill nav */
-.vq-rail {
-  position: fixed;
-  top: 0;
-  left: 0;
-  height: 2px;
-  width: 100%;
-  z-index: 95;
-  transform-origin: left center;
-  transform: scaleX(0);
-  background: linear-gradient(90deg, #8F5522, #C87D3B, #E0A06A);
-  pointer-events: none;
-}
-
 /* Reveal helper for subpages */
 html.js-ready .vq-rv {
   opacity: 0;
@@ -221,5 +207,5 @@ html.js-ready .vq-rv.vq-in {
 }
 
 @media print {
-  .vq-dock, .vq-rail { display: none !important; }
+  .vq-dock { display: none !important; }
 }

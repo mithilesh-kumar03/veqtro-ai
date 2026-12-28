@@ -22,20 +22,6 @@
   }
 
   function initSubpageRevealAndRail() {
-    if (!document.getElementById('scroll-rail') && document.querySelector('nav.site-nav')) {
-      var rail = document.createElement('div');
-      rail.id = 'scroll-rail';
-      rail.className = 'vq-rail';
-      rail.setAttribute('aria-hidden', 'true');
-      document.body.appendChild(rail);
-      var updateRail = function () {
-        var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-        rail.style.transform = 'scaleX(' + Math.min(1, Math.max(0, window.scrollY / max)).toFixed(4) + ')';
-      };
-      window.addEventListener('scroll', updateRail, { passive: true });
-      updateRail();
-    }
-
     var els = document.querySelectorAll('.page-hero, .grid-2 > *, .grid-3 > *, .section-block, .vq-pillars-strip, .price-band, .faq-sec, .cta-strip');
     if (!els.length) return;
     if (RM || !('IntersectionObserver' in window)) {
