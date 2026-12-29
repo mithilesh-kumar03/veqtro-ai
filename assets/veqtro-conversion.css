@@ -1,0 +1,154 @@
+/* VEQTRO conversion clarity layer — additive styles, preserving the existing brand system. */
+.vq-price-clarity {
+  list-style: none;
+  display: grid;
+  gap: .45rem;
+  margin: .9rem 0 0;
+  padding: .75rem .85rem;
+  border: 1px solid rgba(200,125,59,.24);
+  border-radius: .8rem;
+  background: rgba(200,125,59,.055);
+  color: inherit;
+  font-size: .82rem;
+  line-height: 1.45;
+}
+.vq-price-clarity li { margin: 0; }
+.vq-price-clarity strong { color: inherit; }
+.vq-price-clarity .vq-muted { opacity: .74; }
+
+.vq-budget-note {
+  margin-top: 1.1rem;
+  padding: .9rem 1rem;
+  border: 1px solid rgba(200,125,59,.25);
+  border-radius: .85rem;
+  color: inherit;
+  font-size: .86rem;
+  line-height: 1.55;
+}
+.vq-budget-note strong { color: #E0A06A; }
+
+.vq-tier-panel {
+  margin: 1rem 0 0;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border-radius: 1.25rem;
+  border: 1px solid rgba(242,239,234,.12);
+  background: linear-gradient(145deg, #15151D, #101016);
+  color: #F2EFEA;
+}
+.vq-tier-intro { max-width: 52rem; margin-bottom: 1.35rem; }
+.vq-tier-intro .mono,
+.vq-tier-label {
+  display: inline-block;
+  color: #E0A06A;
+  font-family: 'DM Mono', monospace;
+  font-size: .7rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.vq-tier-intro h2 {
+  margin: .4rem 0;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  font-weight: 400;
+  line-height: .98;
+}
+.vq-tier-intro p { color: #B7B3AC; max-width: 48rem; font-size: .92rem; }
+.vq-tier-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .85rem;
+}
+.vq-tier-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 1.15rem;
+  border: 1px solid rgba(242,239,234,.14);
+  border-radius: 1rem;
+  background: rgba(9,9,13,.56);
+}
+.vq-tier-card h3 {
+  margin: .5rem 0 .15rem;
+  font-size: 1.12rem;
+  line-height: 1.25;
+}
+.vq-tier-price {
+  margin: .15rem 0 .6rem;
+  color: #E0A06A;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(1.8rem, 3vw, 2.45rem);
+  line-height: 1;
+}
+.vq-tier-card p,
+.vq-tier-card li { color: #C5C1BA; font-size: .86rem; line-height: 1.5; }
+.vq-tier-card ul { display: grid; gap: .4rem; margin: .55rem 0 0; padding-left: 1.1rem; }
+.vq-tier-card .vq-tier-foot {
+  margin-top: auto;
+  padding-top: 1rem;
+  color: #A8A39B;
+  font-size: .76rem;
+}
+.vq-tier-card .vq-tier-foot .btn { margin-top: .65rem; }
+.vq-tier-panel .vq-budget-note { border-color: rgba(242,239,234,.13); color: #B7B3AC; }
+.vq-tier-panel .vq-budget-note strong { color: #E0A06A; }
+
+.vq-process {
+  margin-top: .75rem;
+  border-radius: 2rem;
+  background: #121218;
+  color: #F2EFEA;
+}
+.vq-process .vq-process-head { max-width: 58rem; margin: 0 auto 2rem; }
+.vq-process .vq-process-head .mono {
+  color: #E0A06A;
+  font-size: .72rem;
+  letter-spacing: .1em;
+}
+.vq-process h2 {
+  margin: .55rem 0;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 400;
+  line-height: .96;
+}
+.vq-process .vq-process-head p { max-width: 45rem; color: #AAA69F; }
+.vq-process-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .85rem;
+  max-width: 78rem;
+  margin: 0 auto;
+}
+.vq-process-card {
+  padding: 1.2rem;
+  border: 1px solid rgba(242,239,234,.12);
+  border-radius: 1rem;
+  background: rgba(9,9,13,.48);
+}
+.vq-process-card .vq-step {
+  color: #E0A06A;
+  font-family: 'DM Mono', monospace;
+  font-size: .75rem;
+}
+.vq-process-card h3 {
+  margin: .65rem 0 .35rem;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.75rem;
+  font-weight: 400;
+}
+.vq-process-card p { color: #B7B3AC; font-size: .88rem; }
+.vq-process-foot {
+  max-width: 78rem;
+  margin: 1rem auto 0;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(242,239,234,.12);
+  color: #B7B3AC;
+  font-size: .82rem;
+}
+.vq-process-foot strong { color: #E0A06A; }
+
+@media (max-width: 720px) {
+  .vq-tier-grid { grid-template-columns: 1fr; }
+  .vq-process-grid { grid-template-columns: 1fr; }
+  .vq-price-clarity { font-size: .8rem; }
+}

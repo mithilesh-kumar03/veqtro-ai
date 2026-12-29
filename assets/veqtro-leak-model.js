@@ -8,7 +8,7 @@
   'use strict';
 
   var ASSUMPTIONS = {
-    version: '2026-12-v1',
+    version: '2026-12-v2',
     status: 'VEQTRO working assumptions — unvalidated. Replace with measured data from client audits.',
     decay: { lt5m: 0.12, m30_60: 0.38, h2_4: 0.65, nextDay: 0.84 },
     recovery: { conservative: 0.50, base: 0.75 }
@@ -79,7 +79,8 @@
     var leakedYear = leadsLostYear * closeRate * dealValue;
     var recoverableLow = leakedYear * consRec;
     var recoverableBase = leakedYear * baseRec;
-    var adWastedYear = adSpendMonthly * 12 * decay;
+    var costPerLead = leads > 0 ? adSpendMonthly / leads : 0;
+    var adWastedYear = costPerLead * leadsLostYear;
 
     return {
       version: ASSUMPTIONS.version,
@@ -93,6 +94,8 @@
       leakedYear: leakedYear,
       recoverableLow: recoverableLow,
       recoverableBase: recoverableBase,
+      costPerLead: costPerLead,
+      atRiskAcquisitionCostYear: adWastedYear,
       adWastedYear: adWastedYear,
       remainingAfterBase: Math.max(0, leakedYear - recoverableBase),
       recoveryConservative: consRec,
