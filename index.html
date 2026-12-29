@@ -428,8 +428,8 @@ dialog .seg{margin-bottom:.85rem}
 </section>
 
 <section class="est pad" id="estimator">
-<h2 class="bb sp">What slow follow-up costs you each year</h2>
-<p class="sub">Put in your own numbers. Everything below runs in your browser and goes nowhere.</p>
+<h2 class="bb sp">Estimate the revenue at risk when follow-up is delayed</h2>
+<p class="sub">Enter paid-campaign numbers to build a planning scenario. The calculation runs locally in your browser.</p>
 <div class="eg">
 <div class="card">
   <div class="seg" id="cur" role="group" aria-label="Base currency"><button type="button" class="on" data-c="INR" data-cur="INR" aria-pressed="true">₹ INR</button><button type="button" data-c="USD" data-cur="USD" aria-pressed="false">$ USD</button><button type="button" data-c="GBP" data-cur="GBP" aria-pressed="false">£ GBP</button></div>
@@ -464,11 +464,11 @@ dialog .seg{margin-bottom:.85rem}
   <div><p>Ad budget associated with at-risk leads / year</p><div class="m" id="o3">₹0</div></div>
   <div class="res-actions">
     <button class="btn dk" id="boom" type="button" data-open data-plan="Revenue Leak Recapture Audit">Recapture it: request audit</button>
-    <button class="btn gh-res" id="dl" type="button">Download Leak Report</button>
+    <button class="btn gh-res" id="dl" type="button">Download Scenario Report</button>
   </div>
 </div>
 </div>
-<p class="fine">Scenario model: paid leads × 12 × selected response-time decay × close rate × deal value. The recovery range applies editable 50% / 75% working assumptions. These decay and recovery values are VEQTRO planning assumptions, not validated benchmarks. The ad-budget figure allocates the same at-risk proportion to the ad spend you entered; it is not proof that the spend was lost. Compare the model with your own CRM data before making decisions. Exchange rates are indicative; invoices are issued in INR.</p>
+<p class="fine">Scenario model: paid leads × 12 × selected response-time decay × close rate × average deal value. The recovery range applies editable 50% / 75% working assumptions. These decay and recovery values are VEQTRO planning assumptions, not validated benchmarks. Paid acquisition cost associated with at-risk leads is calculated as (monthly ad spend ÷ monthly paid leads) × estimated paid leads exposed to delay. When monthly paid leads are zero, this acquisition-cost estimate is zero. Compare the scenario with your own CRM data before making decisions. Exchange rates are indicative; invoices are issued in INR.</p>
 </section>
 
 <section class="aud pad" id="audit">
@@ -580,14 +580,14 @@ dialog .seg{margin-bottom:.85rem}
 <div class="sheet" id="sheet">
   <div style="display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid var(--cu);padding-bottom:.75rem">
     <span class="bb" style="font-size:1.7rem;letter-spacing:.2em;color:var(--cu3)">VEQTRO</span>
-    <div style="text-align:right"><b id="tst">Revenue Leak Report</b><div id="shd" style="font-size:.75rem;color:#5E5B54"></div></div>
+    <div style="text-align:right"><b id="tst">Revenue at Risk Scenario Report</b><div id="shd" style="font-size:.75rem;color:#5E5B54"></div></div>
   </div>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
     <div><small style="color:#5E5B54">Estimated revenue at risk per year</small><div id="s1" class="bb" style="font-size:2.6rem;color:var(--cu3)"></div></div>
     <div><small style="color:#5E5B54">Illustrative recovery range (conservative – base)</small><div id="s2" class="bb" style="font-size:2rem;color:#0F6B4E"></div></div>
   </div>
   <table class="sht"><tbody id="sin"></tbody></table>
-  <p style="font-size:.75rem;color:#5E5B54">Scenario estimate using the paid leads, deal value and close rate you entered. Response-time decay and recovery percentages are VEQTRO working assumptions, not validated benchmarks. At-risk ad budget is a proportional estimate, not proof that money was lost. Validate with your own CRM data before acting.</p>
+  <p style="font-size:.75rem;color:#5E5B54">Scenario estimate using the paid leads, ad spend, average deal value and close rate you entered. Paid acquisition cost linked to at-risk leads is derived from cost per paid lead multiplied by estimated delayed leads. Response-time decay and recovery percentages are VEQTRO working assumptions, not validated benchmarks. Validate with your own CRM data before acting.</p>
 </div>
 <div class="cta"><button class="btn cu" type="button" id="pr">Print / Save as PDF</button><button class="btn gh" type="button" id="tc2">Close</button><span id="pst" role="status" style="font-size:.8rem;color:var(--cu2)"></span></div>
 </dialog>
@@ -991,7 +991,9 @@ function computeEstimatorResult() {
   }
   const decay = { lt5m: .12, m30_60: .38, h2_4: .65, nextDay: .84 }[bucket] || .65;
   const leakedYear = L * 12 * decay * (C / 100) * D;
-  return { bucket, bucketLabel: bucket, decay, decayPct: Math.round(decay * 100), leadsLostYear: L * 12 * decay, leakedYear, recoverableLow: leakedYear * .5, recoverableBase: leakedYear * .75, adWastedYear: A * 12 * decay };
+  const leadsLostYear = L * 12 * decay;
+  const costPerLead = L > 0 ? A / L : 0;
+  return { bucket, bucketLabel: bucket, decay, decayPct: Math.round(decay * 100), leadsLostYear, leakedYear, recoverableLow: leakedYear * .5, recoverableBase: leakedYear * .75, costPerLead, adWastedYear: costPerLead * leadsLostYear };
 }
 function calc() {
   const res = computeEstimatorResult();
@@ -1090,14 +1092,15 @@ $('#dl').addEventListener('click', () => {
   const rows = [
     ['Base currency', cur + ' (' + SYM[cur] + ')'],
     ['Monthly ad spend', fm(+$('#ad').value || 0)],
-    ['Monthly inbound leads', (+$('#ld2').value || 0).toLocaleString(LOC[cur])],
+    ['Monthly paid leads from these campaigns', (+$('#ld2').value || 0).toLocaleString(LOC[cur])],
+    ['Cost per paid lead (ad spend ÷ paid leads)', fm(res.costPerLead || 0)],
     ['Average deal value', fm(+$('#dv').value || 0)],
     ['Close rate on contacted leads', (+$('#cr').value || 0) + '%'],
-    ['Current response time', res.bucketLabel + ' (' + res.decayPct + '% decay)'],
-    ['Leads lost per year', Math.round(res.leadsLostYear).toLocaleString(LOC[cur])],
-    ['Ad spend wasted per year', fm(res.adWastedYear)],
-    ['Estimated recoverable range', fm(res.recoverableLow) + ' – ' + fm(res.recoverableBase)],
-    ['Leak remaining (base case)', fm(Math.max(0, res.leakedYear - res.recoverableBase))]
+    ['Current response time', res.bucketLabel + ' (' + res.decayPct + '% working assumption)'],
+    ['Estimated paid leads exposed to delay per year', Math.round(res.leadsLostYear).toLocaleString(LOC[cur])],
+    ['Paid acquisition cost associated with at-risk leads (scenario)', fm(res.adWastedYear)],
+    ['Illustrative recovery range', fm(res.recoverableLow) + ' – ' + fm(res.recoverableBase)],
+    ['Revenue at risk remaining after base recovery assumption', fm(Math.max(0, res.leakedYear - res.recoverableBase))]
   ];
   $('#sin').innerHTML = rows.map(r => '<tr><th scope="row">' + r[0] + '</th><td>' + r[1] + '</td></tr>').join('');
   openModalWithTrap(ts, $('#dl'));
