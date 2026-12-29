@@ -726,6 +726,9 @@ function renderOfferPrices(curCode) {
   const c = curCode || 'INR';
   const aS = $('#offer-a-setup'), bS = $('#offer-b-setup'), cS = $('#offer-c-setup'), dS = $('#offer-d-setup');
   if (aS) aS.textContent = FMT.range(OFFERS.A.setup[0], OFFERS.A.setup[1], c);
+  const aLocal = $('#offer-a-local'), aPaid = $('#offer-a-paid');
+  if (aLocal) aLocal.textContent = FMT.range(OFFERS.A.tiers[0][1][0], OFFERS.A.tiers[0][1][1], c);
+  if (aPaid) aPaid.textContent = FMT.range(OFFERS.A.tiers[1][1][0], OFFERS.A.tiers[1][1][1], c);
   if (bS) bS.textContent = FMT.range(OFFERS.B.setup[0], OFFERS.B.setup[1], c);
   if (cS) cS.textContent = FMT.range(OFFERS.C.setup[0], OFFERS.C.setup[1], c);
   if (dS && OFFERS.D) dS.textContent = FMT.range(OFFERS.D.websiteSetupRange[0], OFFERS.D.websiteSetupRange[1], c);
