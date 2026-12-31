@@ -176,11 +176,70 @@
     document.getElementById('termsDlgClose').addEventListener('click', function () { termsDlg.close(); });
     termsDlg.addEventListener('click', function (e) { if (e.target === termsDlg) termsDlg.close(); });
 
+    var fCfg = (CONFIG && CONFIG.FOUNDER) || {};
+    var fName = fCfg.name || 'Mithilesh Kumar';
+    var fRole = fCfg.role || 'Founder';
+    var fInitials = fName.trim().split(/\s+/).map(function (p) { return p.charAt(0); }).slice(0, 2).join('').toUpperCase() || 'MK';
+    var fWa = (CONFIG && CONFIG.WHATSAPP_NUMBER) || '919363212934';
+    var fEmail = (CONFIG && CONFIG.EMAIL) || 'growth.veqtro@gmail.com';
+    var fBooking = (CONFIG && CONFIG.BOOKING_URL) || 'https://calendly.com/growth-veqtro/veqtro-client-discovery-call';
+    var fBio = fCfg.bio || 'Founder-led growth and conversion partner based in Chennai. Every audit, campaign, WhatsApp workflow, and website build is scoped transparently and configured directly inside your own accounts — no junior handoffs, no lock-ins, and no unrealistic guarantees.';
+
+    var founderDlg = document.createElement('dialog');
+    founderDlg.id = 'founderDlg';
+    founderDlg.setAttribute('aria-labelledby', 'founderDlgTitle');
+    founderDlg.innerHTML = [
+      '<div class="dlg-hd">',
+      '  <div>',
+      '    <span style="display:block;font-family:var(--m);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#E0A06A;margin-bottom:4px;">Direct Founder Access &middot; Chennai</span>',
+      '    <h2 id="founderDlgTitle" style="font-family:var(--d);font-size:28px;font-weight:400;margin:0;"></h2>',
+      '  </div>',
+      '  <button type="button" class="dlg-close" id="founderDlgClose" aria-label="Close founder information">&times;</button>',
+      '</div>',
+      '<div style="display:flex;flex-wrap:wrap;gap:18px;align-items:center;">',
+      fCfg.photo
+        ? '  <img id="founderDlgPhoto" width="76" height="76" alt="" style="border-radius:14px;object-fit:cover;border:1px solid rgba(200,125,59,.45);flex:none;" />'
+        : '  <div aria-hidden="true" style="width:76px;height:76px;border-radius:14px;background:linear-gradient(145deg,#17171E,#0B0B10);border:1px solid rgba(200,125,59,.45);display:grid;place-items:center;font-family:var(--d);font-size:32px;letter-spacing:.08em;color:#E0A06A;flex:none;">' + fInitials + '</div>',
+      '  <div style="flex:1 1 220px;min-width:0;">',
+      '    <p id="founderDlgBio" style="font-size:13.5px;color:#D4CFC7;line-height:1.6;margin:0;"></p>',
+      '    <div style="display:flex;flex-wrap:wrap;gap:12px 18px;margin-top:14px;font-family:var(--m);font-size:12px;">',
+      '      <a id="founderDlgWa" target="_blank" rel="noopener noreferrer" style="color:#E0A06A;text-decoration:none;border-bottom:1px solid rgba(224,160,106,.38);padding-bottom:1px;">+91 93632 12934 (WhatsApp)</a>',
+      '      <a id="founderDlgMail" style="color:#E0A06A;text-decoration:none;border-bottom:1px solid rgba(224,160,106,.38);padding-bottom:1px;"></a>',
+      (fCfg.linkedin ? '      <a id="founderDlgLi" target="_blank" rel="noopener noreferrer" style="color:#E0A06A;text-decoration:none;border-bottom:1px solid rgba(224,160,106,.38);padding-bottom:1px;">LinkedIn</a>' : ''),
+      '    </div>',
+      '  </div>',
+      '</div>',
+      '<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;align-items:center;">',
+      '  <a id="founderDlgBook" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;justify-content:center;background:#C87D3B;color:#09090D;border:1px solid #C87D3B;border-radius:999px;padding:10px 20px;font-size:12.5px;font-weight:600;text-decoration:none;cursor:pointer;">Book Discovery Call &rarr;</a>',
+      '  <button type="button" id="founderDlgDone" style="display:inline-flex;align-items:center;justify-content:center;background:transparent;color:#F2EFEA;border:1px solid rgba(242,239,234,.28);border-radius:999px;padding:10px 20px;font-size:12.5px;font-weight:500;cursor:pointer;">Close</button>',
+      '</div>'
+    ].join('');
+    document.body.appendChild(founderDlg);
+    document.getElementById('founderDlgTitle').textContent = fName + (fRole ? ' · ' + fRole : '');
+    document.getElementById('founderDlgBio').textContent = fBio;
+    document.getElementById('founderDlgWa').href = 'https://wa.me/' + encodeURIComponent(fWa);
+    var mailEl = document.getElementById('founderDlgMail');
+    mailEl.href = 'mailto:' + encodeURIComponent(fEmail);
+    mailEl.textContent = fEmail;
+    document.getElementById('founderDlgBook').href = fBooking;
+    if (fCfg.photo) {
+      var pEl = document.getElementById('founderDlgPhoto');
+      pEl.src = fCfg.photo;
+      pEl.alt = fName;
+    }
+    if (fCfg.linkedin) {
+      document.getElementById('founderDlgLi').href = fCfg.linkedin;
+    }
+    document.getElementById('founderDlgClose').addEventListener('click', function () { founderDlg.close(); });
+    document.getElementById('founderDlgDone').addEventListener('click', function () { founderDlg.close(); });
+    founderDlg.addEventListener('click', function (e) { if (e.target === founderDlg) founderDlg.close(); });
+
     var legBtns = document.querySelectorAll('[data-legal-modal]');
     for (var l = 0; l < legBtns.length; l++) {
       legBtns[l].addEventListener('click', function () {
         var which = this.getAttribute('data-legal-modal');
-        if (which === 'privacy') privDlg.showModal();
+        if (which === 'founder') founderDlg.showModal();
+        else if (which === 'privacy') privDlg.showModal();
         else if (which === 'terms' || which === 'payments') termsDlg.showModal();
         else if (which === 'faq') {
           var f = document.querySelector('.faq-sec');

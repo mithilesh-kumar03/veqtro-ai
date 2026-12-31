@@ -259,12 +259,12 @@ input:focus,select:focus,textarea:focus{border-color:var(--cu2);outline:0}
 .pg h3{font-size:clamp(1.7rem,2.2vw,2.2rem);margin:.5rem 0 .8rem}.pg ul{padding-left:1.1rem;color:var(--soft);font-size:.9rem;display:grid;gap:.4rem}
 .pg .mono{color:var(--cu2);font-size:.75rem}
 .tag{font-size:.75rem;color:var(--soft);margin:1.5rem auto 0;text-align:center;max-width:78rem}
-.founder-card{margin:2rem auto 0;max-width:78rem;background:var(--bg);border:1px solid var(--hl);border-radius:var(--r);padding:1.5rem 1.75rem;display:grid;grid-template-columns:auto 1fr;gap:1.5rem;align-items:center}
-.founder-monogram{width:84px;height:84px;border-radius:1.1rem;background:linear-gradient(145deg,#17171E,#0B0B10);border:1px solid rgba(200,125,59,.45);display:grid;place-items:center;font-family:'Bebas Neue',Impact,sans-serif;font-size:2.1rem;letter-spacing:.08em;color:var(--cu2);flex:none}
-.founder-meta{display:flex;flex-wrap:wrap;gap:.85rem;margin-top:.75rem;font-family:'DM Mono',ui-monospace,monospace;font-size:.76rem;color:var(--cu2)}
+.founder-card{margin:0;background:transparent;border:0;padding:.25rem 0 0;display:grid;grid-template-columns:auto 1fr;gap:1.35rem;align-items:center}
+.founder-monogram{width:76px;height:76px;border-radius:1rem;background:linear-gradient(145deg,#17171E,#0B0B10);border:1px solid rgba(200,125,59,.45);display:grid;place-items:center;font-family:'Bebas Neue',Impact,sans-serif;font-size:1.95rem;letter-spacing:.08em;color:var(--cu2);flex:none}
+.founder-meta{display:flex;flex-wrap:wrap;gap:.85rem;margin-top:.95rem;font-family:'DM Mono',ui-monospace,monospace;font-size:.76rem;color:var(--cu2)}
 .founder-meta a{text-decoration:none;border-bottom:1px solid rgba(224,160,106,.35);padding-bottom:1px}
 .founder-meta a:hover{color:var(--fg);border-color:var(--fg)}
-@media(max-width:640px){.founder-card{grid-template-columns:1fr;text-align:center;justify-items:center;padding:1.35rem 1.2rem;gap:1rem}.founder-meta{justify-content:center}}
+@media(max-width:640px){.founder-card{grid-template-columns:1fr;text-align:center;justify-items:center;gap:.9rem}.founder-meta{justify-content:center}}
 /* closing + footer */
 .cl{background:linear-gradient(160deg,var(--cu),var(--cu3));color:#09090D;text-align:center;padding:5.5rem 2.5rem}
 .cl h2{font-size:clamp(2.7rem,6.8vw,7.5rem)}.cl p{max-width:34rem;margin:1.2rem auto 2rem}
@@ -483,7 +483,6 @@ dialog .seg{margin-bottom:.85rem}
 <div class="pg"><span class="mono">Page 3</span><h3 class="bb">Custom 30-day recapture roadmap</h3><ul><li>Week 1: Maps tuning and standard WhatsApp workflow</li><li>Week 2: Meta and Google ad launch</li><li>Weeks 3–4: policy-compliant review invitations, reactivation, reels</li></ul></div>
 </div>
 <p class="tag">Fictional, illustrative example only (not a real client or measured result): shows how a 3-page pre-audit snapshot is formatted before any live engagement.</p>
-<div id="founder-mount"></div>
 <div id="cases-mount"></div>
 </section>
 
@@ -505,6 +504,7 @@ dialog .seg{margin-bottom:.85rem}
 <div class="copy">
   <span>© 2027 VEQTRO. All rights reserved.</span>
   <div class="legal-links">
+    <button type="button" class="legal-btn" data-modal="founder">Founder</button>
     <button type="button" class="legal-btn" data-modal="faq">FAQ</button>
     <button type="button" class="legal-btn" data-modal="privacy">Privacy Policy</button>
     <button type="button" class="legal-btn" data-modal="terms">Terms of Service</button>
@@ -657,6 +657,14 @@ dialog .seg{margin-bottom:.85rem}
 <div class="cta"><button class="btn gh sm" type="button" data-close-modal="modal-payments">Acknowledge &amp; Close</button></div>
 </dialog>
 
+<!-- Founder Modal -->
+<dialog id="modal-founder" aria-labelledby="founderTitle"><button class="x" type="button" data-close-modal="modal-founder" aria-label="Close">✕</button>
+<span class="plan-badge">Direct Founder Access · Chennai</span>
+<h2 class="bb" id="founderTitle">Founder</h2>
+<div id="founder-modal-mount"></div>
+<div class="cta"><a class="btn cu sm" href="https://calendly.com/growth-veqtro/veqtro-client-discovery-call" target="_blank" rel="noopener noreferrer">Book Discovery Call →</a><button class="btn gh sm" type="button" data-close-modal="modal-founder">Close</button></div>
+</dialog>
+
 <canvas id="cf" aria-hidden="true"></canvas>
 
 <script src="/config/offers.js?v=20261231"></script>
@@ -694,18 +702,22 @@ const track = (name, extra) => EVENTS && EVENTS.track(name, extra);
     const sm = $('#sample-scorecard-mount');
     if (sm) sm.remove();
   }
-  const fmEl = $('#founder-mount');
-  if (fmEl && CFG.FOUNDER && CFG.FOUNDER.enabled === true && CFG.FOUNDER.name) {
+  const fmEl = $('#founder-modal-mount');
+  if (fmEl && CFG.FOUNDER && CFG.FOUNDER.name) {
     const initials = CFG.FOUNDER.name.trim().split(/\s+/).map(p => p[0]).slice(0, 2).join('').toUpperCase();
     const avatar = CFG.FOUNDER.photo
-      ? '<img src="" width="84" height="84" alt="" style="border-radius:1.1rem;object-fit:cover;border:1px solid rgba(200,125,59,.45)">'
+      ? '<img src="" width="76" height="76" alt="" style="border-radius:1rem;object-fit:cover;border:1px solid rgba(200,125,59,.45)">'
       : '<div class="founder-monogram" aria-hidden="true">' + initials + '</div>';
-    fmEl.innerHTML = '<div class="founder-card">' + avatar + '<div><span class="mono" style="color:var(--cu2);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase">Direct Founder Access · Chennai</span><h3 class="bb" style="font-size:2.1rem;margin:.25rem 0 .35rem;line-height:1"></h3><p style="color:var(--soft);font-size:.9rem;max-width:52rem;line-height:1.55"></p><div class="founder-meta"><a href="https://wa.me/' + encodeURIComponent(CFG.WHATSAPP_NUMBER || '919363212934') + '" target="_blank" rel="noopener noreferrer">+91 93632 12934 (WhatsApp)</a><a href="mailto:' + encodeURIComponent(CFG.EMAIL || 'growth.veqtro@gmail.com') + '">' + (CFG.EMAIL || 'growth.veqtro@gmail.com') + '</a></div></div></div>';
+    const fTitle = $('#founderTitle');
+    if (fTitle) fTitle.textContent = CFG.FOUNDER.name + (CFG.FOUNDER.role ? ' · ' + CFG.FOUNDER.role : '');
+    const waNum = CFG.WHATSAPP_NUMBER || '919363212934';
+    const em = CFG.EMAIL || 'growth.veqtro@gmail.com';
+    const liLink = CFG.FOUNDER.linkedin ? '<a href="' + encodeURI(CFG.FOUNDER.linkedin) + '" target="_blank" rel="noopener noreferrer">LinkedIn</a>' : '';
+    fmEl.innerHTML = '<div class="founder-card">' + avatar + '<div><p style="color:var(--soft);font-size:.92rem;line-height:1.58"></p><div class="founder-meta"><a href="https://wa.me/' + encodeURIComponent(waNum) + '" target="_blank" rel="noopener noreferrer">+91 93632 12934 (WhatsApp)</a><a href="mailto:' + encodeURIComponent(em) + '">' + em + '</a>' + liLink + '</div></div></div>';
     if (CFG.FOUNDER.photo) {
       fmEl.querySelector('img').src = CFG.FOUNDER.photo;
       fmEl.querySelector('img').alt = CFG.FOUNDER.name;
     }
-    fmEl.querySelector('h3').textContent = CFG.FOUNDER.name + (CFG.FOUNDER.role ? ' · ' + CFG.FOUNDER.role : '');
     fmEl.querySelector('p').textContent = CFG.FOUNDER.bio || '';
   }
   const cmEl = $('#cases-mount');
