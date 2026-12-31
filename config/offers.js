@@ -267,11 +267,11 @@
 
   var CONFIG = {
     FOUNDER: {
-      enabled: false,
+      enabled: true,
       name: 'Mithilesh Kumar',
       role: 'Founder',
       photo: '',
-      bio: '',
+      bio: 'Founder-led growth and conversion partner based in Chennai. Every audit, campaign, WhatsApp workflow, and website build is scoped transparently and configured directly inside your own accounts — no junior handoffs, no lock-ins, and no unrealistic guarantees.',
       linkedin: ''
     },
     RESPONSE_SLA_TEXT: 'within one business day',
