@@ -179,7 +179,6 @@
     var fCfg = (CONFIG && CONFIG.FOUNDER) || {};
     var fName = fCfg.name || 'Mithilesh Kumar';
     var fRole = fCfg.role || 'Founder';
-    var fInitials = fName.trim().split(/\s+/).map(function (p) { return p.charAt(0); }).slice(0, 2).join('').toUpperCase() || 'MK';
     var fWa = (CONFIG && CONFIG.WHATSAPP_NUMBER) || '919363212934';
     var fEmail = (CONFIG && CONFIG.EMAIL) || 'growth.veqtro@gmail.com';
     var fBooking = (CONFIG && CONFIG.BOOKING_URL) || 'https://calendly.com/growth-veqtro/veqtro-client-discovery-call';
@@ -199,7 +198,7 @@
       '<div style="display:flex;flex-wrap:wrap;gap:18px;align-items:center;">',
       fCfg.photo
         ? '  <img id="founderDlgPhoto" width="76" height="76" alt="" style="border-radius:14px;object-fit:cover;border:1px solid rgba(200,125,59,.45);flex:none;" />'
-        : '  <div aria-hidden="true" style="width:76px;height:76px;border-radius:14px;background:linear-gradient(145deg,#17171E,#0B0B10);border:1px solid rgba(200,125,59,.45);display:grid;place-items:center;font-family:var(--d);font-size:32px;letter-spacing:.08em;color:#E0A06A;flex:none;">' + fInitials + '</div>',
+        : '',
       '  <div style="flex:1 1 220px;min-width:0;">',
       '    <p id="founderDlgBio" style="font-size:13.5px;color:#D4CFC7;line-height:1.6;margin:0;"></p>',
       '    <div style="display:flex;flex-wrap:wrap;gap:12px 18px;margin-top:14px;font-family:var(--m);font-size:12px;">',

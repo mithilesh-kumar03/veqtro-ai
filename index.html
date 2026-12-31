@@ -259,12 +259,12 @@ input:focus,select:focus,textarea:focus{border-color:var(--cu2);outline:0}
 .pg h3{font-size:clamp(1.7rem,2.2vw,2.2rem);margin:.5rem 0 .8rem}.pg ul{padding-left:1.1rem;color:var(--soft);font-size:.9rem;display:grid;gap:.4rem}
 .pg .mono{color:var(--cu2);font-size:.75rem}
 .tag{font-size:.75rem;color:var(--soft);margin:1.5rem auto 0;text-align:center;max-width:78rem}
-.founder-card{margin:0;background:transparent;border:0;padding:.25rem 0 0;display:grid;grid-template-columns:auto 1fr;gap:1.35rem;align-items:center}
-.founder-monogram{width:76px;height:76px;border-radius:1rem;background:linear-gradient(145deg,#17171E,#0B0B10);border:1px solid rgba(200,125,59,.45);display:grid;place-items:center;font-family:'Bebas Neue',Impact,sans-serif;font-size:1.95rem;letter-spacing:.08em;color:var(--cu2);flex:none}
+.founder-card{margin:0;background:transparent;border:0;padding:.25rem 0 0;display:grid;grid-template-columns:1fr;gap:1rem;align-items:center}
+.founder-card.has-photo{grid-template-columns:auto 1fr;gap:1.35rem}
 .founder-meta{display:flex;flex-wrap:wrap;gap:.85rem;margin-top:.95rem;font-family:'DM Mono',ui-monospace,monospace;font-size:.76rem;color:var(--cu2)}
 .founder-meta a{text-decoration:none;border-bottom:1px solid rgba(224,160,106,.35);padding-bottom:1px}
 .founder-meta a:hover{color:var(--fg);border-color:var(--fg)}
-@media(max-width:640px){.founder-card{grid-template-columns:1fr;text-align:center;justify-items:center;gap:.9rem}.founder-meta{justify-content:center}}
+@media(max-width:640px){.founder-card.has-photo{grid-template-columns:1fr;text-align:center;justify-items:center;gap:.9rem}.founder-card.has-photo .founder-meta{justify-content:center}}
 /* closing + footer */
 .cl{background:linear-gradient(160deg,var(--cu),var(--cu3));color:#09090D;text-align:center;padding:5.5rem 2.5rem}
 .cl h2{font-size:clamp(2.7rem,6.8vw,7.5rem)}.cl p{max-width:34rem;margin:1.2rem auto 2rem}
@@ -504,11 +504,11 @@ dialog .seg{margin-bottom:.85rem}
 <div class="copy">
   <span>© 2027 VEQTRO. All rights reserved.</span>
   <div class="legal-links">
-    <button type="button" class="legal-btn" data-modal="founder">Founder</button>
     <button type="button" class="legal-btn" data-modal="faq">FAQ</button>
     <button type="button" class="legal-btn" data-modal="privacy">Privacy Policy</button>
     <button type="button" class="legal-btn" data-modal="terms">Terms of Service</button>
     <button type="button" class="legal-btn" data-modal="payments">Payment Terms &amp; Cancellation</button>
+    <button type="button" class="legal-btn" data-modal="founder">Founder</button>
   </div>
 </div>
 </footer>
@@ -704,17 +704,17 @@ const track = (name, extra) => EVENTS && EVENTS.track(name, extra);
   }
   const fmEl = $('#founder-modal-mount');
   if (fmEl && CFG.FOUNDER && CFG.FOUNDER.name) {
-    const initials = CFG.FOUNDER.name.trim().split(/\s+/).map(p => p[0]).slice(0, 2).join('').toUpperCase();
-    const avatar = CFG.FOUNDER.photo
+    const hasPhoto = Boolean(CFG.FOUNDER.photo);
+    const avatar = hasPhoto
       ? '<img src="" width="76" height="76" alt="" style="border-radius:1rem;object-fit:cover;border:1px solid rgba(200,125,59,.45)">'
-      : '<div class="founder-monogram" aria-hidden="true">' + initials + '</div>';
+      : '';
     const fTitle = $('#founderTitle');
     if (fTitle) fTitle.textContent = CFG.FOUNDER.name + (CFG.FOUNDER.role ? ' · ' + CFG.FOUNDER.role : '');
     const waNum = CFG.WHATSAPP_NUMBER || '919363212934';
     const em = CFG.EMAIL || 'growth.veqtro@gmail.com';
     const liLink = CFG.FOUNDER.linkedin ? '<a href="' + encodeURI(CFG.FOUNDER.linkedin) + '" target="_blank" rel="noopener noreferrer">LinkedIn</a>' : '';
-    fmEl.innerHTML = '<div class="founder-card">' + avatar + '<div><p style="color:var(--soft);font-size:.92rem;line-height:1.58"></p><div class="founder-meta"><a href="https://wa.me/' + encodeURIComponent(waNum) + '" target="_blank" rel="noopener noreferrer">+91 93632 12934 (WhatsApp)</a><a href="mailto:' + encodeURIComponent(em) + '">' + em + '</a>' + liLink + '</div></div></div>';
-    if (CFG.FOUNDER.photo) {
+    fmEl.innerHTML = '<div class="founder-card' + (hasPhoto ? ' has-photo' : '') + '">' + avatar + '<div><p style="color:var(--soft);font-size:.92rem;line-height:1.58"></p><div class="founder-meta"><a href="https://wa.me/' + encodeURIComponent(waNum) + '" target="_blank" rel="noopener noreferrer">+91 93632 12934 (WhatsApp)</a><a href="mailto:' + encodeURIComponent(em) + '">' + em + '</a>' + liLink + '</div></div></div>';
+    if (hasPhoto) {
       fmEl.querySelector('img').src = CFG.FOUNDER.photo;
       fmEl.querySelector('img').alt = CFG.FOUNDER.name;
     }
