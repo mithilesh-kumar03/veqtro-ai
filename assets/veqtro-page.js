@@ -195,22 +195,20 @@
       '  </div>',
       '  <button type="button" class="dlg-close" id="founderDlgClose" aria-label="Close founder information">&times;</button>',
       '</div>',
-      '<div style="display:flex;flex-wrap:wrap;gap:18px;align-items:center;">',
+      '<div id="founderDlgIntro" class="vq-founder-intro' + (fCfg.photo ? ' has-photo' : '') + '">',
+      '  <p id="founderDlgBio" class="vq-founder-bio"></p>',
       fCfg.photo
-        ? '  <img id="founderDlgPhoto" width="76" height="76" alt="" style="border-radius:14px;object-fit:cover;border:1px solid rgba(200,125,59,.45);flex:none;" />'
+        ? '  <img id="founderDlgPhoto" class="vq-founder-photo" width="108" height="108" loading="lazy" decoding="async" alt="" />'
         : '',
-      '  <div style="flex:1 1 220px;min-width:0;">',
-      '    <p id="founderDlgBio" style="font-size:13.5px;color:#D4CFC7;line-height:1.6;margin:0;"></p>',
-      '    <div style="display:flex;flex-wrap:wrap;gap:12px 18px;margin-top:14px;font-family:var(--m);font-size:12px;">',
-      '      <a id="founderDlgWa" target="_blank" rel="noopener noreferrer" style="color:#E0A06A;text-decoration:none;border-bottom:1px solid rgba(224,160,106,.38);padding-bottom:1px;">+91 93632 12934 (WhatsApp)</a>',
-      '      <a id="founderDlgMail" style="color:#E0A06A;text-decoration:none;border-bottom:1px solid rgba(224,160,106,.38);padding-bottom:1px;"></a>',
-      (fCfg.linkedin ? '      <a id="founderDlgLi" target="_blank" rel="noopener noreferrer" style="color:#E0A06A;text-decoration:none;border-bottom:1px solid rgba(224,160,106,.38);padding-bottom:1px;">LinkedIn</a>' : ''),
-      '    </div>',
-      '  </div>',
       '</div>',
-      '<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;align-items:center;">',
-      '  <a id="founderDlgBook" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;justify-content:center;background:#C87D3B;color:#09090D;border:1px solid #C87D3B;border-radius:999px;padding:10px 20px;font-size:12.5px;font-weight:600;text-decoration:none;cursor:pointer;">Book Discovery Call &rarr;</a>',
-      '  <button type="button" id="founderDlgDone" style="display:inline-flex;align-items:center;justify-content:center;background:transparent;color:#F2EFEA;border:1px solid rgba(242,239,234,.28);border-radius:999px;padding:10px 20px;font-size:12.5px;font-weight:500;cursor:pointer;">Close</button>',
+      '<div class="vq-founder-links">',
+      '  <a id="founderDlgWa" target="_blank" rel="noopener noreferrer">+91 93632 12934 (WhatsApp)</a>',
+      '  <a id="founderDlgMail"></a>',
+      (fCfg.linkedin ? '  <a id="founderDlgLi" target="_blank" rel="noopener noreferrer">LinkedIn</a>' : ''),
+      '</div>',
+      '<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center;">',
+      '  <a id="founderDlgBook" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;background:#C87D3B;color:#09090D;border:1px solid #C87D3B;border-radius:999px;padding:10px 20px;font-size:12.5px;font-weight:600;text-decoration:none;cursor:pointer;">Book Discovery Call &rarr;</a>',
+      '  <button type="button" id="founderDlgDone" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;background:transparent;color:#F2EFEA;border:1px solid rgba(242,239,234,.28);border-radius:999px;padding:10px 20px;font-size:12.5px;font-weight:500;cursor:pointer;">Close</button>',
       '</div>'
     ].join('');
     document.body.appendChild(founderDlg);
@@ -223,21 +221,29 @@
     document.getElementById('founderDlgBook').href = fBooking;
     if (fCfg.photo) {
       var pEl = document.getElementById('founderDlgPhoto');
+      var introEl = document.getElementById('founderDlgIntro');
       pEl.src = fCfg.photo;
-      pEl.alt = fName;
+      pEl.alt = fName + (fRole ? ', ' + fRole : '') + ' of VEQTRO';
+      pEl.onerror = function () { pEl.remove(); if (introEl) introEl.classList.remove('has-photo'); };
     }
     if (fCfg.linkedin) {
       document.getElementById('founderDlgLi').href = fCfg.linkedin;
     }
-    document.getElementById('founderDlgClose').addEventListener('click', function () { founderDlg.close(); });
-    document.getElementById('founderDlgDone').addEventListener('click', function () { founderDlg.close(); });
-    founderDlg.addEventListener('click', function (e) { if (e.target === founderDlg) founderDlg.close(); });
+    var lastFounderTrigger = null;
+    function closeFounderDlg() {
+      if (founderDlg.open) founderDlg.close();
+      if (lastFounderTrigger && typeof lastFounderTrigger.focus === 'function') lastFounderTrigger.focus();
+    }
+    document.getElementById('founderDlgClose').addEventListener('click', closeFounderDlg);
+    document.getElementById('founderDlgDone').addEventListener('click', closeFounderDlg);
+    founderDlg.addEventListener('cancel', function (e) { e.preventDefault(); closeFounderDlg(); });
+    founderDlg.addEventListener('click', function (e) { if (e.target === founderDlg) closeFounderDlg(); });
 
     var legBtns = document.querySelectorAll('[data-legal-modal]');
     for (var l = 0; l < legBtns.length; l++) {
       legBtns[l].addEventListener('click', function () {
         var which = this.getAttribute('data-legal-modal');
-        if (which === 'founder') founderDlg.showModal();
+        if (which === 'founder') { lastFounderTrigger = this; founderDlg.showModal(); }
         else if (which === 'privacy') privDlg.showModal();
         else if (which === 'terms' || which === 'payments') termsDlg.showModal();
         else if (which === 'faq') {

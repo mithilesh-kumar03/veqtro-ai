@@ -404,8 +404,19 @@ dialog { position: fixed; inset: 0; margin: auto; background: #1A1A22; color: va
 dialog::backdrop { background: rgba(9, 9, 13, .68); backdrop-filter: blur(18px); }
 .dlg-hd { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: 1rem; }
 .dlg-hd h2 { font-family: var(--d); font-weight: 400; text-transform: uppercase; font-size: 2.6rem; line-height: .92; }
-.dlg-close { min-width: 2.4rem; min-height: 2.4rem; background: rgba(242, 239, 234, .1); color: var(--fg); border: 0; border-radius: 50%; cursor: pointer; font-size: 1.2rem; }
+.dlg-close { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; flex: none; background: rgba(242, 239, 234, .1); color: var(--fg); border: 0; border-radius: 50%; cursor: pointer; font-size: 1.2rem; }
 .dlg-close:hover { background: rgba(200, 125, 59, .28); }
+.vq-founder-intro { display: grid; grid-template-columns: 1fr; gap: 16px; align-items: start; }
+.vq-founder-intro.has-photo { grid-template-columns: 1fr auto; gap: 20px; }
+.vq-founder-photo { width: 108px; height: 108px; border-radius: 16px; object-fit: cover; object-position: center 18%; border: 1px solid rgba(200, 125, 59, .48); box-shadow: 0 12px 28px rgba(0, 0, 0, .38); display: block; flex: none; }
+.vq-founder-bio { font-size: 14px; color: rgba(242, 239, 234, .88); line-height: 1.6; margin: 0; }
+.vq-founder-links { display: flex; flex-wrap: wrap; gap: 10px 20px; margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(242, 239, 234, .1); font-family: var(--m); font-size: 12px; }
+.vq-founder-links a { color: #E0A06A; text-decoration: none; border-bottom: 1px solid rgba(224, 160, 106, .38); padding-bottom: 1px; }
+.vq-founder-links a:hover { color: #F2EFEA; border-color: #F2EFEA; }
+@media (max-width: 540px) {
+  .vq-founder-intro.has-photo { grid-template-columns: 1fr; gap: 14px; }
+  .vq-founder-photo { width: 104px; height: 104px; order: -1; }
+}
 .f-grid { display: grid; gap: .75rem; }
 .f-grid label.lbl { display: grid; gap: .3rem; font-size: .8rem; color: var(--soft); }
 .f-grid input[type="text"], .f-grid input[type="email"], .f-grid input[type="tel"], .f-grid select {

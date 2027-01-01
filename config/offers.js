@@ -274,7 +274,7 @@
       enabled: true,
       name: 'Mithilesh Kumar',
       role: 'Founder',
-      photo: '',
+      photo: '/assets/founder.jpg',
       bio: 'Founder-led growth and conversion partner based in Chennai. Every audit, campaign, WhatsApp workflow, and website build is scoped transparently and configured directly inside your own accounts — no junior handoffs, no lock-ins, and no unrealistic guarantees.',
       linkedin: ''
     },

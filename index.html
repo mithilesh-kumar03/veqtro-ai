@@ -270,12 +270,16 @@ input:focus,select:focus,textarea:focus{border-color:var(--cu2);outline:0}
 .pg h3{font-size:clamp(1.7rem,2.2vw,2.2rem);margin:.5rem 0 .8rem}.pg ul{padding-left:1.1rem;color:var(--soft);font-size:.9rem;display:grid;gap:.4rem}
 .pg .mono{color:var(--cu2);font-size:.75rem}
 .tag{font-size:.75rem;color:var(--soft);margin:1.5rem auto 0;text-align:center;max-width:78rem}
-.founder-card{margin:0;background:transparent;border:0;padding:.25rem 0 0;display:grid;grid-template-columns:1fr;gap:1rem;align-items:center}
-.founder-card.has-photo{grid-template-columns:auto 1fr;gap:1.35rem}
+.founder-card{margin:0;background:transparent;border:0;padding:.35rem 0 0;display:grid;gap:0}
+.founder-intro{display:grid;grid-template-columns:1fr;gap:1.15rem;align-items:start}
+.founder-intro.has-photo{grid-template-columns:1fr auto;gap:1.35rem}
+.founder-photo{width:112px;height:112px;border-radius:1.1rem;object-fit:cover;object-position:center 18%;border:1px solid rgba(200,125,59,.48);box-shadow:0 12px 28px rgba(0,0,0,.38);display:block;flex:none}
+.founder-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.15rem;margin-top:1.15rem;padding-top:1rem;border-top:1px solid rgba(242,239,234,.1)}
 .founder-meta{display:flex;flex-wrap:wrap;gap:.85rem;margin-top:.95rem;font-family:'DM Mono',ui-monospace,monospace;font-size:.76rem;color:var(--cu2)}
 .founder-meta a{text-decoration:none;border-bottom:1px solid rgba(224,160,106,.35);padding-bottom:1px}
 .founder-meta a:hover{color:var(--fg);border-color:var(--fg)}
-@media(max-width:640px){.founder-card.has-photo{grid-template-columns:1fr;text-align:center;justify-items:center;gap:.9rem}.founder-card.has-photo .founder-meta{justify-content:center}}
+@media(max-width:640px){.founder-intro.has-photo{grid-template-columns:1fr;justify-items:start;gap:.95rem}.founder-photo{width:104px;height:104px;order:-1}}
+@media(max-width:520px){.founder-grid{grid-template-columns:1fr;gap:.9rem}}
 /* closing + footer */
 .cl{background:linear-gradient(160deg,var(--cu),var(--cu3));color:#09090D;text-align:center;padding:5.5rem 2.5rem}
 .cl h2{font-size:clamp(2.7rem,6.8vw,7.5rem)}.cl p{max-width:34rem;margin:1.2rem auto 2rem}
@@ -292,7 +296,7 @@ footer a{min-height:44px;display:inline-flex;align-items:center;text-decoration:
 .legal-links{display:flex;gap:.35rem 1.15rem;flex-wrap:wrap;align-items:center}
 .legal-btn{min-height:44px;display:inline-flex;align-items:center;background:none;border:0;color:var(--soft);font-family:'DM Mono',monospace;font-size:.76rem;padding:0 .15rem;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(200,125,59,.4)}
 .legal-btn:hover{color:var(--cu2)}
-.founder-section{margin-top:.9rem}
+.founder-section{margin-top:0}
 .founder-section h3{font-family:'DM Mono',monospace;font-size:.76rem;text-transform:uppercase;letter-spacing:.08em;color:var(--cu2);margin-bottom:.4rem}
 .founder-section ul{list-style:none;padding:0;display:grid;gap:.3rem;font-size:.9rem;color:rgba(242,239,234,.9)}
 .founder-section li::before{content:"· ";color:var(--cu2)}
@@ -689,7 +693,7 @@ dialog .seg{margin-bottom:.85rem}
 
 <canvas id="cf" aria-hidden="true"></canvas>
 
-<script src="/config/offers.js?v=20270101"></script>
+<script src="/config/offers.js?v=20270101b"></script>
 <script src="/assets/veqtro-leak-model.js"></script>
 <script src="/assets/veqtro-events.js"></script>
 <script src="/assets/veqtro-plugins.js?v=20270101" defer></script>
@@ -737,36 +741,45 @@ const track = (name, extra) => EVENTS && EVENTS.track(name, extra);
     const videoCaptions = (CFG.FOUNDER_VIDEO_CAPTIONS || '').trim();
 
     const wrap = document.createElement('div');
-    wrap.className = 'founder-card' + (photoSrc ? ' has-photo' : '');
+    wrap.className = 'founder-card';
 
-    if (photoSrc) {
-      const img = document.createElement('img');
-      img.src = photoSrc;
-      img.width = 76;
-      img.height = 76;
-      img.alt = (CFG.FOUNDER && CFG.FOUNDER.name) ? CFG.FOUNDER.name : 'Mithilesh Kumar';
-      img.style.cssText = 'border-radius:1rem;object-fit:cover;border:1px solid rgba(200,125,59,.45)';
-      img.onerror = () => { img.remove(); wrap.classList.remove('has-photo'); };
-      wrap.appendChild(img);
-    }
+    const intro = document.createElement('div');
+    intro.className = 'founder-intro' + (photoSrc ? ' has-photo' : '');
 
-    const body = document.createElement('div');
+    const copy = document.createElement('div');
     const p1 = document.createElement('p');
     p1.style.cssText = 'color:rgba(242,239,234,.9);font-size:.94rem;line-height:1.58';
     p1.textContent = "I'm the founder of VEQTRO, based in Chennai. I started it after seeing good businesses pay for ads and Google visibility, then lose the enquiry to a slow or missing reply.";
     const p2 = document.createElement('p');
     p2.style.cssText = 'color:rgba(242,239,234,.85);font-size:.94rem;line-height:1.58;margin-top:.65rem';
     p2.textContent = "VEQTRO is new and I'm taking a small number of founding clients. You deal with me directly, not an account manager.";
-    body.appendChild(p1);
-    body.appendChild(p2);
+    copy.appendChild(p1);
+    copy.appendChild(p2);
 
     if (bgLine) {
       const p3 = document.createElement('p');
       p3.style.cssText = 'color:rgba(242,239,234,.85);font-size:.94rem;line-height:1.58;margin-top:.65rem';
       p3.textContent = bgLine;
-      body.appendChild(p3);
+      copy.appendChild(p3);
+    }
+    intro.appendChild(copy);
+
+    if (photoSrc) {
+      const img = document.createElement('img');
+      img.className = 'founder-photo';
+      img.src = photoSrc;
+      img.width = 112;
+      img.height = 112;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.alt = ((CFG.FOUNDER && CFG.FOUNDER.name) ? CFG.FOUNDER.name : 'Mithilesh Kumar') + ', Founder of VEQTRO';
+      img.onerror = () => { img.remove(); intro.classList.remove('has-photo'); };
+      intro.appendChild(img);
     }
 
+    wrap.appendChild(intro);
+
+    const body = document.createElement('div');
     const makeListSection = (title, items) => {
       const sec = document.createElement('div');
       sec.className = 'founder-section';
@@ -783,15 +796,18 @@ const track = (name, extra) => EVENTS && EVENTS.track(name, extra);
       return sec;
     };
 
-    body.appendChild(makeListSection('How I work', [
+    const grid = document.createElement('div');
+    grid.className = 'founder-grid';
+    grid.appendChild(makeListSection('How I work', [
       'One point of contact.',
       'A weekly update in plain language.',
       'Everything lives in your own accounts.'
     ]));
-    body.appendChild(makeListSection("What I won't do", [
+    grid.appendChild(makeListSection("What I won't do", [
       'Promise results.',
       'Lock you into long contracts.'
     ]));
+    body.appendChild(grid);
 
     if (videoSrc) {
       const vid = document.createElement('video');
