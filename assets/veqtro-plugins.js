@@ -94,53 +94,9 @@
     }
   }
 
-  function initFloatingDock() {
-    var dock = document.createElement('div');
-    dock.className = 'vq-dock';
-    dock.setAttribute('aria-label', 'Quick page navigation');
-
-    var topBtn = document.createElement('button');
-    topBtn.type = 'button';
-    topBtn.className = 'vq-dock-btn';
-    topBtn.textContent = '↑ Top';
-    topBtn.setAttribute('aria-label', 'Scroll back to top');
-    topBtn.addEventListener('click', function () {
-      window.scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' });
-    });
-
-    var auditBtn = document.createElement('button');
-    auditBtn.type = 'button';
-    auditBtn.className = 'vq-dock-btn primary';
-    auditBtn.textContent = 'Request Audit →';
-    auditBtn.addEventListener('click', function () {
-      var trigger = document.querySelector('[data-open]');
-      if (trigger) trigger.click();
-    });
-
-    dock.appendChild(topBtn);
-    dock.appendChild(auditBtn);
-    document.body.appendChild(dock);
-
-    var footerVisible = false;
-    var toggle = function () {
-      dock.classList.toggle('on', window.scrollY > 460 && !footerVisible);
-    };
-    var ft = document.querySelector('footer.ft, footer#contact');
-    if (ft && 'IntersectionObserver' in window) {
-      var ftObs = new IntersectionObserver(function (entries) {
-        footerVisible = entries.some(function (e) { return e.isIntersecting; });
-        toggle();
-      }, { threshold: 0.05 });
-      ftObs.observe(ft);
-    }
-    window.addEventListener('scroll', toggle, { passive: true });
-    toggle();
-  }
-
   document.addEventListener('DOMContentLoaded', function () {
     initSpotlights();
     initSubpageRevealAndRail();
     initFaqAccordions();
-    initFloatingDock();
   });
 })();

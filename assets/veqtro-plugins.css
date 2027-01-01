@@ -120,92 +120,16 @@ html.js-ready .vq-rv.vq-in {
   line-height: 1.68;
 }
 
-/* Floating Quick-Action Dock */
-.vq-dock {
-  position: fixed;
-  right: 20px;
-  bottom: 20px;
-  z-index: 35;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px;
-  border-radius: 62.5rem;
-  background: rgba(9, 9, 13, 0.9);
-  border: 1px solid rgba(200, 125, 59, 0.34);
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  opacity: 0;
-  transform: translateY(14px);
-  pointer-events: none;
-  transition: opacity 0.32s cubic-bezier(0.16, 1, 0.3, 1), transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.vq-dock.on {
-  opacity: 1;
-  transform: translateY(0);
-  pointer-events: auto;
-}
-.vq-dock-btn {
-  min-height: 44px;
-  padding: 6px 14px;
-  border-radius: 62.5rem;
-  font-family: 'DM Mono', monospace;
-  font-size: 11px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  cursor: pointer;
-  border: 1px solid rgba(242, 239, 234, 0.2);
-  background: transparent;
-  color: #F2EFEA;
-  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
-}
-.vq-dock-btn:hover {
-  background: rgba(200, 125, 59, 0.2);
-  border-color: #E0A06A;
-  transform: translateY(-1px);
-}
-.vq-dock-btn.primary {
-  background: #C87D3B;
-  border-color: #C87D3B;
-  color: #09090D;
-  font-weight: 500;
-}
-.vq-dock-btn.primary:hover {
-  background: #E0A06A;
-  border-color: #E0A06A;
-}
-
-@media (max-width: 640px) {
-  .vq-dock {
-    right: 12px;
-    bottom: 10px;
-    padding: 4px;
-    gap: 4px;
-  }
-  .vq-dock-btn {
-    min-height: 44px;
-    padding: 6px 12px;
-    font-size: 10px;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .dot,
   .nav-links a::after,
   .vq-spot::after,
   html.js-ready .vq-rv,
   .vq-acc-icon,
-  .vq-acc-panel,
-  .vq-dock,
-  .vq-dock-btn {
+  .vq-acc-panel {
     animation: none !important;
     transition: none !important;
     transform: none !important;
   }
   html.js-ready .vq-rv { opacity: 1 !important; }
-}
-
-@media print {
-  .vq-dock { display: none !important; }
 }
