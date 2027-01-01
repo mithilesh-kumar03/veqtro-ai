@@ -42,6 +42,10 @@
         'Paid platform subscriptions'
       ]
     },
+    foundingSpots: null,
+    foundingEnds: null,
+    foundingCaseStudy: false,
+    deliveryCredit: null,
     A: {
       id: 'A',
       track: 'ads_maps',
@@ -274,6 +278,10 @@
       bio: 'Founder-led growth and conversion partner based in Chennai. Every audit, campaign, WhatsApp workflow, and website build is scoped transparently and configured directly inside your own accounts — no junior handoffs, no lock-ins, and no unrealistic guarantees.',
       linkedin: ''
     },
+    FOUNDER_BACKGROUND_LINE: '',
+    FOUNDER_VIDEO_SRC: '',
+    FOUNDER_VIDEO_POSTER: '',
+    FOUNDER_VIDEO_CAPTIONS: '',
     RESPONSE_SLA_TEXT: 'within one business day',
     CAPACITY_TEXT: 'Focused acquisition, conversion website, content and WhatsApp sprints with limited monthly onboarding, so every build gets hands-on attention.',
     CASES: [],
