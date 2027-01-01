@@ -490,7 +490,6 @@ dialog .seg{margin-bottom:.85rem}
   <div><p>Ad spend wasted per year</p><div class="m" id="o3">—</div></div>
   <div class="res-anchor" id="estAnchor" hidden>
     <p id="estAnchorText"></p>
-    <div><button class="btn dk" id="boom" type="button" data-open data-plan="Free 3-Page Leak Audit">Fix it: request your free audit</button></div>
   </div>
   <div class="res-actions">
     <button class="btn gh-res" id="dl" type="button">Download Leak Report</button>
@@ -1203,29 +1202,6 @@ $('#as-reset').addEventListener('click', () => {
 $$('[data-cur]').forEach(b => b.addEventListener('click', () => switchCurrency(b.dataset.cur)));
 renderOfferPrices('INR');
 calc();
-
-/* Confetti on Recapture click */
-$('#boom').addEventListener('click', () => {
-  if (RM) return;
-  const c = $('#cf'), x = c.getContext('2d');
-  c.width = innerWidth; c.height = innerHeight;
-  const cols = ['#C87D3B', '#E0A06A', '#F2EFEA'], b = $('#boom').getBoundingClientRect();
-  const P = Array.from({ length: 75 }, () => ({
-    x: b.left + b.width / 2, y: b.top,
-    vx: (Math.random() - .5) * 14, vy: -Math.random() * 12 - 4,
-    s: 5 + Math.random() * 5, c: cols[Math.random() * 3 | 0], r: Math.random() * 6
-  }));
-  let n = 0;
-  (function f() {
-    x.clearRect(0, 0, c.width, c.height);
-    P.forEach(p => {
-      p.vy += .4; p.x += p.vx; p.y += p.vy; p.r += .2;
-      x.fillStyle = p.c; x.save(); x.translate(p.x, p.y); x.rotate(p.r);
-      x.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); x.restore();
-    });
-    if (++n < 85) requestAnimationFrame(f); else x.clearRect(0, 0, c.width, c.height);
-  })();
-});
 
 /* 10. Printable Leak Report Tear-Sheet Modal (#ts) */
 const ts = $('#ts');
